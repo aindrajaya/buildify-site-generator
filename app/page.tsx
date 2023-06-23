@@ -1,14 +1,36 @@
-import SearchPage from "./pages/SearchPage";
-import ListingPage from "./pages/ListingPage";
+"use client"
+import SearchPage from "./pages/search";
+import ListingPage from "./pages/listing";
 import Link from "next/link";
+import dynamic from "next/dynamic";
+import { useState } from "react";
 
 export default function Home() {
+  const [changePage, setChangePage] = useState(true)
+
+  const toggleClicked = () => {
+    setChangePage(!changePage)
+  }
+
+  const DynamicButton = dynamic(() =>
+    import('react').then((React) => {
+      const Button = () => (
+        <button className="w-full" onClick={toggleClicked}>
+          Click this button to another Page
+        </button>
+      );
+      return Button;
+    })
+  );
+
   return (
     <>
-      <SearchPage />
-      <Link href="/ListingPage">
-        <button>Listing Page</button>
-      </Link>
+      <DynamicButton/>
+      {changePage ? (
+        <SearchPage />
+      ) : (
+        <ListingPage />
+      )}
     </>
   );
 }

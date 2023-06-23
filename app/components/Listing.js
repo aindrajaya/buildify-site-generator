@@ -8,7 +8,6 @@ import House3 from "../../public/assets/images/house3.png";
 import House4 from "../../public/assets/images/house4.png";
 import embedLogo from "../../public/assets/icons/embedly.svg";
 import layer2logo from "../../public/assets/icons/Layer2.svg";
-import ListingDetailsBaru from "./ListingDetailsBaru";
 import ListingDetails from "./ListingDetails"
 
 const Listing = () => {
@@ -100,8 +99,7 @@ const Listing = () => {
             </div>
           </div>
 
-          {/* <ListingDetails /> */}
-          <ListingDetailsBaru />
+          <ListingDetails />
           
           <nav aria-label="Page navigation example">
             <ul className="flex justify-center items-center my-5">
