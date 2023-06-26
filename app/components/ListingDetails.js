@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import RequestAccess from "./Modal/RequestAcces";
 import ConfirmationDialog from "./Modal/ConfirmationDialog"
+import UnitName from "./Modal/UnitName";
 
 const ListingDetails = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -377,7 +378,10 @@ const ListingDetails = () => {
           </button>
         </div>
         <RequestAccess isOpen={isModalOpen} onClose={closeModal} />
-        {/* <ConfirmationDialog isOpen={isModalOpen} onClose={closeModal} /> */}
+
+        {/* Trial Modal */}
+        {/* <ConfirmationDialog isOpen={isModalOpen} onClose={closexModal} /> */}
+        {/* <UnitName isOpen={isModalOpen} onClose={closeModal}  /> */}
         <div className="p-0 rounded-lg justify-start items-center gap-2 inline-flex">
           <div className="text-blue-600 text-base md:text-lg font-medium leading-normal">See More</div>
         </div>
