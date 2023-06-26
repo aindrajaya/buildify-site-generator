@@ -1,6 +1,18 @@
-import React from 'react'
+import React, { useState } from 'react';
+import RequestAccess from "./Modal/RequestAcces";
+import ConfirmationDialog from "./Modal/ConfirmationDialog"
 
 const ListingDetails = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const openModal = () => {
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+  };
+
   return (
     <div className="max-w-[732px] h-auto p-0 flex-col justify-start items-start inline-flex">
       {/* Header */}
@@ -357,13 +369,15 @@ const ListingDetails = () => {
             </div>
           </div>
 
-          {/* Button */}
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-            <div className="h-12 px-6 py-8 md:py-12 bg-blue-600 rounded-lg justify-start items-center gap-2 inline-flex">
-              <div className="text-white text-base md:text-lg font-medium leading-tight">Register to View</div>
+          {/* Button Register to View, will call modal */}
+          <button onClick={setIsModalOpen} className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+            <div className="h-2 px-6 py-2 md:py-12 bg-blue-600 rounded-lg justify-start items-center gap-2 inline-flex">
+              <div  className="text-white text-base md:text-lg font-medium leading-tight">Register to View</div>
             </div>
-          </div>
+          </button>
         </div>
+        <RequestAccess isOpen={isModalOpen} onClose={closeModal} />
+        {/* <ConfirmationDialog isOpen={isModalOpen} onClose={closeModal} /> */}
         <div className="p-0 rounded-lg justify-start items-center gap-2 inline-flex">
           <div className="text-blue-600 text-base md:text-lg font-medium leading-normal">See More</div>
         </div>
