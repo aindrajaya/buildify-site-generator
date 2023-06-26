@@ -50,7 +50,7 @@ const RequestAccess = ({ isOpen, onClose }) => {
         <div className="self-stretch h-12 px-6 py-3 bg-blue-600 rounded-lg justify-center items-center gap-3 inline-flex">
           <div className="text-white text-14 font-medium leading-tight">Register Now</div>
         </div>
-        <div className="self-stretch text-zinc-500 text-14 font-normal leading-tight">Please check your text messages in 60 seconds. Follow the link in your SMS and you'll be taken straight to the project portal, where you can access all the information about this project.</div>
+        <div className="self-stretch text-zinc-500 text-14 font-normal leading-tight">Please check your text messages in 60 seconds. Follow the link in your SMS and you`ll be taken straight to the project portal, where you can access all the information about this project.</div>
       </div>
     </div>
   );
