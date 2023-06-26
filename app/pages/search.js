@@ -5,10 +5,9 @@ import Map from "../../public/assets/images/map.png";
 import Navbar from "../components/Navbar";
 import Search from "../components/Search";
 import SearchList from "../components/SearchList";
-import MapLayer from "../components/MapLayer"
 
 function SearchPage() {
-  
+
 
   return (
     // <div className="bg-white">
