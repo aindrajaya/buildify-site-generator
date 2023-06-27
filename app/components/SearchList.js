@@ -25,7 +25,7 @@ const SearchList = ({buildings}) => {
 
   return (
     <div>
-      <div className="flex justify-between gap-8 mx-8">
+      <div className="flex flex-col lg:flex-row justify-between items-center gap-8 py-4 lg:py-8 px-4">
         <div className="flex flex-col">
           <h3 className="text-black font-bold text-2xl">{results[0].region}, {results[0].state}</h3>
           <p className="text-black text-lg">{total} search results</p>
@@ -101,15 +101,11 @@ const SearchList = ({buildings}) => {
 
       </div>
 
-      <div className="grid grid-cols-2 gap-4 py-8 px-8">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 px-8">
         {results.map(result => (
           <div key={result.objectID}>
             <Link href={`/pages/listings/${result.objectID}`}>
-              {/* <Image src={result?.coverPhoto.url} alt="Map" width={500} height={500} style={{maxHeight:"100%", objectFit:"contain", borderRadius: "10px", overflow:"hidden"}}/> */}
-              {/* <div style={{ maxWidth: '100%', maxHeight: '200px'}}>
-                <Image src={result?.coverPhoto.url} alt="Map" width={300} height={200} style={{ objectFit: 'fill'}} />
-              </div> */}
-              <div className="w-72 h-56 overflow-hidden rounded-2xl">
+              <div className="w-auto h-56 overflow-hidden rounded-2xl">
                 <div className="relative w-full h-full">
                   <Image
                     src={result?.coverPhoto.url}
@@ -151,9 +147,9 @@ const SearchList = ({buildings}) => {
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <path
-                  fill-rule="evenodd"
+                  fillRule="evenodd"
                   d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
-                  clip-rule="evenodd"
+                  clipRule="evenodd"
                 ></path>
               </svg>
             </a>
@@ -214,9 +210,9 @@ const SearchList = ({buildings}) => {
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <path
-                  fill-rule="evenodd"
+                  fillRule="evenodd"
                   d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                  clip-rule="evenodd"
+                  clipRule="evenodd"
                 ></path>
               </svg>
             </a>
@@ -224,8 +220,8 @@ const SearchList = ({buildings}) => {
         </ul>
       </nav>
 
-      <div className="w-full max-w-full bg-blue-600 flex flex-col justify-start items-start">
-        <div className="self-stretch border border-zinc-400 flex justify-start items-start gap-6 p-4 md:p-8">
+      <div className="w-full max-w-full bg-blue-600">
+        <div className="border border-zinc-400 flex flex-col md:flex-row justify-between items-start gap-6 p-4 md:p-8">
           <div className="w-full md:w-[442px] flex flex-col justify-start items-start gap-2">
             <div className="w-full md:w-[136px] flex justify-start items-center gap-2">
               <div className="w-8 h-8 relative">
@@ -249,7 +245,7 @@ const SearchList = ({buildings}) => {
             </div>
           </div>
         </div>
-        <div className="self-stretch flex flex-col justify-start items-start gap-5 p-4 md:p-8">
+        <div className="flex flex-col justify-start items-start gap-5 p-4 md:p-8">
           <div className="flex flex-col justify-start items-center gap-2">
             <div className="justify-start items-center gap-2 flex">
               <div className="text-center text-white text-xl font-medium leading-7">Powered by</div>
