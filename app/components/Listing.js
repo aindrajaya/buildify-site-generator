@@ -20,7 +20,7 @@ const Listing = ({id}) => {
 
   return (
     <div>
-      <div className="flex justify-between gap-8 mx-8">
+      <div className="flex flex-col lg:flex-row justify-between items-center gap-8 py-4 lg:py-8 px-4">
         <div className="flex flex-col">
           <h3 className="text-black font-bold text-2xl">Oakland, Sydney</h3>
           <p className="text-black text-lg">456 search results</p>
@@ -186,8 +186,8 @@ const Listing = ({id}) => {
         </ul>
       </nav>
 
-      <div className="w-full max-w-full bg-blue-600 flex flex-col justify-start items-start">
-        <div className="self-stretch border border-zinc-400 flex justify-start items-start gap-6 p-4 md:p-8">
+      <div className="w-full max-w-full bg-blue-600">
+        <div className="border border-zinc-400 flex flex-col md:flex-row justify-between items-start gap-6 p-4 md:p-8">
           <div className="w-full md:w-[442px] flex flex-col justify-start items-start gap-2">
             <div className="w-full md:w-[136px] flex justify-start items-center gap-2">
               <div className="w-8 h-8 relative">
@@ -211,7 +211,7 @@ const Listing = ({id}) => {
             </div>
           </div>
         </div>
-        <div className="self-stretch flex flex-col justify-start items-start gap-5 p-4 md:p-8">
+        <div className="flex flex-col justify-start items-start gap-5 p-4 md:p-8">
           <div className="flex flex-col justify-start items-center gap-2">
             <div className="justify-start items-center gap-2 flex">
               <div className="text-center text-white text-xl font-medium leading-7">Powered by</div>
