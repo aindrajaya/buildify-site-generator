@@ -11,8 +11,6 @@ import layer2logo from "../../public/assets/icons/Layer2.svg";
 import ListingDetails from "./ListingDetails"
 
 const Listing = ({id}) => {
-  const [dataDetailBuildingState, setDataDetailBuildingState] = useState()
-
   const [dropdownNewListingOpen, setDropdownNewListingOpen] = useState(false);
   const toggleDropdownNewListing = () => {
     setDropdownNewListingOpen(!dropdownNewListingOpen);
