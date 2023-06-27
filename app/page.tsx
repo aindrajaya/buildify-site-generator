@@ -26,13 +26,13 @@ export default function Home() {
 
   return (
     <>
-      {/* <DynamicButton/>
+      <DynamicButton/>
       {changePage ? (
         <SearchPage />
       ) : (
         <ListingPage />
-      )} */}
-      <Homepage />
+      )}
+      {/* <Homepage /> */}
     </>
   );
 }
