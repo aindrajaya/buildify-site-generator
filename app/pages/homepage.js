@@ -4,9 +4,11 @@ import Container from "../components/Container";
 
 function homepage() {
   return (
-    <div className="bg-white">
-      <Navbar />
-      <Container />
+    <div className="bg-white flex flex-col">
+      <div className="relative w-full z-10 block">
+        <Navbar /> 
+        <Container /> 
+      </div>
     </div>
   );
 }
