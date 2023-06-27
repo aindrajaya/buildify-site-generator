@@ -14,7 +14,7 @@ import Footer from "./Footer";
 function Container() {
   return (
     <div>
-      <div className="Container w-[1440px] h-[5316px] flex-col justify-start items-start inline-flex">
+      <div className="w-full h-auto flex-col justify-start items-start inline-flex">
         <Hero />
         <OurFeatured />
         <TrendListing />
