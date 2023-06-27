@@ -22,14 +22,14 @@ function ListingPage() {
         <Search />
       </div>
 
-      <div className="flex flex-wrap">
+      <div className="flex md: flex-col">
         {/* <MapLayer /> */}
         <div className="relative flex-1">
           <div className="sticky top-0 overflow-hidden">
             <Image className="w-full object-cover" src={Map} alt="Map" />
           </div>
         </div>
-        <div className="overflow-y-auto flex-1">
+        <div className="overflow-y-auto flex-1 md: mt-6">
           <Listing />
         </div>
       </div>
