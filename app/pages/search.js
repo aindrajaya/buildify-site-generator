@@ -53,12 +53,12 @@ export default function SearchPage() {
 
       <div className="flex flex-wrap">
         {/* <MapLayer /> */}
-        <div className="relative flex-1">
+        <div className="relative w-full lg:w-1/2">
           <div className="sticky top-0 overflow-hidden">
             <Image className="w-full object-cover" src={Map} alt="Map" />
           </div>
         </div>
-        <div className="overflow-y-auto flex-1">
+        <div className="overflow-y-auto w-full lg:w-1/2">
           <SearchList buildings={rawData}/>
         </div>
       </div>
