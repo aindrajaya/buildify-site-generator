@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import React, {useState} from "react";
+import React, {useState, useEffect} from "react";
 import Map from "../../public/assets/images/map.png";
 import House1 from "../../public/assets/images/house1.png";
 import House2 from "../../public/assets/images/house2.png";
@@ -10,7 +10,9 @@ import embedLogo from "../../public/assets/icons/embedly.svg";
 import layer2logo from "../../public/assets/icons/Layer2.svg";
 import ListingDetails from "./ListingDetails"
 
-const Listing = () => {
+const Listing = ({id}) => {
+  const [dataDetailBuildingState, setDataDetailBuildingState] = useState()
+
   const [dropdownNewListingOpen, setDropdownNewListingOpen] = useState(false);
   const toggleDropdownNewListing = () => {
     setDropdownNewListingOpen(!dropdownNewListingOpen);
@@ -93,7 +95,7 @@ const Listing = () => {
         </div>
       </div>
 
-      <ListingDetails />
+      <ListingDetails data={id}/>
       
       <nav aria-label="Page navigation example">
         <ul className="flex justify-center items-center my-5">
@@ -184,7 +186,7 @@ const Listing = () => {
         </ul>
       </nav>
 
-      <div className="w-full max-w-[732px] bg-blue-600 flex flex-col justify-start items-start">
+      <div className="w-full max-w-full bg-blue-600 flex flex-col justify-start items-start">
         <div className="self-stretch border border-zinc-400 flex justify-start items-start gap-6 p-4 md:p-8">
           <div className="w-full md:w-[442px] flex flex-col justify-start items-start gap-2">
             <div className="w-full md:w-[136px] flex justify-start items-center gap-2">
