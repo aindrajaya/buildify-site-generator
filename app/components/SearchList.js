@@ -105,10 +105,22 @@ const SearchList = ({buildings}) => {
         {results.map(result => (
           <div key={result.objectID}>
             <Link href={`/pages/listings/${result.objectID}`}>
-              <Image src={result?.coverPhoto.url} alt="Map" width={500} height={500} style={{maxHeight:"100%", objectFit:"contain", borderRadius: "10px", overflow:"hidden"}}/>
+              {/* <Image src={result?.coverPhoto.url} alt="Map" width={500} height={500} style={{maxHeight:"100%", objectFit:"contain", borderRadius: "10px", overflow:"hidden"}}/> */}
               {/* <div style={{ maxWidth: '100%', maxHeight: '200px'}}>
                 <Image src={result?.coverPhoto.url} alt="Map" width={300} height={200} style={{ objectFit: 'fill'}} />
               </div> */}
+              <div className="w-72 h-56 overflow-hidden rounded-2xl">
+                <div className="relative w-full h-full">
+                  <Image
+                    src={result?.coverPhoto.url}
+                    alt="Map"
+                    layout="fill"
+                    objectFit="cover"
+                    className="rounded-2xl"
+                  />
+                </div>
+              </div>
+
               <div className="mb-6 mt-4">
                 <h4 className="text-black font-medium text-xl">
                   {result?.name}
