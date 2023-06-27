@@ -2,15 +2,15 @@ import React from "react";
 import Navbar from "../components/Navbar";
 import Container from "../components/Container";
 
-function homepage() {
+const Homepage = () => {
   return (
     <div className="bg-white flex flex-col">
       <div className="relative w-full z-10 block">
-        <Navbar /> 
+        <Navbar/> 
         <Container /> 
       </div>
     </div>
   );
 }
 
-export default homepage;
+export default Homepage;

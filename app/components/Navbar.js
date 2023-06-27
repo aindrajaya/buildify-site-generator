@@ -4,7 +4,7 @@ const Navbar = () => {
   return (
     <nav class="bg-[#236BFE] border-gray-200 dark:bg-gray-900">
       <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
-        <a href="http://localhost:3000/" class="flex items-center">
+        <a href="/" class="flex items-center">
           <img
             src="https://uploads-ssl.webflow.com/633cd45b6676f53abdcfecd2/633cd45b6676f5a778cfed00_Logo%20White.svg"
             class="h-8 mr-3"
