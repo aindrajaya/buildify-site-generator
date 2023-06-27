@@ -16,7 +16,7 @@ function Hero() {
                 Find your new construction home
               </div>
             </div>
-            <div className="w-full md:w-[579px] h-[60px] pl-4 md:pl-5 pr-2 py-4 md:py-5 bg-white rounded-lg flex justify-start items-center gap-3 mx-auto">
+            <div className="w-11/12 md:w-[579px] h-[60px] pl-4 md:pl-5 pr-2 py-4 md:py-5 bg-white rounded-lg flex justify-start items-center gap-3 mx-auto">
               <div className="w-4 h-4 relative">
                 <div className="w-4 h-4 left-0 top-0 absolute" />
               </div>
