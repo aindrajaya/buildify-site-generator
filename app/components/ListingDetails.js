@@ -15,7 +15,7 @@ const ListingDetails = () => {
   };
 
   return (
-    <div className="max-w-[732px] h-auto p-0 flex-col justify-start items-start inline-flex">
+    <div className="max-w-full mx-auto p-4 md:p-8 flex flex-col justify-start items-start">
       {/* Header */}
       <div className="self-stretch pb-2 flex-col justify-start items-start gap-4 flex">
         <div className="px-8 md:px-4 lg:px-8 justify-start items-center gap-4 md:gap-2 lg:gap-10 flex">
