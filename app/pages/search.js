@@ -1,5 +1,5 @@
 "use client";
-import React, {useState} from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Map from "../../public/assets/images/map.png";
 import Navbar from "../components/Navbar";
@@ -7,8 +7,6 @@ import Search from "../components/Search";
 import SearchList from "../components/SearchList";
 
 function SearchPage() {
-
-
   return (
     // <div className="bg-white">
     //   <div className="fixed w-full z-10 block">
@@ -29,19 +27,19 @@ function SearchPage() {
         <Search />
       </div>
 
-      <div className="flex flex-wrap">
+      <div className="flex md: flex-col">
         {/* <MapLayer /> */}
         <div className="relative flex-1">
           <div className="sticky top-0 overflow-hidden">
             <Image className="w-full object-cover" src={Map} alt="Map" />
           </div>
         </div>
-        <div className="overflow-y-auto flex-1">
+        <div className="overflow-y-auto flex-1 md: mt-6">
           <SearchList />
         </div>
       </div>
     </div>
-  ); 
+  );
 }
 
 export default SearchPage;
