@@ -1,13 +1,35 @@
 "use client";
-import React, {useState} from "react";
+import React, {useEffect, useState} from "react";
 import Image from "next/image";
 import Map from "../../public/assets/images/map.png";
 import Navbar from "../components/Navbar";
 import Search from "../components/Search";
 import SearchList from "../components/SearchList";
 
-function SearchPage() {
+import {rawData} from "../../rawData"
 
+export default function SearchPage() {
+  const [buildings, setBuildings] = useState()
+  // console.log(rawData)
+
+  const getData = async () => {
+    try {
+      const res = await fetch("http://localhost:3000/api/buildings");
+      const data = await res.json()
+      console.log(data)
+      // setBuildings(data) 
+      // if(data === null || undefined){
+      //   setBuildings(rawData)
+      // }     
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
+  useEffect( () => {
+    // getData()
+    setBuildings(rawData)
+  }, [])
 
   return (
     // <div className="bg-white">
@@ -37,11 +59,9 @@ function SearchPage() {
           </div>
         </div>
         <div className="overflow-y-auto flex-1">
-          <SearchList />
+          <SearchList buildings={rawData}/>
         </div>
       </div>
     </div>
   ); 
 }
-
-export default SearchPage;
