@@ -1,6 +1,8 @@
 "use client";
 import Image from "next/image";
 import React, {useState} from "react";
+import Link from "next/link";
+
 import Map from "../../public/assets/images/map.png";
 import House1 from "../../public/assets/images/house1.png";
 import House2 from "../../public/assets/images/house2.png";
@@ -9,7 +11,13 @@ import House4 from "../../public/assets/images/house4.png";
 import embedLogo from "../../public/assets/icons/embedly.svg";
 import layer2logo from "../../public/assets/icons/Layer2.svg";
 
-const SearchList = () => {
+//utils
+import {formatToUSD} from "../utils/converter"
+
+const SearchList = ({buildings}) => {
+  const {total, results, page, perPage} = buildings
+  // console.log(results, "data from server di searc list")
+  
   const [dropdownNewListingOpen, setDropdownNewListingOpen] = useState(false);
   const toggleDropdownNewListing = () => {
     setDropdownNewListingOpen(!dropdownNewListingOpen);
@@ -19,8 +27,8 @@ const SearchList = () => {
     <div>
       <div className="flex justify-between gap-8 mx-8">
         <div className="flex flex-col">
-          <h3 className="text-black font-bold text-2xl">Oakland, Sydney</h3>
-          <p className="text-black text-lg">456 search results</p>
+          <h3 className="text-black font-bold text-2xl">{results[0].region}, {results[0].state}</h3>
+          <p className="text-black text-lg">{total} search results</p>
         </div>
         <div className="relative">
           <button
@@ -94,102 +102,25 @@ const SearchList = () => {
       </div>
 
       <div className="grid grid-cols-2 gap-4 py-8 px-8">
-        <div>
-          <Image src={House1} alt="Map" width={500} />
-          <div className="mb-6 mt-4">
-            <h4 className="text-black font-medium text-xl">
-              House name will add here
-            </h4>
-            <p className="text-gray-500 text-lg my-1">1245 E Ave Oakland</p>
-            <p className="text-gray-500 text-lg my-1">
-              Start From: <span className="text-black">$1.500.000</span>
-            </p>
+        {results.map(result => (
+          <div key={result.objectID}>
+            <Link href={`/pages/listings/${result.objectID}`}>
+              <Image src={result?.coverPhoto.url} alt="Map" width={500} height={500} style={{maxHeight:"100%", objectFit:"contain", borderRadius: "10px", overflow:"hidden"}}/>
+              {/* <div style={{ maxWidth: '100%', maxHeight: '200px'}}>
+                <Image src={result?.coverPhoto.url} alt="Map" width={300} height={200} style={{ objectFit: 'fill'}} />
+              </div> */}
+              <div className="mb-6 mt-4">
+                <h4 className="text-black font-medium text-xl">
+                  {result?.name}
+                </h4>
+                <p className="text-gray-500 text-lg my-1">{result?.geographicAddress}</p>
+                <p className="text-gray-500 text-lg my-1">
+                  Start From: <span className="text-black">${result?.startPrice}</span>
+                </p>
+              </div>
+            </Link>
           </div>
-        </div>
-        <div>
-          <Image src={House2} alt="Map" width={500} />
-          <div className="mb-6 mt-4">
-            <h4 className="text-black font-medium text-xl">
-              House name will add here
-            </h4>
-            <p className="text-gray-500 text-lg my-1">1245 E Ave Oakland</p>
-            <p className="text-gray-500 text-lg my-1">
-              Start From: <span className="text-black">$1.500.000</span>
-            </p>
-          </div>
-        </div>
-        <div>
-          <Image src={House3} alt="Map" width={500} />
-          <div className="mb-6 mt-4">
-            <h4 className="text-black font-medium text-xl">
-              House name will add here
-            </h4>
-            <p className="text-gray-500 text-lg my-1">1245 E Ave Oakland</p>
-            <p className="text-gray-500 text-lg my-1">
-              Start From: <span className="text-black">$1.500.000</span>
-            </p>
-          </div>
-        </div>
-        <div>
-          <Image src={House4} alt="Map" width={500} />
-          <div className="mb-6 mt-4">
-            <h4 className="text-black font-medium text-xl">
-              House name will add here
-            </h4>
-            <p className="text-gray-500 text-lg my-1">1245 E Ave Oakland</p>
-            <p className="text-gray-500 text-lg my-1">
-              Start From: <span className="text-black">$1.500.000</span>
-            </p>
-          </div>
-        </div>
-        <div>
-          <Image src={House4} alt="Map" width={500} />
-          <div className="mb-6 mt-4">
-            <h4 className="text-black font-medium text-xl">
-              House name will add here
-            </h4>
-            <p className="text-gray-500 text-lg my-1">1245 E Ave Oakland</p>
-            <p className="text-gray-500 text-lg my-1">
-              Start From: <span className="text-black">$1.500.000</span>
-            </p>
-          </div>
-        </div>
-        <div>
-          <Image src={House4} alt="Map" width={500} />
-          <div className="mb-6 mt-4">
-            <h4 className="text-black font-medium text-xl">
-              House name will add here
-            </h4>
-            <p className="text-gray-500 text-lg my-1">1245 E Ave Oakland</p>
-            <p className="text-gray-500 text-lg my-1">
-              Start From: <span className="text-black">$1.500.000</span>
-            </p>
-          </div>
-        </div>
-        <div>
-          <Image src={House4} alt="Map" width={500} />
-          <div className="mb-6 mt-4">
-            <h4 className="text-black font-medium text-xl">
-              House name will add here
-            </h4>
-            <p className="text-gray-500 text-lg my-1">1245 E Ave Oakland</p>
-            <p className="text-gray-500 text-lg my-1">
-              Start From: <span className="text-black">$1.500.000</span>
-            </p>
-          </div>
-        </div>
-        <div>
-          <Image src={House4} alt="Map" width={500} />
-          <div className="mb-6 mt-4">
-            <h4 className="text-black font-medium text-xl">
-              House name will add here
-            </h4>
-            <p className="text-gray-500 text-lg my-1">1245 E Ave Oakland</p>
-            <p className="text-gray-500 text-lg my-1">
-              Start From: <span className="text-black">$1.500.000</span>
-            </p>
-          </div>
-        </div>
+        ))}
       </div>
       
       <nav aria-label="Page navigation example">
@@ -281,7 +212,7 @@ const SearchList = () => {
         </ul>
       </nav>
 
-      <div className="w-full max-w-[732px] bg-blue-600 flex flex-col justify-start items-start">
+      <div className="w-full max-w-full bg-blue-600 flex flex-col justify-start items-start">
         <div className="self-stretch border border-zinc-400 flex justify-start items-start gap-6 p-4 md:p-8">
           <div className="w-full md:w-[442px] flex flex-col justify-start items-start gap-2">
             <div className="w-full md:w-[136px] flex justify-start items-center gap-2">
