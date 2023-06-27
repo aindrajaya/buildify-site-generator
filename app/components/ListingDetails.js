@@ -1,10 +1,53 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import RequestAccess from "./Modal/RequestAcces";
 import ConfirmationDialog from "./Modal/ConfirmationDialog"
 import UnitName from "./Modal/UnitName";
 
-const ListingDetails = () => {
+//Utils
+import {LoadingSpinner} from "../components/utils/LoadingSpinner"
+import {CardSkeletonSingle} from "../components/utils/CardSkeleton"
+import Link from 'next/link';
+
+const ListingDetails = ({data}) => {
+  console.log(data, "from listing details")
+  const [dataId, setDataId] = useState("")
+  let dataIdNew = data
+  const [isLoading, setIsLoading] = useState(false)
+  const [dataFromServer, setDataFromServer]= useState({ 
+    region: '',
+    name: '',
+    coverPhoto: {
+      url: "",
+    },
+    geographicAddress: "",
+    startPrice: 0,
+    summary: "",
+    type: "",
+    ccOrMaintFee: 0,
+    completionDate: "",
+    amenities: []
+  })
+  console.log(dataFromServer, "get data detiails from listing details")
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  useEffect(() => {
+    // setIsLoading(true)
+    // if(data !== dataId){
+    //   setDataId(data)
+    // }
+    setIsLoading(true)
+    async function fetchData(){
+      try {
+        const response = await fetch(`http://localhost:3000/api/buildings/detailbuilding?id=${dataIdNew}`);
+        const data = await response.json();
+        setDataFromServer(data);
+        setIsLoading(false)
+      } catch (error) {
+        console.error('Error fetching data:', error);
+      }
+    }
+    fetchData()
+  }, [data, dataIdNew])
 
   const openModal = () => {
     setIsModalOpen(true);
@@ -23,18 +66,20 @@ const ListingDetails = () => {
             <div className="w-6 h-6 md:w-[20px] md:h-[20px] relative">
               <div className="w-6 h-6 left-0 top-0 absolute bg-gray-800" />
             </div>
-            <div className="text-gray-800 text-lg md:text-base font-medium leading-normal">Back to search</div>
+            <Link href={"/pages/search-page"}>
+              <div className="text-gray-800 text-lg md:text-base font-medium leading-normal">Back to search</div>
+            </Link>
           </div>
           <div className="p-0 justify-start items-center gap-2 md:gap-1 lg:gap-[4px] flex">
-            <div className="text-zinc-500 text-base md:text-sm font-normal leading-tight">Toronto</div>
+            <div className="text-zinc-500 text-base md:text-sm font-normal leading-tight">{isLoading? <CardSkeletonSingle /> : dataFromServer.region}</div>
             <div className="w-4 h-4 md:w-[20px] md:h-[20px] relative">
               <div className="w-4 h-4 left-0 top-0 absolute bg-zinc-300" />
             </div>
-            <div className="text-zinc-700 text-base md:text-sm font-medium leading-tight">House Name Here</div>
+            <div className="text-zinc-700 text-base md:text-sm font-medium leading-tight">{isLoading? <CardSkeletonSingle /> : dataFromServer.name}</div>
           </div>
         </div>
         <div className="self-stretch px-8 md:px-4 lg:px-8 bg-white rounded-lg justify-start items-center gap-4 md:gap-2 lg:gap-8 flex">
-          <img className="w-full h-[360px] object-cover rounded-lg" src="https://via.placeholder.com/668x360" alt="Placeholder" />
+          <img className="w-full h-[360px] object-cover rounded-lg" src={`${isLoading ? "https://via.placeholder.com/668x360" : dataFromServer.coverPhoto.url }`} alt="Placeholder" />
           {/* <div className="w-8 h-8 md:w-10 md:h-10 p-2 bg-black bg-opacity-40 rounded-lg justify-center items-center gap-2 flex">
             <div className="w-4 h-4 md:w-6 md:h-6 relative">
               <div className="w-4 h-4 left-0 top-0 absolute bg-white rounded-lg" />
@@ -55,13 +100,13 @@ const ListingDetails = () => {
       <div className="self-stretch px-8 pt-4 pb-8 border border-gray-200 flex-col md:flex-row md:justify-between items-start md:gap-12">
         <div className="p-0 flex-col justify-start items-start gap-12">
           <div className="h-16 flex-col justify-start items-start gap-2 mb-4">
-            <div className="text-gray-800 text-2xl font-medium leading-loose">House Name Will Add Here</div>
-            <div className="text-zinc-500 text-base font-normal leading-normal">1245 E Ave Oakland</div>
+            <div className="text-gray-800 text-2xl font-medium leading-loose">{isLoading? <CardSkeletonSingle /> : dataFromServer.name}</div>
+            <div className="text-zinc-500 text-base font-normal leading-normal">{isLoading? <CardSkeletonSingle /> : dataFromServer.geographicAddress}</div>
           </div>
           <div className="h-6 flex-col justify-start items-start gap-2 mb-4">
             <div>
               <div className="text-zinc-500 text-base font-normal leading-tight">Start From:</div>
-              <span className="text-gray-800 text-base font-medium leading-tight">$1,500,000</span>
+              <span className="text-gray-800 text-base font-medium leading-tight">$ {isLoading? <CardSkeletonSingle /> : dataFromServer.startPrice || "Not Showed"}</span>
             </div>
           </div>
         </div>
@@ -75,9 +120,10 @@ const ListingDetails = () => {
         <div className="self-stretch text-gray-800 text-2xl font-medium leading-normal">Property Details</div>
         <div className="self-stretch">
           <span className="text-zinc-500 text-base font-normal leading-normal">
-            Welcome to Coastal Recharge - the very first home in the Overmoon collection! With 2518 square feet of immaculate interior space, this home is light, airy, and comfortable all at once. Its 5 bedroom, 2.5 bathroom layout is a perfect gathering place for up to 12 people.
+            {isLoading? <CardSkeletonSingle /> : dataFromServer.summary}
+            {/* Welcome to Coastal Recharge - the very first home in the Overmoon collection! With 2518 square feet of immaculate interior space, this home is light, airy, and comfortable all at once. Its 5 bedroom, 2.5 bathroom layout is a perfect gathering place for up to 12 people.
             <br/><br/>
-            Location, location, location. This home sits in a community of new builds just two blocks away from A1A and four blocks from the sand. From here, you’re within easy striking distance of dozens of restaurants and half a mile from Publix Super Market...
+            Location, location, location. This home sits in a community of new builds just two blocks away from A1A and four blocks from the sand. From here, you’re within easy striking distance of dozens of restaurants and half a mile from Publix Super Market... */}
           </span>
           <span className="text-zinc-500 text-base font-normal leading-normal"> </span>
           <span className="text-blue-600 text-base font-medium leading-normal">See more</span>
@@ -121,7 +167,7 @@ const ListingDetails = () => {
             {/* First column */}
             <div className="p-0 flex-col justify-start items-start gap-2">
               <div className="self-stretch text-zinc-700 text-base font-medium leading-normal">Home Type</div>
-              <div className="self-stretch text-zinc-500 text-base font-normal leading-normal">Condo</div>
+              <div className="self-stretch text-zinc-500 text-base font-normal leading-normal">{isLoading? <CardSkeletonSingle /> : dataFromServer.type}</div>
             </div>
             <div className="p-0 flex-col justify-start items-start gap-2">
               <div className="self-stretch text-zinc-700 text-base font-medium leading-normal">Total Parking</div>
@@ -129,12 +175,12 @@ const ListingDetails = () => {
             </div>
             <div className="p-0 flex-col justify-start items-start gap-2">
               <div className="self-stretch text-zinc-700 text-base font-medium leading-normal">Maintenance</div>
-              <div className="self-stretch text-zinc-500 text-base font-normal leading-normal">$0.69</div>
+              <div className="self-stretch text-zinc-500 text-base font-normal leading-normal">$ {isLoading? <CardSkeletonSingle /> : dataFromServer.ccOrMaintFee}</div>
             </div>
             {/* Second Column */}
             <div className="p-0 flex-col justify-start items-start gap-2">
               <div className="self-stretch text-zinc-700 text-base font-medium leading-normal">Estimated Completion</div>
-              <div className="self-stretch text-zinc-500 text-base font-normal leading-normal">2025</div>
+              <div className="self-stretch text-zinc-500 text-base font-normal leading-normal">{isLoading? <CardSkeletonSingle /> : dataFromServer.completionDate || "TBA"}</div>
             </div>
             <div className="p-0 flex-col justify-start items-start gap-2">
               <div className="self-stretch text-zinc-700 text-base font-medium leading-normal">Other Option</div>
@@ -169,46 +215,28 @@ const ListingDetails = () => {
           <div className="text-gray-800 text-2xl font-medium leading-normal">Amenities</div>
           <div className="flex-col justify-start items-start gap-6">
             <div className="flex justify-start items-start gap-4">
-              <div className="flex justify-start items-center gap-4">
-                <div className="w-6 h-6 bg-black bg-opacity-5 rounded-lg" />
-                <div className="text-zinc-500 text-base font-normal leading-normal">Free street parking</div>
-              </div>
-              <div className="flex justify-start items-center gap-4">
-                <div className="w-6 h-6 bg-black bg-opacity-5 rounded-lg" />
-                <div className="text-zinc-500 text-base font-normal leading-normal">24h electricity</div>
-              </div>
-              <div className="flex justify-start items-center gap-4">
-                <div className="w-6 h-6 bg-black bg-opacity-5 rounded-lg" />
-                <div className="text-zinc-500 text-base font-normal leading-normal">Fire extinguisher</div>
-              </div>
+              {dataFromServer.amenities.slice(0, 3).map((item, idx) => (
+                <div key={idx} className="flex justify-start items-center gap-4">
+                  <div className="w-6 h-6 bg-black bg-opacity-5 rounded-lg" />
+                  <div className="text-zinc-500 text-base font-normal leading-normal">{item}</div>
+                </div>
+              ))}
             </div>
             <div className="flex justify-start items-start gap-4">
-              <div className="flex justify-start items-center gap-4">
-                <div className="w-6 h-6 bg-black bg-opacity-5 rounded-lg" />
-                <div className="text-zinc-500 text-base font-normal leading-normal">Home security</div>
-              </div>
-              <div className="flex justify-start items-center gap-4">
-                <div className="w-6 h-6 bg-black bg-opacity-5 rounded-lg" />
-                <div className="text-zinc-500 text-base font-normal leading-normal">Quiet surrounding</div>
-              </div>
-              <div className="flex justify-start items-center gap-4">
-                <div className="w-6 h-6 bg-black bg-opacity-5 rounded-lg" />
-                <div className="text-zinc-500 text-base font-normal leading-normal">24h electricity</div>
-              </div>
+              {dataFromServer.amenities.slice(3, 7).map((item, idx) => (
+                <div key={idx} className="flex justify-start items-center gap-4">
+                  <div className="w-6 h-6 bg-black bg-opacity-5 rounded-lg" />
+                  <div className="text-zinc-500 text-base font-normal leading-normal">{item}</div>
+                </div>
+              ))}
             </div>
             <div className="flex justify-start items-start gap-4">
-              <div className="flex justify-start items-center gap-4">
-                <div className="w-6 h-6 bg-black bg-opacity-5 rounded-lg" />
-                <div className="text-zinc-500 text-base font-normal leading-normal">Fire extinguisher</div>
-              </div>
-              <div className="flex justify-start items-center gap-4">
-                <div className="w-6 h-6 bg-black bg-opacity-5 rounded-lg" />
-                <div className="text-zinc-500 text-base font-normal leading-normal">Home security</div>
-              </div>
-              <div className="flex justify-start items-center gap-4">
-                <div className="w-6 h-6 bg-black bg-opacity-5 rounded-lg" />
-                <div className="text-zinc-500 text-base font-normal leading-normal">See more</div>
-              </div>
+              {dataFromServer.amenities.slice(7, 11).map((item, idx) => (
+                <div key={idx} className="flex justify-start items-center gap-4">
+                  <div className="w-6 h-6 bg-black bg-opacity-5 rounded-lg" />
+                  <div className="text-zinc-500 text-base font-normal leading-normal">{item}</div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -481,50 +509,43 @@ const ListingDetails = () => {
       </div>
 
       {/* Additional Info 2*/}
-      <div className="w-full p-4 sm:flex border flex-col justify-start items-center gap-4 sm:gap-8">
-      <div className="self-stretch text-gray-800 text-2xl font-medium leading-normal">Featured Listings</div>
-        <div className="flex flex-col sm:flex-row justify-center items-start gap-4 sm:gap-8">
+      <div className="w-full p-4 sm:p-8 md:p-16 flex flex-col justify-start items-center gap-4 sm:gap-8 md:gap-16">
+        <div className="self-stretch text-gray-800 text-2xl sm:text-3xl md:text-4xl font-medium leading-normal">Featured Listings</div>
+        <div className="flex flex-col sm:flex-row justify-center items-start gap-4 sm:gap-8 md:gap-16">
           <div className="flex flex-col justify-start items-start gap-4">
-            <div className="w-full sm:w-64 h-32 sm:h-72 relative">
+            <div className="w-full sm:w-64 md:w-96 h-32 sm:h-72 md:h-96 relative">
               <img className="w-full h-full rounded-lg" src="https://via.placeholder.com/322x272" alt="House" />
               <div className="absolute inset-0 flex justify-center items-center bg-black bg-opacity-40 rounded">
-                <div className="text-white text-sm sm:text-base font-medium leading-none">Tag Here</div>
+                <div className="text-white text-sm sm:text-base md:text-lg font-medium leading-none">Tag Here</div>
               </div>
             </div>
-            <div className="flex flex-col justify-start items-start gap-2">
-              <div className="text-gray-800 text-base sm:text-lg font-medium leading-normal">House Name Will Add Here</div>
-              <div className="text-zinc-500 text-sm sm:text-base font-normal leading-tight">1245 E Ave Oakland</div>
+            <div className="flex flex-col justify-start items-start gap-2 sm:gap-4 md:gap-8">
+              <div className="text-gray-800 text-base sm:text-lg md:text-xl font-medium leading-normal">House Name Will Add Here</div>
+              <div className="text-zinc-500 text-sm sm:text-base md:text-lg font-normal leading-tight">1245 E Ave Oakland</div>
               <div className="flex">
-                <span className="text-zinc-500 text-sm sm:text-base font-normal leading-tight">Start From:</span>
-                <span className="text-gray-800 text-sm sm:text-base font-medium leading-tight ml-1">$1,500,000</span>
+                <span className="text-zinc-500 text-sm sm:text-base md:text-lg font-normal leading-tight">Start From:</span>
+                <span className="text-gray-800 text-sm sm:text-base md:text-lg font-medium leading-tight ml-1">$1,500,000</span>
               </div>
             </div>
           </div>
           <div className="flex flex-col justify-start items-start gap-4">
-            <div className="w-full sm:w-64 h-32 sm:h-72 relative">
+            <div className="w-full sm:w-64 md:w-96 h-32 sm:h-72 md:h-96 relative">
               <img className="w-full h-full rounded-lg" src="https://via.placeholder.com/322x272" alt="House" />
               <div className="absolute inset-0 flex justify-center items-center bg-black bg-opacity-40 rounded">
-                <div className="text-white text-sm sm:text-base font-medium leading-none">Tag Here</div>
-              </div>
-              <div className="absolute top-4 right-4 flex justify-center items-center bg-black bg-opacity-30 rounded-full">
-                <div className="w-2 h-2 sm:w-3 sm:h-3 bg-white rounded-full"></div>
-              </div>
-              <div className="absolute bottom-4 right-4 flex justify-center items-center bg-black bg-opacity-30 rounded-full">
-                <div className="w-2 h-2 sm:w-3 sm:h-3 bg-white rounded-full"></div>
+                <div className="text-white text-sm sm:text-base md:text-lg font-medium leading-none">Tag Here</div>
               </div>
             </div>
-            <div className="flex flex-col justify-start items-start gap-2">
-              <div className="text-gray-800 text-base sm:text-lg font-medium leading-normal">House Name Will Add Here</div>
-              <div className="text-zinc-500 text-sm sm:text-base font-normal leading-tight">1245 E Ave Oakland</div>
-              <div className="flex">
-                <span className="text-zinc-500 text-sm sm:text-base font-normal leading-tight">Start From:</span>
-                <span className="text-gray-800 text-sm sm:text-base font-medium leading-tight ml-1">$1,500,000</span>
+            <div className="flex flex-col justify-start items-start gap-2 sm:gap-4 md:gap-8">
+              <div className="text-gray-800 text-base sm:text-lg md:text-xl font-medium leading-normal">House Name Will Add Here</div>
+                <div className="text-zinc-500 text-sm sm:text-base md:text-lg font-normal leading-tight">1245 E Ave Oakland</div>
+                <div className="flex">
+                  <span className="text-zinc-500 text-sm sm:text-base md:text-lg font-normal leading-tight">Start From:</span>
+                  <span className="text-gray-800 text-sm sm:text-base md:text-lg font-medium leading-tight ml-1">$1,500,000</span>
+                </div>
               </div>
             </div>
-          </div>
         </div>
       </div>
-
     </div>
   )
 }
