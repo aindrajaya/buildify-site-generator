@@ -12,7 +12,7 @@ import Arrow2 from "../public/assets/images/arrow-down.png";
 function Form() {
   return (
     <div className=" w-[100%] py-[60px] flex-col justify-center items-center gap-2 flex">
-      <div className=" w-[100%] px-[50px] py-20 bg-blue-600 bg-opacity-10 justify-center md:justify-between items-center gap-[161px] flex flex-col md:flex-row">
+      <div className=" w-[100%] px-[25px] md:px-[50px] py-20 bg-blue-600 bg-opacity-10 justify-center md:justify-between items-center gap-[161px] flex flex-col md:flex-row">
         <div className=" w-[100%] md:w-[442px] flex-col justify-start items-start gap-4 inline-flex">
           <div className=" self-stretch text-gray-800 text-[36px] font-medium leading-10">
             Talk to a Buildify agent

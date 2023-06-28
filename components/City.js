@@ -11,8 +11,8 @@ import City8 from "../public/assets/images/city8.png";
 
 function City() {
   return (
-    <div className=" w-[100%] h-[100%] px-[50px] py-[60px] bg-white flex-col justify-start items-center gap-[60px] inline-flex">
-      <div className=" h-[111px] flex-col justify-start items-center gap-4 flex">
+    <div className=" w-[100%] h-[100%] px-[25px] md:px-[50px] py-[60px] bg-white flex-col justify-start items-center gap-[60px] inline-flex">
+      <div className=" h-[100%] mt-8 flex-col justify-start items-center gap-4 flex">
         <div className=" self-stretch text-center text-gray-800 text-[36px] font-medium leading-10">
           Explore Homes on Buildify
         </div>
