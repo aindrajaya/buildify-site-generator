@@ -41,6 +41,7 @@ const SearchForm = () => {
         <button
           className="px-2 md:px-6 py-2 bg-blue-600 rounded-lg justify-start items-center gap-2 flex"
           onClick={() => clicked(valueInput)}
+          disabled={valueInput === 0 || valueInput === ''}
         >
           <div className="text-white text-[10px] md:text-[16px] font-medium leading-normal">
             Search
