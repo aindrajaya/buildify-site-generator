@@ -1,14 +1,18 @@
 import React, {useState} from 'react'
 import Spinner from "../components/utils/Spinner"
+import {useRouter} from "next/navigation"
 
 const SearchForm = () => {
   const [valueInput, setValueInput] = useState("")
   const [isHandling, setIsHandling] = useState(false);
+  const router = useRouter()
   console.log(valueInput, "input value")
   const clicked = (params) => {
     setIsHandling(true)
     // alert(params) //to handle data
-    
+    // router.push(`/pages/search-page?search=${params}`)
+    const url = `/pages/search-page?searchQuery=${params}`;
+    router.push(url);
     setTimeout(() => {
       setIsHandling(false)
     }, 5000)
