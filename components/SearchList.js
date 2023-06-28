@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import React, {useState} from "react";
+import React, {useState, useEffect} from "react";
 import Link from "next/link";
 
 import Map from "../public/assets/images/map.png";
@@ -14,6 +14,8 @@ import layer2logo from "../public/assets/icons/Layer2.svg";
 //utils
 import {formatToUSD} from "../utils/converter"
 import Spinner from "./utils/Spinner";
+import { CardSkeletonCard, CardSkeletonLine } from "./utils/CardSkeleton";
+// import LoadingSpinner from "./utils/LoadingSpinner";
 
 const SearchList = ({buildings, isLoading}) => {
   console.log(isLoading, "loading state")
@@ -23,6 +25,18 @@ const SearchList = ({buildings, isLoading}) => {
   const toggleDropdownNewListing = () => {
     setDropdownNewListingOpen(!dropdownNewListingOpen);
   };
+
+  const [showContent, setShowContent] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowContent(true);
+    }, 7000);
+
+    return () => {
+      clearTimeout(timer); // Clear the timer if the component is unmounted before the delay
+    };
+  }, []);
 
   return (
     <div>
@@ -142,11 +156,13 @@ const SearchList = ({buildings, isLoading}) => {
         </>
       ):(
         <div className="flex flex-col lg:flex-row justify-between items-center gap-8 py-4 lg:py-8 px-4">
-          {isLoading ? (<Spinner />):(
+          {showContent ? (
             <div className="flex flex-col">
               <h3 className="text-black font-bold text-2xl">No Data</h3>
               <p className="text-black text-lg">{total} search results</p>
             </div>
+          ) : (
+            <CardSkeletonLine />
           )}
         </div>
       )}
