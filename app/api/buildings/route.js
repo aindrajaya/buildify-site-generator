@@ -23,6 +23,6 @@ export async function GET(req, res) {
     return NextResponse.json(data);
   } catch (error) {
     console.error('Error fetching listing data:', error);
-    return NextResponse.json({ error: 'Internal Server Error' });
+    return NextResponse.json({ error: error });
   }
 }
