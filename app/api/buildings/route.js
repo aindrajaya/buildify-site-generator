@@ -6,7 +6,7 @@ export async function GET(req, res) {
     method: 'GET',
     headers: {
       accept: 'application/json',
-      'X-BLOBR-KEY': process.env.API_KEY_BUILDIFY
+      'X-BLOBR-KEY': process.env.NEXT_PUBLIC_API_KEY_BUILDIFY
     },
   };
 
@@ -17,7 +17,7 @@ export async function GET(req, res) {
     console.log(querySearch, "data from server");
     // console.log(search, "data from server");
     // const querySearch = "do"
-    const response = await fetch(`https://api.getbuildify.com/${process.env.PRODUCT_ID_BUILDIFY}/search_listings?search=${querySearch}`, options)
+    const response = await fetch(`https://api.getbuildify.com/${process.env.NEXT_PUBLIC_PRODUCT_ID_BUILDIFY}/search_listings?search=${querySearch}`, options)
     // const response = await fetch(`https://api.getbuildify.com/${process.env.PRODUCT_ID_BUILDIFY}/search_listings?page=1&perPage=5`, options);
     const data = await response.json();
     return NextResponse.json(data);
