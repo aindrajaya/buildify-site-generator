@@ -6,11 +6,11 @@ import FooterLogo from "../public/assets/images/logo-footer.png";
 function Footer() {
   return (
     <div>
-      <div className=" w-[100%] h-[100%] px-[50px] pb-28 md:pb-0 bg-blue-600 flex-col justify-start items-start inline-flex">
+      <div className=" w-[100%] h-[100%] px-[25px] md:px-[50px] pb-28 md:pb-0 bg-blue-600 flex-col justify-start items-start inline-flex">
         <div className=" self-stretch pt-[60px] pb-8 border-zinc-400 justify-between items-start gap-6 flex flex-col md:flex-row">
           <div className=" w-[100%] flex-col justify-start items-start gap-6 inline-flex">
-            <div className=" self-stretch h-[84px] flex-col justify-start items-start gap-3 flex">
-              <div className=" w-[136px] justify-start items-center gap-2 inline-flex">
+            <div className=" self-stretch h-[100%] flex-col justify-start items-start  flex">
+              <div className=" w-[100%] justify-start items-center gap-2 inline-flex">
                 <div className=" w-8 h-8 relative">
                   <div className=" w-8 h-8 left-[-0px] top-[-0.80px] absolute">
                     <div className=" w-[17.45px] h-[16px] left-[7.27px] top-[8.80px] absolute"></div>
@@ -44,7 +44,7 @@ function Footer() {
               </div>
             </div>
           </div>
-          <div className=" flex-col justify-start items-center gap-[7px] inline-flex">
+          <div className="w-[100%] flex-col justify-start items-start md:items-end gap-[7px] inline-flex">
             <div className=" justify-start items-center gap-3 inline-flex">
               <div className=" text-center text-white text-[18px] font-medium leading-7">
                 Powered by{" "}
@@ -61,7 +61,7 @@ function Footer() {
           </div>
         </div>
         <div className=" self-stretch h-[152px] pt-8 pb-[60px] flex-col justify-start items-start gap-5 flex">
-          <div className=" self-stretch text-center text-gray-200 text-[14px] font-normal leading-tight">
+          <div className=" self-stretch text-left md:text-center text-gray-200 text-[14px] font-normal leading-tight">
             * Prices, specifications, sizes, floorplan, keyplate & occupancy are
             subject to change without notice. Maintenance & taxes are
             estimations only and are finalized on condominium registration. All
