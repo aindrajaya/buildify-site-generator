@@ -1,13 +1,13 @@
 "use client";
 import Image from "next/image";
 import React, {useState, useEffect} from "react";
-import Map from "../../public/assets/images/map.png";
-import House1 from "../../public/assets/images/house1.png";
-import House2 from "../../public/assets/images/house2.png";
-import House3 from "../../public/assets/images/house3.png";
-import House4 from "../../public/assets/images/house4.png";
-import embedLogo from "../../public/assets/icons/embedly.svg";
-import layer2logo from "../../public/assets/icons/Layer2.svg";
+import Map from "../public/assets/images/map.png";
+import House1 from "../public/assets/images/house1.png";
+import House2 from "../public/assets/images/house2.png";
+import House3 from "../public/assets/images/house3.png";
+import House4 from "../public/assets/images/house4.png";
+import embedLogo from "../public/assets/icons/embedly.svg";
+import layer2logo from "../public/assets/icons/Layer2.svg";
 import ListingDetails from "./ListingDetails"
 
 const Listing = ({id}) => {

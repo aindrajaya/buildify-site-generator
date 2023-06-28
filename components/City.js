@@ -1,13 +1,13 @@
 import Image from "next/image";
 import React from "react";
-import City1 from "../../public/assets/images/city1.png";
-import City2 from "../../public/assets/images/city2.png";
-import City3 from "../../public/assets/images/city3.png";
-import City4 from "../../public/assets/images/city4.png";
-import City5 from "../../public/assets/images/city5.png";
-import City6 from "../../public/assets/images/city6.png";
-import City7 from "../../public/assets/images/city7.png";
-import City8 from "../../public/assets/images/city8.png";
+import City1 from "../public/assets/images/city1.png";
+import City2 from "../public/assets/images/city2.png";
+import City3 from "../public/assets/images/city3.png";
+import City4 from "../public/assets/images/city4.png";
+import City5 from "../public/assets/images/city5.png";
+import City6 from "../public/assets/images/city6.png";
+import City7 from "../public/assets/images/city7.png";
+import City8 from "../public/assets/images/city8.png";
 
 function City() {
   return (

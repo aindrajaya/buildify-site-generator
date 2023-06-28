@@ -1,9 +1,9 @@
 import Image from "next/image";
 import React from "react";
-import Soon1 from "../../public/assets/images/featured1.png";
-import Soon2 from "../../public/assets/images/featured2.png";
-import Soon3 from "../../public/assets/images/featured3.png";
-import Soon4 from "../../public/assets/images/featured4.png";
+import Soon1 from "../public/assets/images/featured1.png";
+import Soon2 from "../public/assets/images/featured2.png";
+import Soon3 from "../public/assets/images/featured3.png";
+import Soon4 from "../public/assets/images/featured4.png";
 
 function ComingSoon() {
   return (

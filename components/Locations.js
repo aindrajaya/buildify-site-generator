@@ -1,6 +1,6 @@
 import Image from "next/image";
 import React from "react";
-import Arrow from "../../public/assets/images/arrow-down-blue.png";
+import Arrow from "../public/assets/images/arrow-down-blue.png";
 
 function Locations() {
   return (

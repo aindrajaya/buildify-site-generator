@@ -1,8 +1,8 @@
 import Image from "next/image";
 import React from "react";
-import Trending1 from "../../public/assets/images/trending1.png";
-import Trending2 from "../../public/assets/images/trending2.png";
-import Trending3 from "../../public/assets/images/trending3.png";
+import Trending1 from "../public/assets/images/trending1.png";
+import Trending2 from "../public/assets/images/trending2.png";
+import Trending3 from "../public/assets/images/trending3.png";
 
 function TrendListing() {
   return (

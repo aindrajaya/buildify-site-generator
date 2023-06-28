@@ -1,7 +1,7 @@
 import Image from "next/image";
 import React from "react";
-import Embedly from "../../public/assets/images/embedly.png";
-import FooterLogo from "../../public/assets/images/logo-footer.png";
+import Embedly from "../public/assets/images/embedly.png";
+import FooterLogo from "../public/assets/images/logo-footer.png";
 
 function Footer() {
   return (

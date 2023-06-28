@@ -1,13 +1,13 @@
 import React from "react";
 import Image from "next/image";
-import FormPhoto from "../../public/assets/images/form-photo.png";
-import Canada from "../../public/assets/images/canada.png";
-import TickSquare from "../../public/assets/images/tick-square.png";
-import Sms from "../../public/assets/images/sms.png";
-import Loc from "../../public/assets/images/location.png";
-import Call from "../../public/assets/images/call.png";
-import Arrow1 from "../../public/assets/images/arrow-down-form.png";
-import Arrow2 from "../../public/assets/images/arrow-down.png";
+import FormPhoto from "../public/assets/images/form-photo.png";
+import Canada from "../public/assets/images/canada.png";
+import TickSquare from "../public/assets/images/tick-square.png";
+import Sms from "../public/assets/images/sms.png";
+import Loc from "../public/assets/images/location.png";
+import Call from "../public/assets/images/call.png";
+import Arrow1 from "../public/assets/images/arrow-down-form.png";
+import Arrow2 from "../public/assets/images/arrow-down.png";
 
 function Form() {
   return (

@@ -1,9 +1,9 @@
 import Image from "next/image";
 import React from "react";
-import Featured1 from "../../public/assets/images/featured1.png";
-import Featured2 from "../../public/assets/images/featured2.png";
-import Featured3 from "../../public/assets/images/featured3.png";
-import Featured4 from "../../public/assets/images/featured4.png";
+import Featured1 from "../public/assets/images/featured1.png";
+import Featured2 from "../public/assets/images/featured2.png";
+import Featured3 from "../public/assets/images/featured3.png";
+import Featured4 from "../public/assets/images/featured4.png";
 
 function OurFeatured() {
   return (

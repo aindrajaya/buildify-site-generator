@@ -1,10 +1,10 @@
 import Image from "next/image";
 import React from "react";
-import Builder1 from "../../public/assets/images/builder1.png";
-import Builder2 from "../../public/assets/images/builder2.png";
-import Builder3 from "../../public/assets/images/builder3.png";
-import Builder4 from "../../public/assets/images/builder4.png";
-import Builder5 from "../../public/assets/images/builder5.png";
+import Builder1 from "../public/assets/images/builder1.png";
+import Builder2 from "../public/assets/images/builder2.png";
+import Builder3 from "../public/assets/images/builder3.png";
+import Builder4 from "../public/assets/images/builder4.png";
+import Builder5 from "../public/assets/images/builder5.png";
 
 function Builder() {
   return (
