@@ -2,8 +2,6 @@
 import Image from "next/image";
 import React, {useState} from "react";
 import Link from "next/link";
-import Spinner from "./utils/Spinner";
-import BigSpinner from "./utils/BigSpinner";
 
 import Map from "../public/assets/images/map.png";
 import House1 from "../public/assets/images/house1.png";
@@ -15,10 +13,11 @@ import layer2logo from "../public/assets/icons/Layer2.svg";
 
 //utils
 import {formatToUSD} from "../utils/converter"
+import Spinner from "./utils/Spinner";
 
-const SearchList = ({buildings}) => {
+const SearchList = ({buildings, isLoading}) => {
+  console.log(isLoading, "loading state")
   const {total, results, page, perPage} = buildings
-  // console.log(results, "data from server di searc list")
   
   const [dropdownNewListingOpen, setDropdownNewListingOpen] = useState(false);
   const toggleDropdownNewListing = () => {
@@ -27,114 +26,133 @@ const SearchList = ({buildings}) => {
 
   return (
     <div>
-      <div className="flex flex-col lg:flex-row justify-between items-center gap-8 py-4 lg:py-8 px-4">
-        <div className="flex flex-col">
-          <h3 className="text-black font-bold text-2xl">Data</h3>
-          <p className="text-black text-lg">{total} search results</p>
-        </div>
-        <div className="relative">
-          <button
-            id="dropdownNavbarLink"
-            data-dropdown-toggle="dropdownNavbar"
-            className="md:px-6 md:py-3 rounded-lg border-solid border-2 border-gray-200 flex items-center justify-between w-full text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent"
-            onClick={toggleDropdownNewListing}
-            aria-expanded={toggleDropdownNewListing ? "true" : "false"}
-          >
-            New Listing{" "}
-            <svg
-              className="w-5 h-5 ml-1"
-              aria-hidden="true"
-              fill="currentColor"
-              viewBox="0 0 20 20"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                fillRule="evenodd"
-                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                clipRule="evenodd"
-              ></path>
-            </svg>
-          </button>
-          {dropdownNewListingOpen && (
-            <div
-              id="dropdownNavbar"
-              className="z-10 absolute mt-2 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600"
-            >
-              <ul
-                className="py-2 text-sm text-gray-700 dark:text-gray-400"
-                aria-labelledby="dropdownNavbarLink"
+      {total !== 0 && results ? (
+        <>
+          <div className="flex flex-col lg:flex-row justify-between items-center gap-8 py-4 lg:py-8 px-4">
+            <div className="flex flex-col">
+              <h3 className="text-black font-bold text-2xl">{results[0].region+`, `+results[0].state} </h3>
+              <p className="text-black text-lg">{total} search results</p>
+            </div>
+            <div className="relative">
+              <button
+                id="dropdownNavbarLink"
+                data-dropdown-toggle="dropdownNavbar"
+                className="md:px-6 md:py-3 rounded-lg border-solid border-2 border-gray-200 flex items-center justify-between w-full text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent"
+                onClick={toggleDropdownNewListing}
+                aria-expanded={toggleDropdownNewListing ? "true" : "false"}
               >
-                <li>
-                  <a
-                    href="#"
-                    className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
-                  >
-                    Menu 1
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
-                  >
-                    Menu 2
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#"
-                    className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
-                  >
-                    Menu 3
-                  </a>
-                </li>
-              </ul>
-              <div className="py-1">
-                <a
-                  href="#"
-                  className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-400 dark:hover:text-white"
+                New Listing{" "}
+                <svg
+                  className="w-5 h-5 ml-1"
+                  aria-hidden="true"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                  xmlns="http://www.w3.org/2000/svg"
                 >
-                  Sign out
-                </a>
-              </div>
+                  <path
+                    fillRule="evenodd"
+                    d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                    clipRule="evenodd"
+                  ></path>
+                </svg>
+              </button>
+              {dropdownNewListingOpen && (
+                <div
+                  id="dropdownNavbar"
+                  className="z-10 absolute mt-2 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600"
+                >
+                  <ul
+                    className="py-2 text-sm text-gray-700 dark:text-gray-400"
+                    aria-labelledby="dropdownNavbarLink"
+                  >
+                    <li>
+                      <a
+                        href="#"
+                        className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                      >
+                        Menu 1
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="#"
+                        className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                      >
+                        Menu 2
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="#"
+                        className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                      >
+                        Menu 3
+                      </a>
+                    </li>
+                  </ul>
+                  <div className="py-1">
+                    <a
+                      href="#"
+                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-400 dark:hover:text-white"
+                    >
+                      Sign out
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 px-8">
+            {results && results.length > 0 ? (
+              results.map(result => (
+                <div key={result.objectID}>
+                  {result.objectID && result.coverPhoto && result.coverPhoto.url && result.name && result.geographicAddress && result.startPrice !== undefined ? (
+                  <Link href={`/pages/listings/${result.objectID}`}>
+                    <div className="w-auto h-56 overflow-hidden rounded-2xl">
+                      <div className="relative w-full h-full">
+                        <Image
+                          src={result?.coverPhoto.url}
+                          alt="Map"
+                          layout="fill"
+                          objectFit="cover"
+                          className="rounded-2xl"
+                        />
+                      </div>
+                    </div>
+      
+                    <div className="mb-6 mt-4">
+                      <h4 className="text-black font-medium text-xl">
+                        {result?.name}
+                      </h4>
+                      <p className="text-gray-500 text-lg my-1">{result?.geographicAddress}</p>
+                      <p className="text-gray-500 text-lg my-1">
+                        Start From: <span className="text-black">${result?.startPrice}</span>
+                      </p>
+                    </div>
+                  </Link>
+                  ) : (
+                    <Spinner />
+                  )}
+                </div>
+              ))
+            ) : (
+              <h1>No data</h1>
+            )}
+          </div>
+        </>
+      ):(
+        <div className="flex flex-col lg:flex-row justify-between items-center gap-8 py-4 lg:py-8 px-4">
+          {isLoading ? (<Spinner />):(
+            <div className="flex flex-col">
+              <h3 className="text-black font-bold text-2xl">No Data</h3>
+              <p className="text-black text-lg">{total} search results</p>
             </div>
           )}
         </div>
+      )}
+      
 
-      </div>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 px-8">
-        {results.map(result => (
-          <div key={result.objectID}>
-            {result.objectID && result.coverPhoto && result.coverPhoto.url && result.name && result.geographicAddress && result.startPrice !== undefined ? (
-              <Link href={`/pages/listings/${result.objectID}`}>
-                <div className="w-auto h-56 overflow-hidden rounded-2xl">
-                  <div className="relative w-full h-full">
-                    <Image
-                      src={result?.coverPhoto.url}
-                      alt="Map"
-                      layout="fill"
-                      objectFit="cover"
-                      className="rounded-2xl"
-                    />
-                  </div>
-                </div>
-
-                <div className="mb-6 mt-4">
-                  <h4 className="text-black font-medium text-xl">
-                    {result?.name}
-                  </h4>
-                  <p className="text-gray-500 text-lg my-1">{result?.geographicAddress}</p>
-                  <p className="text-gray-500 text-lg my-1">
-                    Start From: <span className="text-black">${result?.startPrice}</span>
-                  </p>
-                </div>
-              </Link>
-            ):(
-              <BigSpinner />
-            )}
-          </div>
-        ))}
-      </div>
+      
       
       <nav aria-label="Page navigation example">
         <ul className="flex justify-center items-center my-5">

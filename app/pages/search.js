@@ -5,6 +5,7 @@ import Map from "../../public/assets/images/map.png";
 import Navbar from "../../components/Navbar";
 import Search from "../../components/Search";
 import SearchList from "../../components/SearchList";
+import rawData from "../../rawData"
 
 export default function SearchPage({query}) {
   /**
@@ -26,27 +27,29 @@ export default function SearchPage({query}) {
       name: "",
       geographicAddress: "",
       startPrice: 0,
-
+      region: "",
+      state: ""
     }],
     total: 0
   })
-  // console.log(rawData)
+  const [getError, setGetError] = useState()
+  const [isLoading, setIsLoading] = useState(false)
 
   useEffect( () => {
     const getData = async () => {
       try {
-        // const res = await fetch(`http://localhost:3000/api/buildings?paramsQuery=${query}`);
-        const res = await fetch(`https://buildify-site-generator.vercel.app/api/buildings?paramsQuery=${query}`);
+        const res = await fetch(`http://localhost:3000/api/buildings?paramsQuery=${query}`);
+        // const res = await fetch(`https://buildify-site-generator.vercel.app/api/buildings?paramsQuery=${query}`);
         const data = await res.json()
         console.log(data, "get with query")
-        setBuildings(data) 
-        // if(data === null || undefined){
-        //   setBuildings(rawData)
-        // }     
+        // if(data.error) setGetError(data.error)
+        setBuildings(data)
+        setIsLoading(false)
       } catch (error) {
         console.error(error)
       }
     }
+    // setIsLoading(true)
     getData()
     // setBuildings(rawData)
   }, [query])
@@ -79,7 +82,7 @@ export default function SearchPage({query}) {
           </div>
         </div>
         <div className="overflow-y-auto w-full lg:w-1/2">
-          <SearchList buildings={buildings}/>
+          <SearchList buildings={buildings} error={getError} isLoading={isLoading} setIsLoading={setIsLoading}/>
         </div>
       </div>
     </div>
