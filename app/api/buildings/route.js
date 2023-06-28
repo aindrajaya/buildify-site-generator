@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import {parse} from "url"
 
 export async function GET(req, res) {
   const options = {
@@ -10,8 +11,13 @@ export async function GET(req, res) {
   };
 
   try {
-    const query = "do"
-    const response = await fetch(`https://api.getbuildify.com/${process.env.PRODUCT_ID_BUILDIFY}/search_listings?search=${query}&perPage=10&referrences=builders`, options)
+    const { query } = parse(req.url, true);
+    const querySearch = query.paramsQuery || null;
+
+    console.log(querySearch, "data from server");
+    // console.log(search, "data from server");
+    // const querySearch = "do"
+    const response = await fetch(`https://api.getbuildify.com/${process.env.PRODUCT_ID_BUILDIFY}/search_listings?search=${querySearch}`, options)
     // const response = await fetch(`https://api.getbuildify.com/${process.env.PRODUCT_ID_BUILDIFY}/search_listings?page=1&perPage=5`, options);
     const data = await response.json();
     return NextResponse.json(data);

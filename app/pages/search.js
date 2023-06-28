@@ -6,30 +6,50 @@ import Navbar from "../../components/Navbar";
 import Search from "../../components/Search";
 import SearchList from "../../components/SearchList";
 
-import {rawData} from "../../rawData"
+export default function SearchPage({query}) {
+  /**
+   * page
+   * pages
+   * perPage
+   * results
+   * total
+   */
+  const [buildings, setBuildings] = useState({
+    page: 0,
+    pages: 0,
+    perPage: 0,
+    results: [{
+      objectID: "",
+      coverPhoto: {
+        url: "",
+      },
+      name: "",
+      geographicAddress: "",
+      startPrice: 0,
 
-export default function SearchPage() {
-  const [buildings, setBuildings] = useState()
+    }],
+    total: 0
+  })
   // console.log(rawData)
 
-  const getData = async () => {
-    try {
-      const res = await fetch("http://localhost:3000/api/buildings");
-      const data = await res.json()
-      console.log(data)
-      // setBuildings(data) 
-      // if(data === null || undefined){
-      //   setBuildings(rawData)
-      // }     
-    } catch (error) {
-      console.error(error)
-    }
-  }
-
   useEffect( () => {
-    // getData()
-    setBuildings(rawData)
-  }, [])
+    const getData = async () => {
+      try {
+        // const res = await fetch(`http://localhost:3000/api/buildings?paramsQuery=${query}`);
+        const res = await fetch(`https://buildify-site-generator.vercel.app/api/buildings?paramsQuery=${query}`);
+        const data = await res.json()
+        console.log(data, "get with query")
+        setBuildings(data) 
+        // if(data === null || undefined){
+        //   setBuildings(rawData)
+        // }     
+      } catch (error) {
+        console.error(error)
+      }
+    }
+    getData()
+    // setBuildings(rawData)
+  }, [query])
 
   return (
     // <div className="bg-white">
@@ -59,7 +79,7 @@ export default function SearchPage() {
           </div>
         </div>
         <div className="overflow-y-auto w-full lg:w-1/2">
-          <SearchList buildings={rawData}/>
+          <SearchList buildings={buildings}/>
         </div>
       </div>
     </div>
