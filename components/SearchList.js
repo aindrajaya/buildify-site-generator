@@ -20,6 +20,7 @@ import { CardSkeletonCard, CardSkeletonLine } from "./utils/CardSkeleton";
 const SearchList = ({buildings, isLoading}) => {
   console.log(isLoading, "loading state")
   const {total, results, page, perPage} = buildings
+  console.log(total)
   
   const [dropdownNewListingOpen, setDropdownNewListingOpen] = useState(false);
   const toggleDropdownNewListing = () => {
@@ -117,8 +118,7 @@ const SearchList = ({buildings, isLoading}) => {
             </div>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 px-8">
-            {results && results.length > 0 ? (
-              results.map(result => (
+            {results.map(result => (
                 <div key={result.objectID}>
                   {result.objectID && result.coverPhoto && result.coverPhoto.url && result.name && result.geographicAddress && result.startPrice !== undefined ? (
                   <Link href={`/pages/listings/${result.objectID}`}>
@@ -148,10 +148,7 @@ const SearchList = ({buildings, isLoading}) => {
                     <Spinner />
                   )}
                 </div>
-              ))
-            ) : (
-              <h1>No data</h1>
-            )}
+              ))}
           </div>
         </>
       ):(
