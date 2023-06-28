@@ -1,9 +1,9 @@
 "use client";
 import React from "react";
 import Image from "next/image";
-import Navbar from "../components/Navbar";
-import Search from "../components/Search";
-import Listing from "../components/Listing";
+import Navbar from "../../components/Navbar";
+import Search from "../../components/Search";
+import Listing from "../../components/Listing";
 import Map from "../../public/assets/images/map.png";
 
 function ListingPage({id}) {

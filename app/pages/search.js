@@ -2,9 +2,9 @@
 import React, {useEffect, useState} from "react";
 import Image from "next/image";
 import Map from "../../public/assets/images/map.png";
-import Navbar from "../components/Navbar";
-import Search from "../components/Search";
-import SearchList from "../components/SearchList";
+import Navbar from "../../components/Navbar";
+import Search from "../../components/Search";
+import SearchList from "../../components/SearchList";
 
 import {rawData} from "../../rawData"
 
