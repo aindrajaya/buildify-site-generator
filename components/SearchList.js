@@ -2,6 +2,8 @@
 import Image from "next/image";
 import React, {useState} from "react";
 import Link from "next/link";
+import Spinner from "./utils/Spinner";
+import BigSpinner from "./utils/BigSpinner";
 
 import Map from "../public/assets/images/map.png";
 import House1 from "../public/assets/images/house1.png";
@@ -27,7 +29,7 @@ const SearchList = ({buildings}) => {
     <div>
       <div className="flex flex-col lg:flex-row justify-between items-center gap-8 py-4 lg:py-8 px-4">
         <div className="flex flex-col">
-          <h3 className="text-black font-bold text-2xl">{results[0].region}, {results[0].state}</h3>
+          <h3 className="text-black font-bold text-2xl">Data</h3>
           <p className="text-black text-lg">{total} search results</p>
         </div>
         <div className="relative">
@@ -100,33 +102,36 @@ const SearchList = ({buildings}) => {
         </div>
 
       </div>
-
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 px-8">
         {results.map(result => (
           <div key={result.objectID}>
-            <Link href={`/pages/listings/${result.objectID}`}>
-              <div className="w-auto h-56 overflow-hidden rounded-2xl">
-                <div className="relative w-full h-full">
-                  <Image
-                    src={result?.coverPhoto.url}
-                    alt="Map"
-                    layout="fill"
-                    objectFit="cover"
-                    className="rounded-2xl"
-                  />
+            {result.objectID && result.coverPhoto && result.coverPhoto.url && result.name && result.geographicAddress && result.startPrice !== undefined ? (
+              <Link href={`/pages/listings/${result.objectID}`}>
+                <div className="w-auto h-56 overflow-hidden rounded-2xl">
+                  <div className="relative w-full h-full">
+                    <Image
+                      src={result?.coverPhoto.url}
+                      alt="Map"
+                      layout="fill"
+                      objectFit="cover"
+                      className="rounded-2xl"
+                    />
+                  </div>
                 </div>
-              </div>
 
-              <div className="mb-6 mt-4">
-                <h4 className="text-black font-medium text-xl">
-                  {result?.name}
-                </h4>
-                <p className="text-gray-500 text-lg my-1">{result?.geographicAddress}</p>
-                <p className="text-gray-500 text-lg my-1">
-                  Start From: <span className="text-black">${result?.startPrice}</span>
-                </p>
-              </div>
-            </Link>
+                <div className="mb-6 mt-4">
+                  <h4 className="text-black font-medium text-xl">
+                    {result?.name}
+                  </h4>
+                  <p className="text-gray-500 text-lg my-1">{result?.geographicAddress}</p>
+                  <p className="text-gray-500 text-lg my-1">
+                    Start From: <span className="text-black">${result?.startPrice}</span>
+                  </p>
+                </div>
+              </Link>
+            ):(
+              <BigSpinner />
+            )}
           </div>
         ))}
       </div>
