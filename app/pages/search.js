@@ -38,8 +38,8 @@ export default function SearchPage({query}) {
   useEffect( () => {
     const getData = async () => {
       try {
-        const res = await fetch(`http://localhost:3000/api/buildings?paramsQuery=${query}`);
-        // const res = await fetch(`https://buildify-site-generator.vercel.app/api/buildings?paramsQuery=${query}`);
+        // const res = await fetch(`http://localhost:3000/api/buildings?paramsQuery=${query}`);
+        const res = await fetch(`https://buildify-site-generator.vercel.app/api/buildings?paramsQuery=${query}`);
         const data = await res.json()
         console.log(data, "get with query")
         // if(data.error) setGetError(data.error)
@@ -55,19 +55,6 @@ export default function SearchPage({query}) {
   }, [query])
 
   return (
-    // <div className="bg-white">
-    //   <div className="fixed w-full z-10 block">
-    //     <Navbar />
-    //     <Search />
-    //   </div>
-
-    //   <div className="grid grid-cols-2 md:grid-cols-2 gap-8">
-    //     <div className="relative right-0">
-    //       <Image className="fixed w-1/2" src={Map} alt="Map" />
-    //     </div>
-    //     <SearchList />
-    //   </div>
-    // </div>
     <div className="bg-white flex flex-col">
       <div className="relative w-full z-10 block">
         <Navbar />
