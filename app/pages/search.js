@@ -74,8 +74,8 @@ export default function SearchPage({query}) {
   useEffect( () => {
     const getData = async () => {
       try {
-        const res = await fetch(`http://localhost:3000/api/buildings/search?paramsQuery=${query}`);
-        // const res = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/search?paramsQuery=${query}`);
+        // const res = await fetch(`http://localhost:3000/api/buildings/search?paramsQuery=${query}`);
+        const res = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/search?paramsQuery=${query}`);
         const data = await res.json()
         console.log(data, "get with query")
         // if(data.error) setGetError(data.error)
