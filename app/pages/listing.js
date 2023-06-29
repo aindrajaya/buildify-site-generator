@@ -7,6 +7,8 @@ import Listing from "../../components/Listing";
 import Map from "../../public/assets/images/map.png";
 
 function ListingPage({id}) {
+  // console.log(id, "data from listing page")
+
   return (
     <div className="bg-white flex flex-col">
       <div className="relative w-full z-10 block">
