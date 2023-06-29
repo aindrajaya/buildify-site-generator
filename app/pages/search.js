@@ -6,6 +6,7 @@ import Navbar from "../../components/Navbar";
 import Search from "../../components/Search";
 import SearchList from "../../components/SearchList";
 import rawData from "../../rawData"
+import MarkerInfoWindow from "../../components/MapComponent/MarkerInfoWindow"
 
 export default function SearchPage({query}) {
   /**
@@ -32,18 +33,54 @@ export default function SearchPage({query}) {
     }],
     total: 0
   })
+    /**
+   * results
+   *  geographicAddress
+   *  _geoloc
+   *    lat
+   *    lng
+   *  logo
+   *    url
+   *  objectID
+   *  name
+   *  photos []
+   *   url
+   *  listingId
+   *  startPrice 
+   *  amenities
+   */
+  // const [resultToMap, setResultToMap] = useState({
+  //   geographicAddress: "",
+  //   _geoloc: {
+  //     lat: 0,
+  //     lng: 0,
+  //   },
+  //   logo:{
+  //     url: "",
+  //   },
+  //   objectID: "",
+  //   name: "",
+  //   photos: [{
+  //     url: "",
+  //   }],
+  //   listingId:"",
+  //   startPrice: 0,
+  //   amenities: []
+  // })
+  const [resultToMap, setResultToMap] = useState()
   const [getError, setGetError] = useState()
   const [isLoading, setIsLoading] = useState(false)
 
   useEffect( () => {
     const getData = async () => {
       try {
-        // const res = await fetch(`http://localhost:3000/api/buildings/search?paramsQuery=${query}`);
-        const res = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/search?paramsQuery=${query}`);
+        const res = await fetch(`http://localhost:3000/api/buildings/search?paramsQuery=${query}`);
+        // const res = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/search?paramsQuery=${query}`);
         const data = await res.json()
         console.log(data, "get with query")
         // if(data.error) setGetError(data.error)
         setBuildings(data)
+        setResultToMap(data.results)
         setIsLoading(false)
       } catch (error) {
         console.error(error)
@@ -65,7 +102,8 @@ export default function SearchPage({query}) {
         {/* <MapLayer /> */}
         <div className="relative w-full lg:w-1/2">
           <div className="sticky top-0 overflow-hidden">
-            <Image className="w-full object-cover" src={Map} alt="Map" />
+            {/* <Image className="w-full object-cover" src={Map} alt="Map" /> */}
+            <MarkerInfoWindow showToMap={resultToMap || []}/>
           </div>
         </div>
         <div className="overflow-y-auto w-full lg:w-1/2">
