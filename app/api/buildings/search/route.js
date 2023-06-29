@@ -2,6 +2,9 @@ import { NextResponse } from "next/server";
 import {parse} from "url"
 
 export async function GET(req, res) {
+  const { query } = parse(req.url, true);
+  const querySearch = query.paramsQuery || null;
+
   const options = {
     method: 'GET',
     headers: {
@@ -11,12 +14,7 @@ export async function GET(req, res) {
   };
 
   try {
-    const { query } = parse(req.url, true);
-    const querySearch = query.paramsQuery || null;
-
     console.log(querySearch, "data from server");
-    // console.log(search, "data from server");
-    // const querySearch = "do"
     const response = await fetch(`https://api.getbuildify.com/${process.env.PRODUCT_ID_BUILDIFY}/search_listings?search=${querySearch}`, options)
     // const response = await fetch(`https://api.getbuildify.com/${process.env.PRODUCT_ID_BUILDIFY}/search_listings?page=1&perPage=5`, options);
     const data = await response.json();
