@@ -25,7 +25,11 @@ const ListingDetails = ({data}) => {
     ccOrMaintFee: 0,
     completionDate: "",
     parkingCost: 0,
-    amenities: []
+    amenities: [],
+    _geoloc: {
+      lat: 0,
+      lng: 0,
+    }
   })
   console.log(dataFromServer, "get data detiails from listing details")
   const [isModalOpen, setIsModalOpen] = useState(false);
