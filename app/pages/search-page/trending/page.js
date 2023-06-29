@@ -1,6 +1,6 @@
 "use client"
 import { useSearchParams } from "next/navigation"
-import SearchPage from "../search"
+import SearchPage from "../../search"
 
 export default function Page() {
   // return <div>My Post: {params.slug}</div>
