@@ -8,15 +8,19 @@ const SearchForm = () => {
   const router = useRouter()
   console.log(valueInput, "input value")
   const clicked = (params) => {
-    setIsHandling(true);
-    // alert(params) //to handle data
-    // router.push(`/pages/search-page?search=${params}`)
-    const url = `/pages/search-page?searchQuery=${params}`;
-    router.push(url);
-    setTimeout(() => {
-      setIsHandling(false);
-    }, 5000);
-    setValueInput("");
+    if(valueInput === ""){
+      alert("Please insert a Search value")
+    } else {
+      setIsHandling(true);
+      // alert(params) //to handle data
+      // router.push(`/pages/search-page?search=${params}`)
+      const url = `/pages/search-page?searchQuery=${params}`;
+      router.push(url);
+      setTimeout(() => {
+        setIsHandling(false);
+      }, 5000);
+      setValueInput("");
+    }
   };
 
   return (
@@ -41,7 +45,6 @@ const SearchForm = () => {
         <button
           className="px-2 md:px-6 py-2 bg-blue-600 rounded-lg justify-start items-center gap-2 flex"
           onClick={() => clicked(valueInput)}
-          disabled={valueInput === 0 || valueInput === ''}
         >
           <div className="text-white text-[10px] md:text-[16px] font-medium leading-normal">
             Search
