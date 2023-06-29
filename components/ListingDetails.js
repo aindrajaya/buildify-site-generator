@@ -5,12 +5,11 @@ import UnitName from "./Modal/UnitName";
 
 //Utils
 import {LoadingSpinner} from "../components/utils/LoadingSpinner"
-import {CardSkeletonSingle} from "../components/utils/CardSkeleton"
+import CardSkeletonSingle from './utils/CardSkeletonSingle';
 import Link from 'next/link';
 
 const ListingDetails = ({data}) => {
   console.log(data, "from listing details")
-  const [dataId, setDataId] = useState("")
   let dataIdNew = data
   const [isLoading, setIsLoading] = useState(false)
   const [dataFromServer, setDataFromServer]= useState({ 
@@ -25,16 +24,13 @@ const ListingDetails = ({data}) => {
     type: "",
     ccOrMaintFee: 0,
     completionDate: "",
+    parkingCost: 0,
     amenities: []
   })
   console.log(dataFromServer, "get data detiails from listing details")
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
-    // setIsLoading(true)
-    // if(data !== dataId){
-    //   setDataId(data)
-    // }
     setIsLoading(true)
     async function fetchData(){
       try {
@@ -107,7 +103,7 @@ const ListingDetails = ({data}) => {
           <div className="h-6 flex-col justify-start items-start gap-2 mb-4">
             <div>
               <div className="text-zinc-500 text-base font-normal leading-tight">Start From:</div>
-              <span className="text-gray-800 text-base font-medium leading-tight">$ {isLoading? <CardSkeletonSingle /> : dataFromServer.startPrice || "Not Showed"}</span>
+              <span className="text-gray-800 text-base font-medium leading-tight">$ {isLoading? <LoadingSpinner /> : dataFromServer.startPrice || "Not Showed"}</span>
             </div>
           </div>
         </div>
@@ -172,11 +168,11 @@ const ListingDetails = ({data}) => {
             </div>
             <div className="p-0 flex-col justify-start items-start gap-2">
               <div className="self-stretch text-zinc-700 text-base font-medium leading-normal">Total Parking</div>
-              <div className="self-stretch text-zinc-500 text-base font-normal leading-normal">0</div>
+              <div className="self-stretch text-zinc-500 text-base font-normal leading-normal">{isLoading? <CardSkeletonSingle /> : dataFromServer.parkingCost || "0"}</div>
             </div>
             <div className="p-0 flex-col justify-start items-start gap-2">
               <div className="self-stretch text-zinc-700 text-base font-medium leading-normal">Maintenance</div>
-              <div className="self-stretch text-zinc-500 text-base font-normal leading-normal">$ {isLoading? <CardSkeletonSingle /> : dataFromServer.ccOrMaintFee}</div>
+              <div className="self-stretch text-zinc-500 text-base font-normal leading-normal">{isLoading? <CardSkeletonSingle /> : `$ `+dataFromServer.ccOrMaintFee}</div>
             </div>
             {/* Second Column */}
             <div className="p-0 flex-col justify-start items-start gap-2">
@@ -184,8 +180,8 @@ const ListingDetails = ({data}) => {
               <div className="self-stretch text-zinc-500 text-base font-normal leading-normal">{isLoading? <CardSkeletonSingle /> : dataFromServer.completionDate || "TBA"}</div>
             </div>
             <div className="p-0 flex-col justify-start items-start gap-2">
-              <div className="self-stretch text-zinc-700 text-base font-medium leading-normal">Other Option</div>
-              <div className="self-stretch text-zinc-500 text-base font-normal leading-normal">Add here</div>
+              <div className="self-stretch text-zinc-700 text-base font-medium leading-normal">Property Taxes</div>
+              <div className="self-stretch text-zinc-500 text-base font-normal leading-normal">TBA</div>
             </div>
             <div className="p-0 flex-col justify-start items-start gap-2">
               <div className="self-stretch text-zinc-700 text-base font-medium leading-normal">Other Option</div>
@@ -193,8 +189,8 @@ const ListingDetails = ({data}) => {
             </div>
             {/* Third column */}
             <div className="p-0 flex-col justify-start items-start gap-2">
-              <div className="self-stretch text-zinc-700 text-base font-medium leading-normal">Property Taxes</div>
-              <div className="self-stretch text-zinc-500 text-base font-normal leading-normal">1%</div>
+              <div className="self-stretch text-zinc-700 text-base font-medium leading-normal">Other Option</div>
+              <div className="self-stretch text-zinc-500 text-base font-normal leading-normal">Add here</div>
             </div>
             <div className="p-0 opacity-0 flex-col justify-start items-start gap-2">
               <div className="self-stretch text-zinc-700 text-base font-medium leading-normal">Home Type</div>
@@ -414,8 +410,6 @@ const ListingDetails = ({data}) => {
         <div className="p-0 rounded-lg justify-start items-center gap-2 inline-flex">
           <div className="text-blue-600 text-base md:text-lg font-medium leading-normal">See More</div>
         </div>
-
-        
       </div>
 
       {/* Lead */}
@@ -510,41 +504,47 @@ const ListingDetails = ({data}) => {
       </div>
 
       {/* Additional Info 2*/}
-      <div className="w-full p-4 sm:p-8 md:p-16 flex flex-col justify-start items-center gap-4 sm:gap-8 md:gap-16">
-        <div className="self-stretch text-gray-800 text-2xl sm:text-3xl md:text-4xl font-medium leading-normal">Featured Listings</div>
-        <div className="flex flex-col sm:flex-row justify-center items-start gap-4 sm:gap-8 md:gap-16">
+      <div className="w-full p-4 sm:flex border flex-col justify-start items-center gap-4 sm:gap-8">
+      <div className="self-stretch text-gray-800 text-2xl font-medium leading-normal">Featured Listings</div>
+        <div className="flex flex-col sm:flex-row justify-center items-start gap-4 sm:gap-8">
           <div className="flex flex-col justify-start items-start gap-4">
-            <div className="w-full sm:w-64 md:w-96 h-32 sm:h-72 md:h-96 relative">
+            <div className="w-full sm:w-64 h-32 sm:h-72 relative">
               <img className="w-full h-full rounded-lg" src="https://via.placeholder.com/322x272" alt="House" />
               <div className="absolute inset-0 flex justify-center items-center bg-black bg-opacity-40 rounded">
-                <div className="text-white text-sm sm:text-base md:text-lg font-medium leading-none">Tag Here</div>
+                <div className="text-white text-sm sm:text-base font-medium leading-none">Tag Here</div>
               </div>
             </div>
-            <div className="flex flex-col justify-start items-start gap-2 sm:gap-4 md:gap-8">
-              <div className="text-gray-800 text-base sm:text-lg md:text-xl font-medium leading-normal">House Name Will Add Here</div>
-              <div className="text-zinc-500 text-sm sm:text-base md:text-lg font-normal leading-tight">1245 E Ave Oakland</div>
+            <div className="flex flex-col justify-start items-start gap-2">
+              <div className="text-gray-800 text-base sm:text-lg font-medium leading-normal">House Name Will Add Here</div>
+              <div className="text-zinc-500 text-sm sm:text-base font-normal leading-tight">1245 E Ave Oakland</div>
               <div className="flex">
-                <span className="text-zinc-500 text-sm sm:text-base md:text-lg font-normal leading-tight">Start From:</span>
-                <span className="text-gray-800 text-sm sm:text-base md:text-lg font-medium leading-tight ml-1">$1,500,000</span>
+                <span className="text-zinc-500 text-sm sm:text-base font-normal leading-tight">Start From:</span>
+                <span className="text-gray-800 text-sm sm:text-base font-medium leading-tight ml-1">$1,500,000</span>
               </div>
             </div>
           </div>
           <div className="flex flex-col justify-start items-start gap-4">
-            <div className="w-full sm:w-64 md:w-96 h-32 sm:h-72 md:h-96 relative">
+            <div className="w-full sm:w-64 h-32 sm:h-72 relative">
               <img className="w-full h-full rounded-lg" src="https://via.placeholder.com/322x272" alt="House" />
               <div className="absolute inset-0 flex justify-center items-center bg-black bg-opacity-40 rounded">
-                <div className="text-white text-sm sm:text-base md:text-lg font-medium leading-none">Tag Here</div>
+                <div className="text-white text-sm sm:text-base font-medium leading-none">Tag Here</div>
+              </div>
+              <div className="absolute top-4 right-4 flex justify-center items-center bg-black bg-opacity-30 rounded-full">
+                <div className="w-2 h-2 sm:w-3 sm:h-3 bg-white rounded-full"></div>
+              </div>
+              <div className="absolute bottom-4 right-4 flex justify-center items-center bg-black bg-opacity-30 rounded-full">
+                <div className="w-2 h-2 sm:w-3 sm:h-3 bg-white rounded-full"></div>
               </div>
             </div>
-            <div className="flex flex-col justify-start items-start gap-2 sm:gap-4 md:gap-8">
-              <div className="text-gray-800 text-base sm:text-lg md:text-xl font-medium leading-normal">House Name Will Add Here</div>
-                <div className="text-zinc-500 text-sm sm:text-base md:text-lg font-normal leading-tight">1245 E Ave Oakland</div>
-                <div className="flex">
-                  <span className="text-zinc-500 text-sm sm:text-base md:text-lg font-normal leading-tight">Start From:</span>
-                  <span className="text-gray-800 text-sm sm:text-base md:text-lg font-medium leading-tight ml-1">$1,500,000</span>
-                </div>
+            <div className="flex flex-col justify-start items-start gap-2">
+              <div className="text-gray-800 text-base sm:text-lg font-medium leading-normal">House Name Will Add Here</div>
+              <div className="text-zinc-500 text-sm sm:text-base font-normal leading-tight">1245 E Ave Oakland</div>
+              <div className="flex">
+                <span className="text-zinc-500 text-sm sm:text-base font-normal leading-tight">Start From:</span>
+                <span className="text-gray-800 text-sm sm:text-base font-medium leading-tight ml-1">$1,500,000</span>
               </div>
             </div>
+          </div>
         </div>
       </div>
     </div>
