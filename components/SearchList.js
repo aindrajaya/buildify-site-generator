@@ -14,8 +14,7 @@ import layer2logo from "../public/assets/icons/Layer2.svg";
 //utils
 import {formatToUSD} from "../utils/converter"
 import Spinner from "./utils/Spinner";
-import { CardSkeletonCard, CardSkeletonLine } from "./utils/CardSkeleton";
-// import LoadingSpinner from "./utils/LoadingSpinner";
+import CardSkeletonLine from "./utils/CardSkeletonLine"
 
 const SearchList = ({buildings, isLoading}) => {
   console.log(isLoading, "loading state")
