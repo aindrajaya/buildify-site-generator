@@ -9,8 +9,9 @@ import CardSkeletonSingle from './utils/CardSkeletonSingle';
 import Link from 'next/link';
 
 const ListingDetails = ({data}) => {
-  console.log(data, "from listing details")
+  // console.log(data, "from listing details component")
   let dataIdNew = data
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false)
   const [dataFromServer, setDataFromServer]= useState({ 
     region: '',
@@ -31,9 +32,8 @@ const ListingDetails = ({data}) => {
       lng: 0,
     }
   })
-  console.log(dataFromServer, "get data detiails from listing details")
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
+  console.log(dataFromServer, "get data detiails from listing details component")
+  
   useEffect(() => {
     setIsLoading(true)
     async function fetchData(){
