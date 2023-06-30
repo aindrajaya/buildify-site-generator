@@ -132,14 +132,19 @@ Marker.propTypes = {
 //   }),
 // };
 
-export default function MarkerInfoWindow({showToMap}) {
+export default function MarkerInfoWindow({showToMap, singleData}) {
   console.log(showToMap, "data dari search result di market info window")
   const [places, setPlaces] = React.useState([]);
   console.log(places, "update data")
 
   React.useEffect(() => {
-    const updateData = showToMap && showToMap.map((get) => ({...get, show: false}))
-    setPlaces(updateData)
+    if(!singleData){
+      const updateData = showToMap && showToMap.map((get) => ({...get, show: false})) 
+      setPlaces(updateData)
+    } else {
+      const updateData = singleData ? { ...singleData, show: false } : null;
+      setPlaces(updateData)
+    }
     
 
     // fetch('/api/trial')
@@ -149,7 +154,7 @@ export default function MarkerInfoWindow({showToMap}) {
     //     console.log(data.results, "return data results from place json")
     //     // setPlaces(updatedPlaces);
     //   });
-  }, [showToMap]);
+  }, [showToMap, singleData]);
 
   const onChildClickCallback = (key) => {
     setPlaces((prevPlaces) =>
@@ -163,6 +168,32 @@ export default function MarkerInfoWindow({showToMap}) {
     );
   };
 
+  const renderMarkers = () => {
+    if (singleData) {
+      // Render a single marker
+      return (
+        <Marker
+          key={singleData.id}
+          lat={singleData.lat}
+          lng={singleData.lng}
+          name={singleData.name}
+          show={singleData.show} 
+          place={singleData}
+        />
+      );
+    }
+
+    if (showToMap.length > 0) {
+      // Render multiple markers
+      return showToMap.map((place) => (
+        <Marker key={place.objectID} lat={place._geoloc.lat} lng={place._geoloc.lng} show={place.show} place={place}/>
+      ));
+    }
+
+    // No data to show
+    return null;
+  };
+
   return (
     <>
       {!isEmpty(places) && (
@@ -172,10 +203,14 @@ export default function MarkerInfoWindow({showToMap}) {
           bootstrapURLKeys={{ key: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
           onChildClick={onChildClickCallback}
         >
+          {/* {singleData && (
+            <Marker key={singleData.objectID} lat={singleData._geoloc.lat} lng={singleData._geoloc.lng} show={singleData.show} place={singleData}/>
+          )}
           {showToMap.name !== "" && places.map((place) => (
             // <Marker key={place.id} lat={place.geometry.location.lat} lng={place.geometry.location.lng} show={place.show} place={place}/>
             <Marker key={place.objectID} lat={place._geoloc.lat} lng={place._geoloc.lng} show={place.show} place={place}/>
-          ))}
+          ))} */}
+          {renderMarkers()}
         </GoogleMap>
       )}
     </>
