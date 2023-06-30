@@ -173,19 +173,19 @@ export default function MarkerInfoWindow({showToMap, singleData}) {
       // Render a single marker
       return (
         <Marker
-          key={singleData.id}
-          lat={singleData.lat}
-          lng={singleData.lng}
-          name={singleData.name}
-          show={singleData.show} 
-          place={singleData}
+          key={places?.id}
+          lat={places?.lat}
+          lng={places?.lng}
+          name={places?.name}
+          show={places?.show} 
+          place={places}
         />
       );
     }
 
-    if (showToMap.length > 0) {
+    if (places.length > 0) {
       // Render multiple markers
-      return showToMap.map((place) => (
+      return places.map((place) => (
         <Marker key={place.objectID} lat={place._geoloc.lat} lng={place._geoloc.lng} show={place.show} place={place}/>
       ));
     }
