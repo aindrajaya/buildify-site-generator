@@ -1,27 +1,27 @@
-import React, { useState } from 'react'
-import {useRouter} from "next/navigation"
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 
 const SearchBox = () => {
-  const router = useRouter()
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
 
   const handleInputChange = (e) => {
     setSearchQuery(e.target.value);
-  }
+  };
 
   const handleKeyDownEnter = (e) => {
-    if(e.key === "Enter"){
+    if (e.key === "Enter") {
       e.preventDefault();
-      searchTermQuery(searchQuery)
+      searchTermQuery(searchQuery);
     }
-  }
+  };
 
-  const searchTermQuery = (params) =>{
+  const searchTermQuery = (params) => {
     //Handle API request for search based on term
     const url = `/pages/search-page?searchQuery=${params}`;
     router.push(url);
-    setSearchQuery("")
-  }
+    setSearchQuery("");
+  };
 
   return (
     <div>
@@ -63,7 +63,7 @@ const SearchBox = () => {
         </div>
       </form>
     </div>
-  )
-}
+  );
+};
 
-export default SearchBox
+export default SearchBox;
