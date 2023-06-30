@@ -3,7 +3,7 @@ import React, {useEffect, useState} from "react";
 import Image from "next/image";
 import Map from "../../public/assets/images/map.png";
 import Navbar from "../../components/Navbar";
-import Search from "../../components/Search";
+import FilterComponent from "../../components/FilterComponent";
 import SearchList from "../../components/SearchList";
 import rawData from "../../rawData"
 import MarkerInfoWindow from "../../components/MapComponent/MarkerInfoWindow"
@@ -75,13 +75,13 @@ export default function SearchPage({query}) {
     const getData = async () => {
       try {
         let res;
-        // if(query !== "trending-listings" || "featured-listings") res = await fetch(`http://localhost:3000/api/buildings/search?paramsQuery=${query}`);
-        // if(query === "featured-listings") res = await fetch(`http://localhost:3000/api/listings/featured`);
-        // if(query === "trending-listings") res = await fetch(`http://localhost:3000/api/listings/trending`);
+        if(query !== "trending-listings" || "featured-listings") res = await fetch(`http://localhost:3000/api/buildings/search?paramsQuery=${query}`);
+        if(query === "featured-listings") res = await fetch(`http://localhost:3000/api/listings/featured`);
+        if(query === "trending-listings") res = await fetch(`http://localhost:3000/api/listings/trending`);
 
-        if(query !== "trending-listings" || "featured-listings") res = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/search?paramsQuery=${query}`);
-        if(query === "featured-listings") res = await fetch(`https://buildify-site-generator.vercel.app/api/listings/featured`);
-        if(query === "trending-listings") res = await fetch(`https://buildify-site-generator.vercel.app/api/listings/trending`);
+        // if(query !== "trending-listings" || "featured-listings") res = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/search?paramsQuery=${query}`);
+        // if(query === "featured-listings") res = await fetch(`https://buildify-site-generator.vercel.app/api/listings/featured`);
+        // if(query === "trending-listings") res = await fetch(`https://buildify-site-generator.vercel.app/api/listings/trending`);
         // const res = await fetch(`http://localhost:3000/api/buildings/search?paramsQuery=${query}`);
         // const res = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/search?paramsQuery=${query}`);
         const data = await res.json()
@@ -103,7 +103,7 @@ export default function SearchPage({query}) {
     <div className="bg-white flex flex-col">
       <div className="relative w-full z-10 block">
         <Navbar />
-        <Search />
+        <FilterComponent />
       </div>
 
       <div className="flex flex-wrap">
