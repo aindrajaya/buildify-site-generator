@@ -1,15 +1,44 @@
-import React from "react";
-import CardSlider from "./CardSlider"
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+
+import CardSlider from "./CardSlider"
+import Spinner from "./utils/Spinner";
+// import CardSkeletonCard from "./utils/CardSkeletonCard"
+
 
 function OurFeatured() {
   const router = useRouter()
+  const [featuredItems, setFeaturedItems] = useState()
 
   const viewAllClicked = () => {
     const url = `/pages/search-page?searchQuery=featured-listings`;
     const url2 = `/pages/search-page?`;
     router.push(url);
   }
+
+  const getFeaturedData = async () => {
+    try {
+      const res  = await fetch(`http://localhost:3000/api/listings/featured`)
+      const data = await res.json()
+      setFeaturedItems(data)
+    } catch (error) {
+      console.log(error, "error to fetch in feature slide listing")
+    }
+  }
+
+  useEffect(() => {
+    getFeaturedData()
+  }, [])
+
+  console.log(featuredItems, "data get for slider")
+
+  // if (featuredItems === undefined) {
+  //   <div className="flex justify-center items-center">
+  //       <CardSkeletonCard />
+  //       <CardSkeletonCard />
+  //       <CardSkeletonCard />
+  //     </div>
+  // }
 
   return (
     <div className=" w-[100%] h-[100%] px-[50px] py-[60px] bg-neutral-100 flex-col justify-start items-start gap-[60px] inline-flex">
@@ -25,7 +54,7 @@ function OurFeatured() {
         </div>
       </div>
       {/* <div className=" self-stretch gap-6 flex flex-col lg:flex-row  items-start md:items-center"> */}
-      <CardSlider handleItems={4} category={"featured"}/>
+      <CardSlider handleItems={4} category={"featured"} items={featuredItems}/>
       {/* </div> */}
     </div>
   );
