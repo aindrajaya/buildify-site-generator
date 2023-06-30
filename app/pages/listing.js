@@ -1,25 +1,72 @@
 "use client";
-import React from "react";
+import React, {useState, useEffect} from "react";
 import Image from "next/image";
 import Navbar from "../../components/Navbar";
-import Search from "../../components/Search";
+import FilterComponent from "../../components/FilterComponent";
 import Listing from "../../components/Listing";
 import Map from "../../public/assets/images/map.png";
+import MarkerInfoWindow from "@/components/MapComponent/MarkerInfoWindow";
 
 function ListingPage({id}) {
-  // console.log(id, "data from listing page")
+  /**
+   * Issues
+   * 1. Has an issue that the map point is not in the right place when clicked list of building
+   * 2. the data lat, lng not in the right position
+   */
+
+  console.log(id, "data from listing page")
+  let dataIdNew = id
+  const [isLoading, setIsLoading] = useState(false)
+  const [dataFromServer, setDataFromServer]= useState({ 
+    region: '',
+    name: '',
+    coverPhoto: {
+      url: "",
+    },
+    geographicAddress: "",
+    startPrice: 0,
+    summary: "",
+    type: "",
+    ccOrMaintFee: 0,
+    completionDate: "",
+    parkingCost: 0,
+    amenities: [],
+    _geoloc: {
+      lat: 0,
+      lng: 0,
+    }
+  })
+
+  // console.log(dataFromServer, "get data from server to send in map")
+
+  useEffect(() => {
+    setIsLoading(true)
+    async function fetchData(){
+      try {
+        const response = await fetch(`http://localhost:3000/api/buildings/detailbuilding?id=${dataIdNew}`);
+        // const response = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/detailbuilding?id=${dataIdNew}`);
+        const data = await response.json();
+        setDataFromServer(data);
+        setIsLoading(false)
+      } catch (error) {
+        console.error('Error fetching data:', error);
+      }
+    }
+    fetchData()
+  }, [dataIdNew])
 
   return (
     <div className="bg-white flex flex-col">
       <div className="relative w-full z-10 block">
         <Navbar />
-        <Search />
+        <FilterComponent />
       </div>
 
       <div className="flex flex-wrap">
         <div className="relative w-full lg:w-1/2">
           <div className="sticky top-0 overflow-hidden">
-            <Image className="w-full object-cover" src={Map} alt="Map" />
+            {/* <Image className="w-full object-cover" src={Map} alt="Map" /> */}
+            <MarkerInfoWindow showToMap={dataFromServer || []} singleData={dataFromServer}/>
           </div>
         </div>
         <div className="overflow-y-auto w-full lg:w-1/2">
