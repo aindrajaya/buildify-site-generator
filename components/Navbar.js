@@ -1,9 +1,9 @@
 import Link from "next/link";
-import React, {useEffect, useState} from "react";
+import React, { useEffect, useState } from "react";
 
 const Navbar = () => {
-  // const [dropdownCityOpen, setDropdownCityOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(true);
+  const [isMenuOpen, setIsMenuOpen] = useState(false); // Added state for menu visibility
 
   useEffect(() => {
     const handleResize = () => {
@@ -11,21 +11,15 @@ const Navbar = () => {
     };
 
     handleResize(); // Check initial screen size
-    window.addEventListener('resize', handleResize); // Listen for window resize
+    window.addEventListener("resize", handleResize); // Listen for window resize
 
     return () => {
-      window.removeEventListener('resize', handleResize); // Cleanup the event listener
+      window.removeEventListener("resize", handleResize); // Cleanup the event listener
     };
   }, []);
 
-  // const toggleDropdownCity = () => {
-  //   setDropdownCityOpen(!dropdownCityOpen);
-  // };
-
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
   const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
+    setIsMenuOpen(!isMenuOpen); // Toggle the menu state
   };
 
   return (
@@ -46,7 +40,7 @@ const Navbar = () => {
           className="inline-flex items-center p-2 ml-3 text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
           aria-controls="navbar-default"
           onClick={toggleMenu}
-          aria-expanded="false"
+          aria-expanded={isMenuOpen ? "true" : "false"} // Added aria-expanded attribute
         >
           <span className="sr-only">Open main menu</span>
           <svg
@@ -66,10 +60,9 @@ const Navbar = () => {
 
         {/* Menu Links */}
         <div
-          className={`${
-            isMenuOpen && isMobile ? 'block' : 'hidden' || !isMobile ? "block" : "hidden"
-          } w-full md:w-auto`}
-          id="navbar-default"
+          className={`flex md:flex-row md:order-2 ${
+            isMobile ? "hidden" : "flex"
+          }`}
         >
           <ul className="font-medium flex flex-col p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-[#236BFE] md:flex-row md:space-x-8 md:mt-0 md:border-0 md:bg-[#236BFE] dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700">
             <li>
