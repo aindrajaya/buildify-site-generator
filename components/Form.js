@@ -125,7 +125,6 @@ function Form() {
                 Are you a realtor?*
               </div>
               <div className=" w-4 h-4 relative">
-                <div className=" w-4 h-4 left-0 top-0 absolute"></div>
                 <Image
                   className="w-4 h-4 left-0 top-0 absolute"
                   src={Arrow1}
