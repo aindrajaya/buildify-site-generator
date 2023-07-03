@@ -18,6 +18,28 @@ import Arrow1 from "../public/assets/images/arrow-down-form.png";
 import Arrow2 from "../public/assets/images/arrow-down.png";
 import ArrowLeft from "../public/assets/icons/arrowleft.svg"
 import Pen from "../public/assets/icons/pen.svg"
+import Featured1 from "../public/assets/images/featured1.png";
+import Featured2 from "../public/assets/images/featured2.png";
+import Featured3 from "../public/assets/images/featured3.png";
+import Featured4 from "../public/assets/images/featured4.png";
+
+import CardSlider from "./CardSlider";
+
+
+const cardDataFeatured = [
+  { id: 1, imageSrc: Featured1 },
+  { id: 2, imageSrc: Featured2 },
+  { id: 3, imageSrc: Featured3 },
+  { id: 4, imageSrc: Featured4 },
+  { id: 5, imageSrc: Featured1 },
+  { id: 6, imageSrc: Featured2 },
+  { id: 7, imageSrc: Featured3 },
+  { id: 8, imageSrc: Featured4 },
+  { id: 9, imageSrc: Featured1 },
+  { id: 10, imageSrc: Featured2 },
+  { id: 11, imageSrc: Featured3 },
+  { id: 12, imageSrc: Featured4 },
+];
 
 const ListingDetails = ({ data }) => {
   // console.log(data, "from listing details component")
@@ -47,6 +69,23 @@ const ListingDetails = ({ data }) => {
     dataFromServer,
     "get data detiails from listing details component"
   );
+
+  const [featuredItems, setFeaturedItems] = useState()
+
+  const getFeaturedData = async () => {
+    try {
+      // const res  = await fetch(`http://localhost:3000/api/listings/featured`)
+      const res = await fetch(`https://buildify-site-generator.vercel.app/api/listings/featured`);
+      const data = await res.json()
+      setFeaturedItems(data)
+    } catch (error) {
+      console.log(error, "error to fetch in feature slide listing")
+    }
+  }
+
+  useEffect(() => {
+    getFeaturedData()
+  }, [])
 
   useEffect(() => {
     setIsLoading(true);
@@ -776,7 +815,7 @@ const ListingDetails = ({ data }) => {
         <div className="self-stretch text-gray-800 text-2xl font-medium leading-normal">
           Featured Listings
         </div>
-        <div className="flex flex-col sm:flex-row justify-center items-center md:items-start gap-4 sm:gap-8 mt-8 md:mt-0">
+        {/* <div className="flex flex-col sm:flex-row justify-center items-center md:items-start gap-4 sm:gap-8 mt-8 md:mt-0">
           <div className="flex flex-col justify-start items-start gap-4">
             <div className="w-full sm:w-64 h-32 sm:h-72 relative">
               <img
@@ -843,8 +882,11 @@ const ListingDetails = ({ data }) => {
               </div>
             </div>
           </div>
-        </div>
+        </div> */}
+        <CardSlider handleItems={2} category={"featured"} items={featuredItems}/>
       </div>
+
+              
     </div>
   );
 };
