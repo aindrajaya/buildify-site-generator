@@ -471,11 +471,11 @@ const FilterComponent = () => {
                 )}
               </li>
               <li className="relative">
-                <div className="w-full p-4 bg-white shadow justify-between items-center gap-4 inline-flex">
+                <div className="w-full p-2 bg-white justify-between items-center gap-4 inline-flex">
                   <div 
-                    className="block md:px-2 md:py-1 text-gray-900 hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent"
+                    className=" md:px-2 md:py-1 text-gray-900 hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent"
                   >
-                      <div className="text-zinc-700 text-[14px] font-medium leading-tight">Clear Filters</div>
+                      <div className="text-zinc-700 text-[14px] font-medium">Clear Filters</div>
                   </div>
                   <div className={`${!isMobile ? "md:hidden" : ""} bg-blue-500 px-6 py-3 bg-blue-600 rounded-lg justify-center items-center gap-3 flex`}>
                       <div className="text-white text-[16px] font-medium leading-normal">Apply Filter</div>
