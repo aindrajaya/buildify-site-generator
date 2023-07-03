@@ -207,7 +207,7 @@ const ListingDetails = ({ data, singleData }) => {
             </div>
           </div>
         </div>
-        <div className="col-span-2">
+        <div className="md:col-span-2 col-span-3">
           <div className="w-full px-6 py-4 bg-blue-600 rounded-lg justify-center items-center gap-12 flex">
             <div className="text-white text-base font-medium leading-normal">
               Request to Apply
@@ -635,7 +635,7 @@ const ListingDetails = ({ data, singleData }) => {
             onClick={setIsModalOpen}
             className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
           >
-            <div className="h-2 px-6 py-2 md:py-12 bg-blue-600 rounded-lg justify-start items-center gap-2 inline-flex">
+            <div className="h-2 px-5 py-5 md:py-8 bg-blue-600 rounded-lg justify-start items-center gap-2 inline-flex">
               <div className="text-white text-base md:text-lg font-medium leading-tight">
                 Register to View
               </div>
