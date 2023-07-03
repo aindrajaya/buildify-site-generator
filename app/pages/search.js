@@ -109,7 +109,7 @@ export default function SearchPage({query}) {
       <div className="flex flex-wrap">
         {/* <MapLayer /> */}
         <div className="relative w-full lg:w-1/2">
-          <div className="sticky top-0 overflow-hidden">
+          <div className="sticky top-0 overflow-hidden h-[100vh]">
             {/* <Image className="w-full object-cover" src={Map} alt="Map" /> */}
             <MarkerInfoWindow showToMap={resultToMap || []}/>
           </div>
