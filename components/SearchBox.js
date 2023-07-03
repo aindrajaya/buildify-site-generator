@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 
-const SearchBox = () => {
+const SearchBox = ({isMobile}) => {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -24,7 +24,7 @@ const SearchBox = () => {
   };
 
   return (
-    <div>
+    <div className={`${isMobile? "w-80": ""}`}>
       <form>
         <label
           htmlFor="default-search"
