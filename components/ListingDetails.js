@@ -24,6 +24,7 @@ import Featured3 from "../public/assets/images/featured3.png";
 import Featured4 from "../public/assets/images/featured4.png";
 import Designer from "../public/assets/icons/designer.svg"
 import Developer from "../public/assets/icons/developer.svg"
+import TickCircle from "../public/assets/icons/tick-circle.svg"
 
 import CardSlider from "./CardSlider";
 import MarkerInfoWindow from "./MapComponent/MarkerInfoWindow";
@@ -180,74 +181,6 @@ const ListingDetails = ({ data, singleData }) => {
       </div>
 
       {/* Name and Price */}
-      {/* <div className="self-stretch px-8 pt-4 pb-8 border-t border-gray-200 flex-col md:flex-row md:justify-between items-start md:gap-12">
-        <div className="p-0 flex-col justify-start items-start gap-12">
-          <div className="h-16 flex-col justify-start items-start gap-2 mb-4">
-            <div className="text-gray-800 text-2xl font-medium leading-loose">
-              {isLoading ? <CardSkeletonSingle /> : dataFromServer.name}
-            </div>
-            <div className="text-zinc-500 text-base font-normal leading-normal">
-              {isLoading ? (
-                <CardSkeletonSingle />
-              ) : (
-                dataFromServer.geographicAddress
-              )}
-            </div>
-          </div>
-          <div className="h-6 flex-col justify-start items-start gap-2 mb-4">
-            <div>
-              <div className="text-zinc-500 text-base font-normal leading-tight">
-                Start From:
-              </div>
-              <span className="text-gray-800 text-base font-medium leading-tight">
-                ${" "}
-                {isLoading ? (
-                  <LoadingSpinner />
-                ) : (
-                  dataFromServer.startPrice || "Not Showed"
-                )}
-              </span>
-            </div>
-          </div>
-        </div>
-        <div className="w-full md:w-160px px-6 py-4 bg-blue-600 rounded-lg justify-center items-center gap-12 flex md:mt-12">
-          <div className="text-white text-base font-medium leading-normal">
-            Request to Apply
-          </div>
-        </div>
-      </div> */}
-      {/* <div className="self-stretch px-8 pt-4 pb-8 border-t border-gray-200 flex-col md:flex-row md:justify-between items-start md:gap-12">
-        <div className="p-0 flex-col justify-start items-start gap-12">
-          <div className="h-16 flex-col justify-start items-start gap-2 mb-4">
-            <div className="text-gray-800 text-2xl font-medium leading-loose">
-              {isLoading ? <CardSkeletonSingle /> : dataFromServer.name}
-            </div>
-            <div className="text-zinc-500 text-base font-normal leading-normal">
-              {isLoading ? <CardSkeletonSingle /> : dataFromServer.geographicAddress}
-            </div>
-          </div>
-          <div className="h-6 flex-col justify-start items-start gap-2 mb-4">
-            <div>
-              <div className="text-zinc-500 text-base font-normal leading-tight">
-                Start From:
-              </div>
-              <span className="text-gray-800 text-base font-medium leading-tight">
-                ${" "}
-                {isLoading ? (
-                  <LoadingSpinner />
-                ) : (
-                  dataFromServer.startPrice || "Not Showed"
-                )}
-              </span>
-            </div>
-          </div>
-        </div>
-        <div className="w-full md:w-160px px-6 py-4 bg-blue-600 rounded-lg justify-center items-center gap-12 flex md:mt-12">
-          <div className="text-white text-base font-medium leading-normal">
-            Request to Apply
-          </div>
-        </div>
-      </div> */}
       <div className="self-stretch px-8 pt-4 pb-8 border-t border-gray-200 grid md:grid-cols-5 gap-8 items-start">
         <div className="col-span-3">
           <div className="flex-col justify-start items-start gap-2 mb-4">
@@ -282,9 +215,6 @@ const ListingDetails = ({ data, singleData }) => {
           </div>
         </div>
       </div>
-
-
-
 
       {/* Description */}
       <div className="self-stretch p-8 border-t border-gray-200 flex-col justify-start items-start gap-4">
@@ -461,54 +391,25 @@ const ListingDetails = ({ data, singleData }) => {
       </div>
 
       {/* Amenities */}
-      <div className="self-stretch p-8 border-t border-gray-200 grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="self-stretch p-8 border-t border-gray-200 flex overflow-x-auto gap-4">
         <div className="flex-col justify-start items-start gap-4">
           <div className="text-gray-800 text-2xl font-medium leading-normal">
             Amenities
           </div>
-          <div className="flex-col justify-start items-start gap-6">
-            <div className="flex justify-start items-start gap-4">
-              {dataFromServer.amenities?.slice(0, 3).map((item, idx) => (
-                <div
-                  key={idx}
-                  className="flex justify-start items-center gap-4"
-                >
-                  <div className="w-6 h-6 bg-black bg-opacity-5 rounded-lg" />
-                  <div className="text-zinc-500 text-base font-normal leading-normal">
-                    {item}
-                  </div>
+          <div className="grid grid-cols-2 gap-4">
+            {dataFromServer.amenities?.map((item, idx) => (
+              <div key={idx} className="flex justify-start items-center gap-4">
+                <Image src={TickCircle} alt="Tick circle" />
+                <div className="text-zinc-500 text-base font-normal leading-normal">
+                  {item}
                 </div>
-              ))}
-            </div>
-            <div className="flex justify-start items-start gap-4">
-              {dataFromServer.amenities?.slice(3, 7).map((item, idx) => (
-                <div
-                  key={idx}
-                  className="flex justify-start items-center gap-4"
-                >
-                  <div className="w-6 h-6 bg-black bg-opacity-5 rounded-lg" />
-                  <div className="text-zinc-500 text-base font-normal leading-normal">
-                    {item}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="flex justify-start items-start gap-4">
-              {dataFromServer.amenities?.slice(7, 11).map((item, idx) => (
-                <div
-                  key={idx}
-                  className="flex justify-start items-center gap-4"
-                >
-                  <div className="w-6 h-6 bg-black bg-opacity-5 rounded-lg" />
-                  <div className="text-zinc-500 text-base font-normal leading-normal">
-                    {item}
-                  </div>
-                </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
+
+
 
       {/* Additional Info 1 */}
       <div className="self-stretch p-8 border-t border-gray-200 grid grid-cols-1 gap-4">
