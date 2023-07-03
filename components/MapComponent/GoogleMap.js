@@ -5,7 +5,7 @@ import GooglMapReact from "google-map-react";
 
 const Wrapper = styled.main`
   width: 100%;
-  height: 100vh;
+  height: 100%;
   object-fit: contain;
   padding: 2px;
   border-radius: 10px;
