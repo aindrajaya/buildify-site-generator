@@ -22,6 +22,8 @@ import Featured1 from "../public/assets/images/featured1.png";
 import Featured2 from "../public/assets/images/featured2.png";
 import Featured3 from "../public/assets/images/featured3.png";
 import Featured4 from "../public/assets/images/featured4.png";
+import Designer from "../public/assets/icons/designer.svg"
+import Developer from "../public/assets/icons/developer.svg"
 
 import CardSlider from "./CardSlider";
 
@@ -240,37 +242,49 @@ const ListingDetails = ({ data }) => {
         </div>
         <div className="self-stretch p-0 justify-start items-center gap-8 flex flex-col md:flex-row mt-8 md:mt-0">
           <div className="px-2 flex-col justify-start items-center gap-2 inline-flex">
-            <div className="w-12 h-12 bg-black bg-opacity-5 rounded-lg border border border-gray-100" />
-            <div className="p-0 flex-col justify-start items-center gap-2 flex">
+            {/* <div className="w-12 h-12 bg-black bg-opacity-5 rounded-lg border border border-gray-100" /> */}
+            <Image 
+              src={Designer}
+              alt="designer partner"
+            />
+            {/* <div className="p-0 flex-col justify-start items-center gap-2 flex">
               <div className="text-center text-gray-800 text-base font-medium leading-tight">
                 Designer
               </div>
               <div className="text-center text-zinc-500 text-sm font-normal leading-none">
                 General Motors
               </div>
-            </div>
+            </div> */}
           </div>
           <div className="px-2 flex-col justify-start items-center gap-2 inline-flex">
-            <div className="w-12 h-12 bg-black bg-opacity-5 rounded-lg border border border-gray-100" />
-            <div className="p-0 flex-col justify-start items-center gap-2 flex">
+            {/* <div className="w-12 h-12 bg-black bg-opacity-5 rounded-lg border border border-gray-100" /> */}
+            <Image 
+              src={Developer}
+              alt="developer partner"
+            />
+            {/* <div className="p-0 flex-col justify-start items-center gap-2 flex">
               <div className="text-center text-gray-800 text-base font-medium leading-tight">
                 Developer
               </div>
               <div className="text-center text-zinc-500 text-sm font-normal leading-none">
                 Valero Energy
               </div>
-            </div>
+            </div> */}
           </div>
           <div className="px-2 flex-col justify-start items-center gap-2 inline-flex">
-            <div className="w-12 h-12 bg-black bg-opacity-5 rounded-lg border border border-gray-100" />
-            <div className="p-0 flex-col justify-start items-center gap-2 flex">
+            {/* <div className="w-12 h-12 bg-black bg-opacity-5 rounded-lg border border border-gray-100" /> */}
+            <Image 
+              src={Designer}
+              alt="designer partner"
+            />
+            {/* <div className="p-0 flex-col justify-start items-center gap-2 flex">
               <div className="text-center text-gray-800 text-base font-medium leading-tight">
                 Designer
               </div>
               <div className="text-center text-zinc-500 text-sm font-normal leading-none">
                 ConocoPhillips
               </div>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
@@ -886,7 +900,6 @@ const ListingDetails = ({ data }) => {
         <CardSlider handleItems={2} category={"featured"} items={featuredItems}/>
       </div>
 
-              
     </div>
   );
 };
