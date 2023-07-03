@@ -16,6 +16,8 @@ import Loc from "../public/assets/images/location.png";
 import Call from "../public/assets/images/call.png";
 import Arrow1 from "../public/assets/images/arrow-down-form.png";
 import Arrow2 from "../public/assets/images/arrow-down.png";
+import ArrowLeft from "../public/assets/icons/arrowleft.svg"
+import Pen from "../public/assets/icons/pen.svg"
 
 const ListingDetails = ({ data }) => {
   // console.log(data, "from listing details component")
@@ -79,7 +81,11 @@ const ListingDetails = ({ data }) => {
         <div className="px-8 md:px-4 lg:px-8 justify-start items-center gap-4 md:gap-2 lg:gap-10 flex">
           <div className="p-0 rounded-lg justify-start items-center gap-2 flex">
             <div className="w-6 h-6 md:w-[20px] md:h-[20px] relative">
-              <div className="w-6 h-6 left-0 top-0 absolute bg-gray-800" />
+              {/* <div className="w-6 h-6 left-0 top-0 absolute bg-gray-800" /> */}
+              <Image 
+                src={ArrowLeft}
+                alt="arrow left"
+              />
             </div>
             <Link href={"/pages/search-page"}>
               <div className="text-gray-800 text-lg md:text-base font-medium leading-normal">
@@ -92,7 +98,11 @@ const ListingDetails = ({ data }) => {
               {isLoading ? <CardSkeletonSingle /> : dataFromServer.region}
             </div>
             <div className="w-4 h-4 md:w-[20px] md:h-[20px] relative">
-              <div className="w-4 h-4 left-0 top-0 absolute bg-zinc-300" />
+              <Image 
+                src={Pen}
+                alt="arrow left"
+              />
+              {/* <div className="w-4 h-4 left-0 top-0 absolute bg-zinc-300" /> */}
             </div>
             <div className="text-zinc-700 text-base md:text-sm font-medium leading-tight">
               {isLoading ? <CardSkeletonSingle /> : dataFromServer.name}

@@ -20,7 +20,7 @@ const Listing = ({ id }) => {
 
   return (
     <div>
-      <div className="flex flex-col lg:flex-row justify-between items-center gap-8 py-4 lg:py-8 px-4">
+      {/* <div className="flex flex-col lg:flex-row justify-between items-center gap-8 py-4 lg:py-8 px-4">
         <div className="flex flex-col">
           <h3 className="text-black font-bold text-2xl">Oakland, Sydney</h3>
           <p className="text-black text-lg">456 search results</p>
@@ -93,7 +93,7 @@ const Listing = ({ id }) => {
             </div>
           )}
         </div>
-      </div>
+      </div> */}
 
       <ListingDetails data={id} />
 
