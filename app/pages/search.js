@@ -1,14 +1,14 @@
 "use client";
-import React, {useEffect, useState} from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Map from "../../public/assets/images/map.png";
 import Navbar from "../../components/Navbar";
 import FilterComponent from "../../components/FilterComponent";
 import SearchList from "../../components/SearchList";
-import rawData from "../../rawData"
-import MarkerInfoWindow from "../../components/MapComponent/MarkerInfoWindow"
+import rawData from "../../rawData";
+import MarkerInfoWindow from "../../components/MapComponent/MarkerInfoWindow";
 
-export default function SearchPage({query}) {
+export default function SearchPage({ query }) {
   /**
    * page
    * pages
@@ -20,20 +20,22 @@ export default function SearchPage({query}) {
     page: 0,
     pages: 0,
     perPage: 0,
-    results: [{
-      objectID: "",
-      coverPhoto: {
-        url: "",
+    results: [
+      {
+        objectID: "",
+        coverPhoto: {
+          url: "",
+        },
+        name: "",
+        geographicAddress: "",
+        startPrice: 0,
+        region: "",
+        state: "",
       },
-      name: "",
-      geographicAddress: "",
-      startPrice: 0,
-      region: "",
-      state: ""
-    }],
-    total: 0
-  })
-    /**
+    ],
+    total: 0,
+  });
+  /**
    * results
    *  geographicAddress
    *  _geoloc
@@ -46,7 +48,7 @@ export default function SearchPage({query}) {
    *  photos []
    *   url
    *  listingId
-   *  startPrice 
+   *  startPrice
    *  amenities
    */
   // const [resultToMap, setResultToMap] = useState({
@@ -67,37 +69,42 @@ export default function SearchPage({query}) {
   //   startPrice: 0,
   //   amenities: []
   // })
-  const [resultToMap, setResultToMap] = useState()
-  const [getError, setGetError] = useState()
-  const [isLoading, setIsLoading] = useState(false)
+  const [resultToMap, setResultToMap] = useState();
+  const [getError, setGetError] = useState();
+  const [isLoading, setIsLoading] = useState(false);
 
-  useEffect( () => {
+  useEffect(() => {
     const getData = async () => {
       try {
         let res;
-        if(query !== "trending-listings" || "featured-listings") res = await fetch(`http://localhost:3000/api/buildings/search?paramsQuery=${query}`);
-        if(query === "featured-listings") res = await fetch(`http://localhost:3000/api/listings/featured`);
-        if(query === "trending-listings") res = await fetch(`http://localhost:3000/api/listings/trending`);
+        if (query !== "trending-listings" || "featured-listings")
+          res = await fetch(
+            `http://localhost:3000/api/buildings/search?paramsQuery=${query}`
+          );
+        if (query === "featured-listings")
+          res = await fetch(`http://localhost:3000/api/listings/featured`);
+        if (query === "trending-listings")
+          res = await fetch(`http://localhost:3000/api/listings/trending`);
 
         // if(query !== "trending-listings" || "featured-listings") res = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/search?paramsQuery=${query}`);
         // if(query === "featured-listings") res = await fetch(`https://buildify-site-generator.vercel.app/api/listings/featured`);
         // if(query === "trending-listings") res = await fetch(`https://buildify-site-generator.vercel.app/api/listings/trending`);
         // const res = await fetch(`http://localhost:3000/api/buildings/search?paramsQuery=${query}`);
         // const res = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/search?paramsQuery=${query}`);
-        const data = await res.json()
-        console.log(data, "get with query")
+        const data = await res.json();
+        console.log(data, "get with query");
         // if(data.error) setGetError(data.error)
-        setBuildings(data)
-        setResultToMap(data.results)
-        setIsLoading(false)
+        setBuildings(data);
+        setResultToMap(data.results);
+        setIsLoading(false);
       } catch (error) {
-        console.error(error)
+        console.error(error);
       }
-    }
+    };
     // setIsLoading(true)
-    getData()
+    getData();
     // setBuildings(rawData)
-  }, [query])
+  }, [query]);
 
   return (
     <div className="bg-white flex flex-col">
@@ -111,13 +118,18 @@ export default function SearchPage({query}) {
         <div className="relative w-full lg:w-1/2">
           <div className="sticky top-0 overflow-hidden">
             {/* <Image className="w-full object-cover" src={Map} alt="Map" /> */}
-            <MarkerInfoWindow showToMap={resultToMap || []}/>
+            <MarkerInfoWindow showToMap={resultToMap || []} />
           </div>
         </div>
         <div className="overflow-y-auto w-full lg:w-1/2">
-          <SearchList buildings={buildings} error={getError} isLoading={isLoading} setIsLoading={setIsLoading}/>
+          <SearchList
+            buildings={buildings}
+            error={getError}
+            isLoading={isLoading}
+            setIsLoading={setIsLoading}
+          />
         </div>
       </div>
     </div>
-  ); 
+  );
 }

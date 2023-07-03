@@ -50,7 +50,9 @@ const ListingDetails = ({ data }) => {
     setIsLoading(true);
     async function fetchData() {
       try {
-        const response = await fetch(`http://localhost:3000/api/buildings/detailbuilding?id=${dataIdNew}`);
+        const response = await fetch(
+          `http://localhost:3000/api/buildings/detailbuilding?id=${dataIdNew}`
+        );
         // const response = await fetch(
         //   `https://buildify-site-generator.vercel.app/api/buildings/detailbuilding?id=${dataIdNew}`
         // );
@@ -105,7 +107,7 @@ const ListingDetails = ({ data }) => {
             src={`${
               isLoading
                 ? "https://via.placeholder.com/668x360"
-                : dataFromServer.coverPhoto.url
+                : dataFromServer.coverPhoto?.url
             }`}
             alt="Placeholder"
           />
@@ -333,7 +335,7 @@ const ListingDetails = ({ data }) => {
           </div>
           <div className="flex-col justify-start items-start gap-6">
             <div className="flex justify-start items-start gap-4">
-              {dataFromServer.amenities.slice(0, 3).map((item, idx) => (
+              {dataFromServer.amenities?.slice(0, 3).map((item, idx) => (
                 <div
                   key={idx}
                   className="flex justify-start items-center gap-4"
@@ -346,7 +348,7 @@ const ListingDetails = ({ data }) => {
               ))}
             </div>
             <div className="flex justify-start items-start gap-4">
-              {dataFromServer.amenities.slice(3, 7).map((item, idx) => (
+              {dataFromServer.amenities?.slice(3, 7).map((item, idx) => (
                 <div
                   key={idx}
                   className="flex justify-start items-center gap-4"
@@ -359,7 +361,7 @@ const ListingDetails = ({ data }) => {
               ))}
             </div>
             <div className="flex justify-start items-start gap-4">
-              {dataFromServer.amenities.slice(7, 11).map((item, idx) => (
+              {dataFromServer.amenities?.slice(7, 11).map((item, idx) => (
                 <div
                   key={idx}
                   className="flex justify-start items-center gap-4"
