@@ -10,7 +10,7 @@ import embedLogo from "../public/assets/icons/embedly.svg";
 import layer2logo from "../public/assets/icons/Layer2.svg";
 import ListingDetails from "./ListingDetails";
 
-const Listing = ({ id }) => {
+const Listing = ({ id, singleData }) => {
   // console.log(id, "data from listing component")
 
   const [dropdownNewListingOpen, setDropdownNewListingOpen] = useState(false);
@@ -95,7 +95,7 @@ const Listing = ({ id }) => {
         </div>
       </div> */}
 
-      <ListingDetails data={id} />
+      <ListingDetails data={id} singleData={singleData}/>
 
       <nav aria-label="Page navigation example">
         <ul className="flex justify-center items-center my-5">

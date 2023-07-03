@@ -26,6 +26,7 @@ import Designer from "../public/assets/icons/designer.svg"
 import Developer from "../public/assets/icons/developer.svg"
 
 import CardSlider from "./CardSlider";
+import MarkerInfoWindow from "./MapComponent/MarkerInfoWindow";
 
 
 const cardDataFeatured = [
@@ -43,7 +44,7 @@ const cardDataFeatured = [
   { id: 12, imageSrc: Featured4 },
 ];
 
-const ListingDetails = ({ data }) => {
+const ListingDetails = ({ data, singleData }) => {
   // console.log(data, "from listing details component")
   let dataIdNew = data;
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -177,7 +178,7 @@ const ListingDetails = ({ data }) => {
       </div>
 
       {/* Name and Price */}
-      <div className="self-stretch px-8 pt-4 pb-8 border border-gray-200 flex-col md:flex-row md:justify-between items-start md:gap-12">
+      <div className="self-stretch px-8 pt-4 pb-8 border-t border-gray-200 flex-col md:flex-row md:justify-between items-start md:gap-12">
         <div className="p-0 flex-col justify-start items-start gap-12">
           <div className="h-16 flex-col justify-start items-start gap-2 mb-4">
             <div className="text-gray-800 text-2xl font-medium leading-loose">
@@ -215,7 +216,7 @@ const ListingDetails = ({ data }) => {
       </div>
 
       {/* Description */}
-      <div className="self-stretch p-8 border border-gray-200 flex-col justify-start items-start gap-4">
+      <div className="self-stretch p-8 border-t border-gray-200 flex-col justify-start items-start gap-4">
         <div className="self-stretch text-gray-800 text-2xl font-medium leading-normal">
           Property Details
         </div>
@@ -236,7 +237,7 @@ const ListingDetails = ({ data }) => {
       </div>
 
       {/* Partners */}
-      <div className="self-stretch p-8 bg-white border border-gray-200 flex-col justify-start items-start gap-4 text-center md:text-left">
+      <div className="self-stretch p-8 bg-white border-t border-gray-200 flex-col justify-start items-start gap-4 text-center md:text-left">
         <div className="self-stretch text-gray-800 text-2xl font-medium leading-normal">
           Partners
         </div>
@@ -290,7 +291,7 @@ const ListingDetails = ({ data }) => {
       </div>
 
       {/* Info */}
-      <div className="self-stretch p-8 border border-gray-200 flex-col justify-start items-center gap-4 text-center md:text-left">
+      <div className="self-stretch p-8 border-t border-gray-200 flex-col justify-start items-center gap-4 text-center md:text-left">
         <div className="self-stretch text-gray-800 text-2xl font-medium leading-normal">
           Information
         </div>
@@ -389,7 +390,7 @@ const ListingDetails = ({ data }) => {
       </div>
 
       {/* Amenities */}
-      <div className="self-stretch p-8 border border-gray-200 grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="self-stretch p-8 border-t border-gray-200 grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="flex-col justify-start items-start gap-4">
           <div className="text-gray-800 text-2xl font-medium leading-normal">
             Amenities
@@ -439,7 +440,7 @@ const ListingDetails = ({ data }) => {
       </div>
 
       {/* Additional Info 1 */}
-      <div className="self-stretch p-8 border border-gray-200 grid grid-cols-1 gap-4">
+      <div className="self-stretch p-8 border-t border-gray-200 grid grid-cols-1 gap-4">
         <div className="text-gray-800 text-2xl font-medium leading-normal">
           Additional Information
         </div>
@@ -489,7 +490,7 @@ const ListingDetails = ({ data }) => {
       </div>
 
       {/* Floor Plans */}
-      <div className="self-stretch p-4 md:p-8 border border-gray-200 flex-col justify-start items-start gap-4 sm:gap-8 flex">
+      <div className="self-stretch p-4 md:p-8 border-t border-gray-200 flex-col justify-start items-start gap-4 sm:gap-8 flex">
         {/* <div className="self-stretch text-gray-800 text-2xl md:text-4xl font-medium leading-normal">Floor Plans</div> */}
         <h2 className="text-gray-800 text-2xl md:text-4xl font-medium leading-normal">
           Floor Plans
@@ -682,7 +683,7 @@ const ListingDetails = ({ data }) => {
       </div>
 
       {/* Lead */}
-      <div className="self-stretch h-auto p-8 border border-gray-200 flex-col justify-start items-start flex">
+      <div className="self-stretch h-auto p-8 border-t border-gray-200 flex-col justify-start items-start flex">
         <div className="self-stretch p-6 bg-blue-600 bg-opacity-10 rounded-lg flex-col justify-start items-start gap-8">
           <div className="h-auto p-0 mb-6 flex-col justify-start items-start gap-2">
             <div className="self-stretch text-gray-800 text-xl font-medium leading-loose">
@@ -709,16 +710,22 @@ const ListingDetails = ({ data }) => {
       </div>
 
       {/* Local Information */}
-      <div className="self-stretch h-112 p-8 border border-gray-200 flex-col justify-start items-start gap-6 sm:gap-8 flex">
+      <div className="self-stretch h-112 p-8 border-t border-gray-200 flex-col justify-start items-start gap-6 sm:gap-8 flex">
         <div className="self-stretch text-gray-800 text-2xl font-medium leading-normal">
           Where it`ll be
         </div>
         <div className="w-full h-56 sm:h-80 relative">
-          <img
+          {/* <img
             className="w-full h-full rounded-lg"
             src="https://via.placeholder.com/676x340"
             alt="Location"
-          />
+          /> */}
+          <div className="h-full">
+            <MarkerInfoWindow 
+              singleData={singleData}
+            />
+          </div>
+          
           <div className="w-48 sm:w-64 h-40 sm:h-48 p-2 sm:p-4 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 absolute flex-col justify-center items-center gap-2">
             <div className="px-4 py-2 bg-white rounded-lg shadow flex-col justify-center items-center gap-2">
               <div className="text-center text-gray-800 text-lg sm:text-xl font-normal leading-normal">
@@ -825,7 +832,7 @@ const ListingDetails = ({ data }) => {
       </div>
 
       {/* Additional Info 2*/}
-      <div className="w-full p-4 sm:flex border flex-col justify-start items-center gap-4 sm:gap-8 text-center md:text-left">
+      <div className="w-full p-4 sm:flex border-t flex-col justify-start items-center gap-4 sm:gap-8 text-center md:text-left">
         <div className="self-stretch text-gray-800 text-2xl font-medium leading-normal">
           Featured Listings
         </div>
