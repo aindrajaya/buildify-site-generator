@@ -13,13 +13,19 @@ const Wrapper = styled.main`
   border: 1px solid #e5e3de;
 `
 
+const mapOptions = {
+  mapId: "4cc7211559454025"
+}
+
 const GoogleMap = ({children, ...props}) => {
   return (
     <Wrapper>
       <GooglMapReact
+        // mapId="4cc7211559454025"
         bootstrapURLKeys={{
-          key: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
+          key: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY,
         }}
+        options={mapOptions}
         {...props}
       >
         {children}

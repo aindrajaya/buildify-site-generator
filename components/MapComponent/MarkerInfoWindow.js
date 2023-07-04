@@ -200,7 +200,7 @@ export default function MarkerInfoWindow({showToMap, singleData}) {
         <GoogleMap
           defaultZoom={10}
           defaultCenter={CENTER}
-          bootstrapURLKeys={{ key: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
+          // bootstrapURLKeys={{ key: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
           onChildClick={onChildClickCallback}
         >
           {/* {singleData && (
