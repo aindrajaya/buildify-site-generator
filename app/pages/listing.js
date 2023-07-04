@@ -75,7 +75,7 @@ function ListingPage({ id }) {
           </div>
         </div>
         <div className="overflow-y-auto w-full lg:w-1/2">
-          <Listing id={id} singleData={dataFromServer}/>
+          <Listing id={id} singleData={dataFromServer} />
         </div>
       </div>
     </div>

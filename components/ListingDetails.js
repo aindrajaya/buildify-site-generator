@@ -16,19 +16,18 @@ import Loc from "../public/assets/images/location.png";
 import Call from "../public/assets/images/call.png";
 import Arrow1 from "../public/assets/images/arrow-down-form.png";
 import Arrow2 from "../public/assets/images/arrow-down.png";
-import ArrowLeft from "../public/assets/icons/arrowleft.svg"
-import Pen from "../public/assets/icons/pen.svg"
+import ArrowLeft from "../public/assets/icons/arrowleft.svg";
+import Pen from "../public/assets/icons/pen.svg";
 import Featured1 from "../public/assets/images/featured1.png";
 import Featured2 from "../public/assets/images/featured2.png";
 import Featured3 from "../public/assets/images/featured3.png";
 import Featured4 from "../public/assets/images/featured4.png";
-import Designer from "../public/assets/icons/designer.svg"
-import Developer from "../public/assets/icons/developer.svg"
-import TickCircle from "../public/assets/icons/tick-circle.svg"
+import Designer from "../public/assets/icons/designer.svg";
+import Developer from "../public/assets/icons/developer.svg";
+import TickCircle from "../public/assets/icons/tick-circle.svg";
 
 import CardSlider from "./CardSlider";
 import MarkerInfoWindow from "./MapComponent/MarkerInfoWindow";
-
 
 const cardDataFeatured = [
   { id: 1, imageSrc: Featured1 },
@@ -74,7 +73,7 @@ const ListingDetails = ({ data, singleData }) => {
     "get data detiails from listing details component"
   );
 
-  const [featuredItems, setFeaturedItems] = useState()
+  const [featuredItems, setFeaturedItems] = useState();
 
   const getFeaturedData = async () => {
     try {
@@ -83,13 +82,13 @@ const ListingDetails = ({ data, singleData }) => {
       const data = await res.json()
       setFeaturedItems(data)
     } catch (error) {
-      console.log(error, "error to fetch in feature slide listing")
+      console.log(error, "error to fetch in feature slide listing");
     }
-  }
+  };
 
   useEffect(() => {
-    getFeaturedData()
-  }, [])
+    getFeaturedData();
+  }, []);
 
   useEffect(() => {
     setIsLoading(true);
@@ -127,10 +126,7 @@ const ListingDetails = ({ data, singleData }) => {
           <div className="p-0 rounded-lg justify-start items-center gap-2 flex">
             <div className="w-6 h-6 md:w-[20px] md:h-[20px] relative">
               {/* <div className="w-6 h-6 left-0 top-0 absolute bg-gray-800" /> */}
-              <Image 
-                src={ArrowLeft}
-                alt="arrow left"
-              />
+              <Image src={ArrowLeft} alt="arrow left" />
             </div>
             <Link href={"/pages/search-page"}>
               <div className="text-gray-800 text-lg md:text-base font-medium leading-normal">
@@ -143,10 +139,7 @@ const ListingDetails = ({ data, singleData }) => {
               {isLoading ? <CardSkeletonSingle /> : dataFromServer.region}
             </div>
             <div className="w-4 h-4 md:w-[20px] md:h-[20px] relative">
-              <Image 
-                src={Pen}
-                alt="arrow left"
-              />
+              <Image src={Pen} alt="arrow left" />
               {/* <div className="w-4 h-4 left-0 top-0 absolute bg-zinc-300" /> */}
             </div>
             <div className="text-zinc-700 text-base md:text-sm font-medium leading-tight">
@@ -188,7 +181,11 @@ const ListingDetails = ({ data, singleData }) => {
               {isLoading ? <CardSkeletonSingle /> : dataFromServer.name}
             </div>
             <div className="text-zinc-500 text-base font-normal leading-normal">
-              {isLoading ? <CardSkeletonSingle /> : dataFromServer.geographicAddress}
+              {isLoading ? (
+                <CardSkeletonSingle />
+              ) : (
+                dataFromServer.geographicAddress
+              )}
             </div>
           </div>
           <div className="h-6 flex-col justify-start items-start gap-2 mb-4">
@@ -245,10 +242,7 @@ const ListingDetails = ({ data, singleData }) => {
         <div className="self-stretch p-0 justify-start items-center gap-8 flex flex-col md:flex-row mt-8 md:mt-0">
           <div className="px-2 flex-col justify-start items-center gap-2 inline-flex">
             {/* <div className="w-12 h-12 bg-black bg-opacity-5 rounded-lg border border border-gray-100" /> */}
-            <Image 
-              src={Designer}
-              alt="designer partner"
-            />
+            <Image src={Designer} alt="designer partner" />
             {/* <div className="p-0 flex-col justify-start items-center gap-2 flex">
               <div className="text-center text-gray-800 text-base font-medium leading-tight">
                 Designer
@@ -260,10 +254,7 @@ const ListingDetails = ({ data, singleData }) => {
           </div>
           <div className="px-2 flex-col justify-start items-center gap-2 inline-flex">
             {/* <div className="w-12 h-12 bg-black bg-opacity-5 rounded-lg border border border-gray-100" /> */}
-            <Image 
-              src={Developer}
-              alt="developer partner"
-            />
+            <Image src={Developer} alt="developer partner" />
             {/* <div className="p-0 flex-col justify-start items-center gap-2 flex">
               <div className="text-center text-gray-800 text-base font-medium leading-tight">
                 Developer
@@ -275,10 +266,7 @@ const ListingDetails = ({ data, singleData }) => {
           </div>
           <div className="px-2 flex-col justify-start items-center gap-2 inline-flex">
             {/* <div className="w-12 h-12 bg-black bg-opacity-5 rounded-lg border border border-gray-100" /> */}
-            <Image 
-              src={Designer}
-              alt="designer partner"
-            />
+            <Image src={Designer} alt="designer partner" />
             {/* <div className="p-0 flex-col justify-start items-center gap-2 flex">
               <div className="text-center text-gray-800 text-base font-medium leading-tight">
                 Designer
@@ -408,8 +396,6 @@ const ListingDetails = ({ data, singleData }) => {
           </div>
         </div>
       </div>
-
-
 
       {/* Additional Info 1 */}
       <div className="self-stretch p-8 border-t border-gray-200 grid grid-cols-1 gap-4">
@@ -693,11 +679,9 @@ const ListingDetails = ({ data, singleData }) => {
             alt="Location"
           /> */}
           <div className="h-full">
-            <MarkerInfoWindow 
-              singleData={singleData}
-            />
+            <MarkerInfoWindow singleData={singleData} />
           </div>
-          
+
           <div className="w-48 sm:w-64 h-40 sm:h-48 p-2 sm:p-4 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 absolute flex-col justify-center items-center gap-2">
             <div className="px-4 py-2 bg-white rounded-lg shadow flex-col justify-center items-center gap-2">
               <div className="text-center text-gray-800 text-lg sm:text-xl font-normal leading-normal">
@@ -876,9 +860,12 @@ const ListingDetails = ({ data, singleData }) => {
             </div>
           </div>
         </div> */}
-        <CardSlider handleItems={2} category={"featured"} items={featuredItems}/>
+        <CardSlider
+          handleItems={2}
+          category={"featured"}
+          items={featuredItems}
+        />
       </div>
-
     </div>
   );
 };
