@@ -285,7 +285,7 @@ const SearchList = ({ buildings, isLoading }) => {
         <div className="w-full max-w-full bg-blue-600">
           <div className="border border-zinc-400 flex flex-col md:flex-row justify-between items-start gap-6 p-4 md:p-8">
             <div className="w-full md:w-[442px] flex flex-col justify-start items-start gap-2">
-              <div className="w-full md:w-[100%] flex justify-start items-center ">
+              <div className="w-full md:w-[100%] flex justify-start items-center gap-2">
                 <div className="w-8 h-8 relative">
                   <div className="w-8 h-8 left-0 top-[0.80px] absolute">
                     <div className="w-[17.45px] h-4 left-[7.27px] top-[8.80px] absolute">
