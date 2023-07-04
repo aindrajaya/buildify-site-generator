@@ -43,10 +43,10 @@ function ListingPage({ id }) {
     setIsLoading(true);
     async function fetchData() {
       try {
-        // const response = await fetch(
-        //   `http://localhost:3000/api/buildings/detailbuilding?id=${dataIdNew}`
-        // );
-        const response = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/detailbuilding?id=${dataIdNew}`);
+        const response = await fetch(
+          `http://localhost:3000/api/buildings/detailbuilding?id=${dataIdNew}`
+        );
+        // const response = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/detailbuilding?id=${dataIdNew}`);
         const data = await response.json();
         setDataFromServer(data);
         setIsLoading(false);
