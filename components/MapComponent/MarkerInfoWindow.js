@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import isEmpty from "lodash.isempty";
-import {MarkerClusterer} from "@react-google-maps/api"
 
 //Component and Const
 import CENTER from "./la_center";
