@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import isEmpty from "lodash.isempty";
+import {MarkerClusterer} from "@react-google-maps/api"
 
 //Component and Const
 import CENTER from "./la_center";
@@ -11,19 +12,71 @@ import Location from "../../public/assets/icons/location.png";
 import Image from "next/image";
 import Featured1 from "../../public/assets/images/featured1.png";
 import LocationCard from "../../public/assets/images/location.png";
-// import "../../app/styles/styles.css"; // Import the CSS file
 
 // Info window Component
-const InfoWindow = ({ place }) => {
+const InfoWindow = ({ place, mapDimensions }) => {
+  // console.log(place, "place data for infoWindow")
+  const [windowPosition, setWindowPosition] = useState({ top: 0, left: 0 });
+
+  useEffect(() => {
+    const handleWindowPosition = () => {
+      const mapElement = document.getElementById("google-map");
+      if (mapElement) {
+        const { width: mapWidth, height: mapHeight, top: mapTop, left: mapLeft } = mapElement.getBoundingClientRect();
+        const { width: windowWidth, height: windowHeight } = mapDimensions;
+        const markerElement = document.getElementById(place.id); // Replace with the actual ID or unique identifier for the marker
+        const cursorX = window.event.clientX;
+        const cursorY = window.event.clientY;
+    
+        if (markerElement) {
+          const { width: markerWidth, height: markerHeight, top: markerTop, left: markerLeft } = markerElement.getBoundingClientRect();
+    
+          // Calculate the position of the info window based on the marker position and map boundaries
+          let top, left;
+    
+          if (cursorY + windowHeight > mapTop + mapHeight) {
+            // Display above the marker or cursor
+            top = cursorY - windowHeight;
+          } else {
+            // Display below the marker or cursor
+            top = cursorY;
+          }
+    
+          if (cursorX + windowWidth > mapLeft + mapWidth) {
+            // Display to the left of the marker or cursor
+            left = cursorX - windowWidth;
+          } else {
+            // Display to the right of the marker or cursor
+            left = cursorX;
+          }
+    
+          // Adjust the window position to fit within the map boundaries
+          top = Math.max(mapTop, Math.min(top, mapTop + mapHeight - windowHeight));
+          left = Math.max(mapLeft, Math.min(left, mapLeft + mapWidth - windowWidth));
+    
+          setWindowPosition({ top, left });
+        }
+      }
+    };    
+    
+    handleWindowPosition();
+    window.addEventListener("resize", handleWindowPosition);
+
+    return () => {
+      window.removeEventListener("resize", handleWindowPosition);
+    };
+  }, [place, mapDimensions]);
+
   const infoWindowStyle = {
-    position: "relative",
-    bottom: 150,
-    left: "-45px",
+    position: "absolute",
+    top: windowPosition.top,
+    left: windowPosition.left,
     backgroundColor: "white",
     boxShadow: "0 2px 7px 1px rgba(0, 0, 0, 0.3)",
     padding: 10,
     fontSize: 14,
-    zIndex: 100,
+    zIndex: 9999,
+    maxWidth: mapDimensions.width - 20,
   };
 
   return (
@@ -33,11 +86,11 @@ const InfoWindow = ({ place }) => {
           <div className=" self-stretch grow shrink basis-0 relative">
             <div className=" w-[326px] h-[244px] left-0 top-0 absolute bg-zinc-100 rounded-tl-xl rounded-tr-xl" />
             <Image
-              className=" w-[326px] h-[244px]  absolute rounded-tl-xl rounded-tr-xl"
-              src={Featured1}
+              className=" z-[999] w-[326px] h-[244px]  absolute rounded-tl-xl rounded-tr-xl"
+              src={place.coverPhoto?.url}
               alt="Property Image"
-              width={500}
-              height={500}
+              width={200}
+              height={200}
             />
           </div>
           <div className=" p-1.5 bg-white rounded-[200px] justify-start items-start gap-2.5 inline-flex">
@@ -48,7 +101,7 @@ const InfoWindow = ({ place }) => {
           <div className=" px-2 py-1 bg-white rounded justify-center items-center gap-2 inline-flex">
             <div className=" w-2 h-2 bg-emerald-600 rounded-full" />
             <div className=" text-zinc-600 text-[12px] font-medium leading-none">
-              Selling
+              {place.sellingStatus}
             </div>
           </div>
           <div className=" p-1 bg-white rounded-[200px] justify-start items-start inline-flex">
@@ -61,7 +114,7 @@ const InfoWindow = ({ place }) => {
           <div className=" self-stretch h-[72px] flex-col justify-start items-start gap-1 flex">
             <div className=" self-stretch justify-start items-center gap-1 inline-flex">
               <div className=" grow shrink basis-0 text-gray-800 text-[16px] font-medium leading-normal">
-                The Cataline House for Sale
+                {place.sellingStatus === "Selling Now"? `${place.name} for Sale` : place.name}
               </div>
             </div>
             <div className=" self-stretch justify-start items-center gap-2 inline-flex">
@@ -76,7 +129,7 @@ const InfoWindow = ({ place }) => {
                 />
               </div>
               <div className=" grow shrink basis-0 text-zinc-500 text-[14px] font-normal leading-tight">
-                1245 E Ave Oakland
+                {place.streetNumber} {place.streetName}
               </div>
             </div>
             <div className=" self-stretch justify-start items-center gap-2 inline-flex">
@@ -86,7 +139,7 @@ const InfoWindow = ({ place }) => {
             </div>
           </div>
           <div className=" self-stretch text-gray-800 text-[16px] font-medium leading-normal">
-            From $4,350,000
+            From ${place.startPrice}
           </div>
         </div>
       </div>
@@ -99,36 +152,18 @@ InfoWindow.propTypes = {
     name: PropTypes.string,
     geographicAddress: PropTypes.string,
     startPrice: PropTypes.number,
-    // photos: PropTypes.arrayOf({
-    //   url: PropTypes.string
-    // }),
-    // photos: PropTypes.object({
-    //   url: PropTypes.string,
-    // }),
   }).isRequired,
 };
 
-// InfoWindow.propTypes = {
-//   place: PropTypes.shape({
-//     name: PropTypes.string,
-//     formatted_address: PropTypes.string,
-//     rating: PropTypes.number,
-//     types: PropTypes.arrayOf(PropTypes.string),
-//     price_level: PropTypes.number,
-//     opening_hours: PropTypes.shape({
-//       open_now: PropTypes.bool,
-//     }),
-//   }).isRequired,
-// }
-
 // Marker Component
-const Marker = ({ place }) => {
+const Marker = ({ place, mapDimensions }) => {
   const [isHovered, setIsHovered] = useState(false);
 
   const markerStyle = {
     width: "200px",
     height: "200px",
     transition: "transform 0.3s",
+    zIndex: 1,
   };
 
   return (
@@ -138,7 +173,7 @@ const Marker = ({ place }) => {
       onMouseLeave={() => setIsHovered(false)}
     >
       <Image src={Location} alt="Location Icon" width={50} />
-      {isHovered && <InfoWindow place={place} />}{" "}
+      {isHovered && <InfoWindow place={place} mapDimensions={mapDimensions} />}{" "}
     </div>
   );
 };
@@ -149,32 +184,30 @@ Marker.propTypes = {
     name: PropTypes.string,
     geographicAddress: PropTypes.string,
     startPrice: PropTypes.number,
-    // photos: PropTypes.object({
-    //   url: PropTypes.string,
-    // }),
-    // photos: PropTypes.arrayOf({
-    //   url: PropTypes.string
-    // }),
   }),
 };
-
-// Marker.propTypes = {
-//   show: PropTypes.bool,
-//   place: PropTypes.shape({
-//     name: PropTypes.string,
-//     rating: PropTypes.number,
-//     types: PropTypes.arrayOf(PropTypes.string),
-//     price_level: PropTypes.number,
-//     opening_hours: PropTypes.shape({
-//       open_now: PropTypes.bool,
-//     }),
-//   }),
-// };
 
 export default function MarkerInfoWindow({ showToMap, singleData }) {
   console.log(showToMap, "data dari search result di market info window");
   const [places, setPlaces] = React.useState([]);
   console.log(places, "update data");
+  const [mapDimensions, setMapDimensions] = useState({ width: 0, height: 0 });
+
+  const handleMapResize = () => {
+    const mapElement = document.getElementById("google-map"); // Replace "google-map" with the actual ID of the map element
+    if (mapElement) {
+      const { width, height } = mapElement.getBoundingClientRect();
+      setMapDimensions({ width, height });
+    }
+  };
+
+  React.useEffect(() => {
+    handleMapResize();
+    window.addEventListener("resize", handleMapResize);
+    return () => {
+      window.removeEventListener("resize", handleMapResize);
+    };
+  }, []);
 
   React.useEffect(() => {
     if (!singleData) {
@@ -218,6 +251,7 @@ export default function MarkerInfoWindow({ showToMap, singleData }) {
           name={places?.name}
           show={places?.show}
           place={places}
+          mapDimensions={mapDimensions}
         />
       );
     }
@@ -231,8 +265,26 @@ export default function MarkerInfoWindow({ showToMap, singleData }) {
           lng={place._geoloc.lng}
           show={place.show}
           place={place}
+          mapDimensions={mapDimensions}
         />
       ));
+      // return(
+      //   <MarkerClusterer>
+      //     {(clusterer) => 
+      //       places.map((place) => (
+      //         <Marker 
+      //           key={place.objectID}
+      //           lat={place._geoloc.lat}
+      //           lng={place._geoloc.lng}
+      //           show={place.show}
+      //           place={place}
+      //           mapDimensions={mapDimensions}
+      //           clusterer={clusterer}
+      //         />
+      //       ))
+      //     }
+      //   </MarkerClusterer>
+      // )
     }
 
     // No data to show
