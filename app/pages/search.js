@@ -78,18 +78,18 @@ export default function SearchPage({ query }) {
     const getData = async () => {
       try {
         let res;
-        // if (query !== "trending-listings" || "featured-listings")
-        //   res = await fetch(
-        //     `http://localhost:3000/api/buildings/search?paramsQuery=${query}`
-        //   );
-        // if (query === "featured-listings")
-        //   res = await fetch(`http://localhost:3000/api/listings/featured`);
-        // if (query === "trending-listings")
-        //   res = await fetch(`http://localhost:3000/api/listings/trending`);
+        if (query !== "trending-listings" || "featured-listings")
+          res = await fetch(
+            `http://localhost:3000/api/buildings/search?paramsQuery=${query}`
+          );
+        if (query === "featured-listings")
+          res = await fetch(`http://localhost:3000/api/listings/featured`);
+        if (query === "trending-listings")
+          res = await fetch(`http://localhost:3000/api/listings/trending`);
 
-        if(query !== "trending-listings" || "featured-listings") res = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/search?paramsQuery=${query}`);
-        if(query === "featured-listings") res = await fetch(`https://buildify-site-generator.vercel.app/api/listings/featured`);
-        if(query === "trending-listings") res = await fetch(`https://buildify-site-generator.vercel.app/api/listings/trending`);
+        // if(query !== "trending-listings" || "featured-listings") res = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/search?paramsQuery=${query}`);
+        // if(query === "featured-listings") res = await fetch(`https://buildify-site-generator.vercel.app/api/listings/featured`);
+        // if(query === "trending-listings") res = await fetch(`https://buildify-site-generator.vercel.app/api/listings/trending`);
         // const res = await fetch(`http://localhost:3000/api/buildings/search?paramsQuery=${query}`);
         // const res = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/search?paramsQuery=${query}`);
         const data = await res.json();
@@ -109,8 +109,10 @@ export default function SearchPage({ query }) {
 
   return (
     <div className="bg-white flex flex-col">
-      <div className="relative w-full z-10 block">
+      <div className="sticky top-0 z-10">
         <Navbar />
+      </div>
+      <div className="sticky top-16 z-10">
         <FilterComponent />
       </div>
 

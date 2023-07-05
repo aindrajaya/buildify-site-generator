@@ -21,18 +21,28 @@ const InfoWindow = ({ place, mapDimensions }) => {
     const handleWindowPosition = () => {
       const mapElement = document.getElementById("google-map");
       if (mapElement) {
-        const { width: mapWidth, height: mapHeight, top: mapTop, left: mapLeft } = mapElement.getBoundingClientRect();
+        const {
+          width: mapWidth,
+          height: mapHeight,
+          top: mapTop,
+          left: mapLeft,
+        } = mapElement.getBoundingClientRect();
         const { width: windowWidth, height: windowHeight } = mapDimensions;
         const markerElement = document.getElementById(place.id); // Replace with the actual ID or unique identifier for the marker
         const cursorX = window.event.clientX;
         const cursorY = window.event.clientY;
-    
+
         if (markerElement) {
-          const { width: markerWidth, height: markerHeight, top: markerTop, left: markerLeft } = markerElement.getBoundingClientRect();
-    
+          const {
+            width: markerWidth,
+            height: markerHeight,
+            top: markerTop,
+            left: markerLeft,
+          } = markerElement.getBoundingClientRect();
+
           // Calculate the position of the info window based on the marker position and map boundaries
           let top, left;
-    
+
           if (cursorY + windowHeight > mapTop + mapHeight) {
             // Display above the marker or cursor
             top = cursorY - windowHeight;
@@ -40,7 +50,7 @@ const InfoWindow = ({ place, mapDimensions }) => {
             // Display below the marker or cursor
             top = cursorY;
           }
-    
+
           if (cursorX + windowWidth > mapLeft + mapWidth) {
             // Display to the left of the marker or cursor
             left = cursorX - windowWidth;
@@ -48,16 +58,22 @@ const InfoWindow = ({ place, mapDimensions }) => {
             // Display to the right of the marker or cursor
             left = cursorX;
           }
-    
+
           // Adjust the window position to fit within the map boundaries
-          top = Math.max(mapTop, Math.min(top, mapTop + mapHeight - windowHeight));
-          left = Math.max(mapLeft, Math.min(left, mapLeft + mapWidth - windowWidth));
-    
+          top = Math.max(
+            mapTop,
+            Math.min(top, mapTop + mapHeight - windowHeight)
+          );
+          left = Math.max(
+            mapLeft,
+            Math.min(left, mapLeft + mapWidth - windowWidth)
+          );
+
           setWindowPosition({ top, left });
         }
       }
-    };    
-    
+    };
+
     handleWindowPosition();
     window.addEventListener("resize", handleWindowPosition);
 
@@ -67,12 +83,10 @@ const InfoWindow = ({ place, mapDimensions }) => {
   }, [place, mapDimensions]);
 
   const infoWindowStyle = {
-    position: "absolute",
+    position: "relative",
     top: windowPosition.top,
     left: windowPosition.left,
     backgroundColor: "white",
-    boxShadow: "0 2px 7px 1px rgba(0, 0, 0, 0.3)",
-    padding: 10,
     fontSize: 14,
     zIndex: 9999,
     maxWidth: mapDimensions.width - 20,
@@ -80,13 +94,14 @@ const InfoWindow = ({ place, mapDimensions }) => {
 
   return (
     <div className={infoWindowStyle}>
-      <div className=" w-[326px] h-[600px] flex-col justify-start items-start inline-flex">
+      <div className=" w-[326px] h-[600px] flex-col justify-start items-start inline-flex absolute top-[-24rem] z-99">
         <div className=" self-stretch h-[244px] flex-col justify-center items-center flex">
           <div className=" self-stretch grow shrink basis-0 relative">
             <div className=" w-[326px] h-[244px] left-0 top-0 absolute bg-zinc-100 rounded-tl-xl rounded-tr-xl" />
             <Image
               className=" z-[999] w-[326px] h-[244px]  absolute rounded-tl-xl rounded-tr-xl"
-              src={place.coverPhoto?.url}
+              // src={place.coverPhoto?.url}
+              src={Featured1}
               alt="Property Image"
               width={200}
               height={200}
@@ -113,7 +128,10 @@ const InfoWindow = ({ place, mapDimensions }) => {
           <div className=" self-stretch h-[72px] flex-col justify-start items-start gap-1 flex">
             <div className=" self-stretch justify-start items-center gap-1 inline-flex">
               <div className=" grow shrink basis-0 text-gray-800 text-[16px] font-medium leading-normal">
-                {place.sellingStatus === "Selling Now"? `${place.name} for Sale` : place.name}
+                {/* {place.sellingStatus === "Selling Now"
+                  ? `${place.name} for Sale`
+                  : place.name} */}
+                House name
               </div>
             </div>
             <div className=" self-stretch justify-start items-center gap-2 inline-flex">
@@ -128,17 +146,20 @@ const InfoWindow = ({ place, mapDimensions }) => {
                 />
               </div>
               <div className=" grow shrink basis-0 text-zinc-500 text-[14px] font-normal leading-tight">
-                {place.streetNumber} {place.streetName}
+                {/* {place.streetNumber} {place.streetName} */}
+                1245 Ave Street
               </div>
             </div>
             <div className=" self-stretch justify-start items-center gap-2 inline-flex">
               <div className=" grow shrink basis-0 text-zinc-500 text-[14px] font-normal leading-tight">
-                {place.name}
+                {/* {place.name} */}
+                California
               </div>
             </div>
           </div>
           <div className=" self-stretch text-gray-800 text-[16px] font-medium leading-normal">
-            From ${place.startPrice}
+            {/* From ${place.startPrice} */}
+            From $145.000.000
           </div>
         </div>
       </div>
@@ -161,19 +182,28 @@ const Marker = ({ place, mapDimensions }) => {
   const markerStyle = {
     width: "200px",
     height: "200px",
-    transition: "transform 0.3s",
+    transition: "0.3s ease-in-out",
     zIndex: 1,
+    display: "flex",
+    flexDirection: "column-reverse",
   };
-
   return (
-    <div
-      className={markerStyle}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      <Image src={Location} alt="Location Icon" width={50} />
-      {isHovered && <InfoWindow place={place} mapDimensions={mapDimensions} />}{" "}
-    </div>
+    <>
+      <div
+        className={markerStyle}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+      >
+        <Image src={Location} alt="Location Icon" width={50} />
+        {isHovered && (
+          <InfoWindow
+            place={place}
+            mapDimensions={mapDimensions}
+            isHovered={isHovered}
+          />
+        )}{" "}
+      </div>
+    </>
   );
 };
 
@@ -269,9 +299,9 @@ export default function MarkerInfoWindow({ showToMap, singleData }) {
       ));
       // return(
       //   <MarkerClusterer>
-      //     {(clusterer) => 
+      //     {(clusterer) =>
       //       places.map((place) => (
-      //         <Marker 
+      //         <Marker
       //           key={place.objectID}
       //           lat={place._geoloc.lat}
       //           lng={place._geoloc.lng}

@@ -77,10 +77,10 @@ const ListingDetails = ({ data, singleData }) => {
 
   const getFeaturedData = async () => {
     try {
-      // const res  = await fetch(`http://localhost:3000/api/listings/featured`)
-      const res = await fetch(`https://buildify-site-generator.vercel.app/api/listings/featured`);
-      const data = await res.json()
-      setFeaturedItems(data)
+      const res = await fetch(`http://localhost:3000/api/listings/featured`);
+      // const res = await fetch(`https://buildify-site-generator.vercel.app/api/listings/featured`);
+      const data = await res.json();
+      setFeaturedItems(data);
     } catch (error) {
       console.log(error, "error to fetch in feature slide listing");
     }
@@ -94,12 +94,12 @@ const ListingDetails = ({ data, singleData }) => {
     setIsLoading(true);
     async function fetchData() {
       try {
-        // const response = await fetch(
-        //   `http://localhost:3000/api/buildings/detailbuilding?id=${dataIdNew}`
-        // );
         const response = await fetch(
-          `https://buildify-site-generator.vercel.app/api/buildings/detailbuilding?id=${dataIdNew}`
+          `http://localhost:3000/api/buildings/detailbuilding?id=${dataIdNew}`
         );
+        // const response = await fetch(
+        //   `https://buildify-site-generator.vercel.app/api/buildings/detailbuilding?id=${dataIdNew}`
+        // );
         const data = await response.json();
         setDataFromServer(data);
         setIsLoading(false);
