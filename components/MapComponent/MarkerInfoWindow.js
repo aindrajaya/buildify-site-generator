@@ -7,7 +7,8 @@ import CENTER from "./la_center";
 import GoogleMap from "./GoogleMap";
 import InfoWindowTail from "./InfoWindowTail";
 
-import Location from "../../public/assets/icons/location.png";
+// import Location from "../../public/assets/icons/location.png";
+import Location from "../../public/assets/icons/Location.svg"
 import Image from "next/image";
 import Featured1 from "../../public/assets/images/featured1.png";
 import LocationCard from "../../public/assets/images/location.png";
@@ -99,9 +100,9 @@ const InfoWindow = ({ place, mapDimensions }) => {
           <div className=" self-stretch grow shrink basis-0 relative">
             <div className=" w-[326px] h-[244px] left-0 top-0 absolute bg-zinc-100 rounded-tl-xl rounded-tr-xl" />
             <Image
-              className=" z-[999] w-[326px] h-[244px]  absolute rounded-tl-xl rounded-tr-xl"
-              // src={place.coverPhoto?.url}
-              src={Featured1}
+              className=" z-[99] w-[326px] h-[244px]  absolute rounded-tl-xl rounded-tr-xl"
+              src={place.coverPhoto?.url}
+              // src={Featured1}
               alt="Property Image"
               width={200}
               height={200}
@@ -124,14 +125,14 @@ const InfoWindow = ({ place, mapDimensions }) => {
             </div>
           </div>
         </div>
-        <div className=" self-stretch h-[136px] p-4 bg-white rounded-bl-xl rounded-br-xl flex-col justify-start items-start flex">
+        <div className="z-[99] self-stretch h-[136px] p-4 bg-white rounded-bl-xl rounded-br-xl flex-col justify-start items-start flex">
           <div className=" self-stretch h-[72px] flex-col justify-start items-start gap-1 flex">
             <div className=" self-stretch justify-start items-center gap-1 inline-flex">
               <div className=" grow shrink basis-0 text-gray-800 text-[16px] font-medium leading-normal">
-                {/* {place.sellingStatus === "Selling Now"
+                {place.sellingStatus === "Selling Now"
                   ? `${place.name} for Sale`
-                  : place.name} */}
-                House name
+                  : place.name}
+                {/* House name */}
               </div>
             </div>
             <div className=" self-stretch justify-start items-center gap-2 inline-flex">
@@ -146,20 +147,20 @@ const InfoWindow = ({ place, mapDimensions }) => {
                 />
               </div>
               <div className=" grow shrink basis-0 text-zinc-500 text-[14px] font-normal leading-tight">
-                {/* {place.streetNumber} {place.streetName} */}
-                1245 Ave Street
+                {place.streetNumber} {place.streetName}
+                {/* 1245 Ave Street */}
               </div>
             </div>
             <div className=" self-stretch justify-start items-center gap-2 inline-flex">
               <div className=" grow shrink basis-0 text-zinc-500 text-[14px] font-normal leading-tight">
-                {/* {place.name} */}
-                California
+                {place.name}
+                {/* California */}
               </div>
             </div>
           </div>
           <div className=" self-stretch text-gray-800 text-[16px] font-medium leading-normal">
-            {/* From ${place.startPrice} */}
-            From $145.000.000
+            From ${place.startPrice}
+            {/* From $145.000.000 */}
           </div>
         </div>
       </div>
