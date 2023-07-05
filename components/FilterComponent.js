@@ -5,7 +5,7 @@ import SearchBox from "./SearchBox";
 import PriceSliderFilter from "./PriceSlider";
 import UnitSliderFilder from "./UnitSlider";
 
-import SettingIcon from "../public/assets/icons/setting-4.svg"
+import SettingIcon from "../public/assets/icons/setting-4.svg";
 
 const FilterComponent = () => {
   const [isMobile, setIsMobile] = useState(true);
@@ -36,27 +36,47 @@ const FilterComponent = () => {
 
   const toggleDropdownCity = () => {
     setDropdownCityOpen(!dropdownCityOpen);
+    setDropdownTypeOpen(false);
+    setDropdownStatusOpen(false);
+    setDropdownBandBOPen(false);
+    setDropdownPriceOpen(false);
   };
 
   const toggleDropdownType = () => {
     setDropdownTypeOpen(!dropdownTypeOpen);
+    setDropdownCityOpen(false);
+    setDropdownStatusOpen(false);
+    setDropdownBandBOPen(false);
+    setDropdownPriceOpen(false);
   };
 
   const toggleDropdownStatus = () => {
     setDropdownStatusOpen(!dropdownStatusOpen);
+    setDropdownCityOpen(false);
+    setDropdownTypeOpen(false);
+    setDropdownBandBOPen(false);
+    setDropdownPriceOpen(false);
   };
 
   const toggleDropdownBandB = () => {
     setDropdownBandBOPen(!dropdownBandBOPen);
-  }
+    setDropdownCityOpen(false);
+    setDropdownTypeOpen(false);
+    setDropdownStatusOpen(false);
+    setDropdownPriceOpen(false);
+  };
 
   const toggleDropdownPrice = () => {
     setDropdownPriceOpen(!dropdownPriceOpen);
+    setDropdownCityOpen(false);
+    setDropdownTypeOpen(false);
+    setDropdownStatusOpen(false);
+    setDropdownBandBOPen(false);
   };
 
   const toggleMenu = () => {
     setMenuOpen(!menuOpen);
-  }
+  };
 
   useEffect(() => {
     const handleResize = () => {
@@ -76,7 +96,7 @@ const FilterComponent = () => {
     <div>
       <nav className="bg-white border-gray-200 dark:bg-gray-900 dark:border-gray-700">
         <div className="max-w-screen-xl flex flex-wrap items-center justify-between p-4">
-          <SearchBox isMobile={isMobile}/>
+          <SearchBox isMobile={isMobile} />
 
           {/* <div
             className={`flex md:flex-row md:order-2 ${
@@ -94,10 +114,10 @@ const FilterComponent = () => {
             data-collapse-toggle="navbar-dropdown"
             type="button"
             className={`inline-flex items-center p-2 ml-3 text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600
-              ${menuOpen? "bg-gray-100": ""}
+              ${menuOpen ? "bg-gray-100" : ""}
             `}
             aria-controls="navbar-dropdown"
-            aria-expanded={menuOpen? "true": "false"}
+            aria-expanded={menuOpen ? "true" : "false"}
             onClick={toggleMenu}
           >
             <span className="sr-only">Open main menu</span>
@@ -115,7 +135,7 @@ const FilterComponent = () => {
                   clipRule="evenodd"
                 ></path>
               </svg>
-            ):(
+            ) : (
               // <svg
               //   className="w-6 h-6"
               //   aria-hidden="true"
@@ -129,10 +149,7 @@ const FilterComponent = () => {
               //     clipRule="evenodd"
               //   ></path>
               // </svg>
-              <Image 
-                src={SettingIcon}
-                alt="setting icon"
-              />
+              <Image src={SettingIcon} alt="setting icon" />
             )}
           </button>
 
@@ -144,7 +161,11 @@ const FilterComponent = () => {
             id="navbar-dropdown"
           >
             {/* <ul className="flex flex-col font-medium p-4 md:p-0 mt-4 mr-8 border border-gray-100 rounded-lg bg-gray-50 md:flex-row md:space-x-4 md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700"> */}
-            <ul className={`flex flex-col font-medium p-4 md:p-0  md:mr-8 border border-gray-100 rounded-lg bg-gray-50 md:flex-row md:space-x-4 md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700 ${isMobile ? 'w-full' : ''}`}>
+            <ul
+              className={`flex flex-col font-medium p-4 md:p-0  md:mr-8 border border-gray-100 rounded-lg bg-gray-50 md:flex-row md:space-x-4 md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700 ${
+                isMobile ? "w-full" : ""
+              }`}
+            >
               <li className="relative">
                 <button
                   id="dropdownNavbarLink"
@@ -472,13 +493,19 @@ const FilterComponent = () => {
               </li>
               <li className="relative">
                 <div className="w-full p-2 bg-white justify-between items-center gap-4 inline-flex">
-                  <div 
-                    className=" md:px-2 md:py-1 text-gray-900 hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent"
-                  >
-                      <div className="text-zinc-700 text-[14px] font-medium">Clear Filters</div>
+                  <div className=" md:px-2 md:py-1 text-gray-900 hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent">
+                    <div className="text-zinc-700 text-[14px] font-medium">
+                      Clear Filters
+                    </div>
                   </div>
-                  <div className={`${!isMobile ? "md:hidden" : ""} bg-blue-500 px-6 py-3 bg-blue-600 rounded-lg justify-center items-center gap-3 flex`}>
-                      <div className="text-white text-[16px] font-medium leading-normal">Apply Filter</div>
+                  <div
+                    className={`${
+                      !isMobile ? "md:hidden" : ""
+                    } bg-blue-500 px-6 py-3 bg-blue-600 rounded-lg justify-center items-center gap-3 flex`}
+                  >
+                    <div className="text-white text-[16px] font-medium leading-normal">
+                      Apply Filter
+                    </div>
                   </div>
                 </div>
                 {/* <a

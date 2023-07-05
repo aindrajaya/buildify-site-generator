@@ -22,8 +22,28 @@ const Navbar = () => {
     setIsMenuOpen(!isMenuOpen); // Toggle the menu state
   };
 
+  useEffect(() => {
+    const handleScroll = () => {
+      const navbar = document.querySelector("nav");
+      if (navbar) {
+        if (window.scrollY > 0) {
+          navbar.classList.add("fixed");
+        } else {
+          navbar.classList.remove("fixed");
+        }
+      }
+    };
+
+    handleScroll(); // Check initial scroll position
+    window.addEventListener("scroll", handleScroll); // Listen for scroll events
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll); // Cleanup the event listener
+    };
+  }, []);
+
   return (
-    <nav className="bg-[#236BFE] border-gray-200 dark:bg-gray-900">
+    <nav className="bg-[#236BFE] border-gray-200 dark:bg-gray-900 w-[100%] z-10">
       <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
         <Link href="/" className="flex items-center">
           <img

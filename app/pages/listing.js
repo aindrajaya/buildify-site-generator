@@ -43,10 +43,10 @@ function ListingPage({ id }) {
     setIsLoading(true);
     async function fetchData() {
       try {
-        // const response = await fetch(
-        //   `http://localhost:3000/api/buildings/detailbuilding?id=${dataIdNew}`
-        // );
-        const response = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/detailbuilding?id=${dataIdNew}`);
+        const response = await fetch(
+          `http://localhost:3000/api/buildings/detailbuilding?id=${dataIdNew}`
+        );
+        // const response = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/detailbuilding?id=${dataIdNew}`);
         const data = await response.json();
         setDataFromServer(data);
         setIsLoading(false);
@@ -59,14 +59,16 @@ function ListingPage({ id }) {
 
   return (
     <div className="bg-white flex flex-col">
-      <div className="relative w-full z-10 block">
+      <div className="sticky top-0 z-10">
         <Navbar />
+      </div>
+      <div className="sticky top-16 z-10">
         <FilterComponent />
       </div>
 
       <div className="flex flex-wrap">
         <div className="relative w-full lg:w-1/2">
-          <div className="sticky top-0 overflow-hidden h-[100vh]">
+          <div className="sticky top-16 overflow-hidden h-[100vh]">
             {/* <Image className="w-full object-cover" src={Map} alt="Map" /> */}
             <MarkerInfoWindow
               showToMap={dataFromServer || []}
