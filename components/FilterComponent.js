@@ -4,6 +4,8 @@ import Image from "next/image";
 import SearchBox from "./SearchBox";
 import PriceSliderFilter from "./PriceSlider";
 import UnitSliderFilder from "./UnitSlider";
+import BedAndBaths from "./BedaAndBaths"
+import PriceInputComponent from "./PriceInputComponent"
 
 import SettingIcon from "../public/assets/icons/setting-4.svg";
 
@@ -320,7 +322,7 @@ const FilterComponent = () => {
                   <div
                     id="dropdownNavbar"
                     // className="z-10 absolute mt-2 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600"
-                    className={`z-10 absolute mt-2 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 ${
+                    className={`z-10 absolute mt-2 w-72 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 ${
                       isMobile ? "hidden" : ""
                     }`}
                   >
@@ -339,9 +341,21 @@ const FilterComponent = () => {
                       <li>
                         <a
                           href="#"
-                          className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                          // className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                          className="block px-4 py-2 opacity-50 cursor-not-allowed"
+                          onClick={(e) => e.preventDefault()}
                         >
-                          Townhouse
+                          Townhouse (coming soon)
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="#"
+                          // className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                          className="block px-4 py-2 opacity-50 cursor-not-allowed"
+                          onClick={(e) => e.preventDefault()}
+                        >
+                          Single Family House (coming soon)
                         </a>
                       </li>
                     </ul>
@@ -446,7 +460,7 @@ const FilterComponent = () => {
                       isMobile ? "hidden" : ""
                     }`}
                   >
-                    <PriceSliderFilter />
+                    <PriceInputComponent />
                   </div>
                 )}
               </li>
@@ -487,7 +501,7 @@ const FilterComponent = () => {
                       isMobile ? "hidden" : ""
                     }`}
                   >
-                    <UnitSliderFilder />
+                    <BedAndBaths />
                   </div>
                 )}
               </li>
