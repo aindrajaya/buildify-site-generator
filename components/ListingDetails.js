@@ -688,12 +688,12 @@ const ListingDetails = ({ data, singleData }) => {
                 1245 E Ave Oakland
               </div>
             </div>
-            <div className="w-16 sm:w-24 h-16 sm:h-24 relative">
+            {/* <div className="w-16 sm:w-24 h-16 sm:h-24 relative">
               <div className="w-full h-full bg-blue-600 bg-opacity-10 rounded-full"></div>
               <div className="w-9 sm:w-12 h-9 sm:h-12 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 absolute">
                 <div className="w-full h-full bg-blue-600 rounded-full"></div>
               </div>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
