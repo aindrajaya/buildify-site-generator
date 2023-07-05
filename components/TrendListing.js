@@ -14,8 +14,8 @@ function TrendListing() {
 
   const getFeaturedData = async () => {
     try {
-      const res = await fetch(`http://localhost:3000/api/listings/trending`);
-      // const res = await fetch(`https://buildify-site-generator.vercel.app/api/listings/trending`);
+      // const res = await fetch(`http://localhost:3000/api/listings/trending`);
+      const res = await fetch(`https://buildify-site-generator.vercel.app/api/listings/trending`);
       const data = await res.json();
       setFeaturedItems(data);
     } catch (error) {
