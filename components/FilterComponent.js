@@ -307,7 +307,7 @@ const FilterComponent = () => {
                           href="#"
                           className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
                         >
-                          Available
+                          For Sale
                         </a>
                       </li>
                       <li>
@@ -315,7 +315,15 @@ const FilterComponent = () => {
                           href="#"
                           className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
                         >
-                          Selling Now
+                          Sold
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="#"
+                          className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                        >
+                          Registration
                         </a>
                       </li>
                     </ul>
@@ -437,88 +445,34 @@ const FilterComponent = () => {
                   <div
                     id="dropdownNavbar"
                     // className="z-10 absolute mt-2 w-[452px] h-[216px] p-2 bg-white rounded-lg shadow border border-neutral-100 justify-start items-start gap-2 inline-flex"
-                    className={`z-10 absolute mt-1 w-[452px] h-[216px] p-2 bg-white rounded-lg shadow border border-neutral-100 justify-start items-start gap-2 inline-flex ${
+                    className={`z-10 absolute mt-1 w-[152px] h-[216px] p-2 bg-white rounded-lg shadow border border-neutral-100 justify-start items-start gap-2 inline-flex ${
                       isMobile ? "hidden" : ""
                     }`}
                   >
                     <div className="w-[140px] p-[0px] bg-white flex-col justify-start items-start inline-flex">
                       <div className="self-stretch h-10 px-2 py-[12px] rounded-lg justify-start items-center gap-2 inline-flex">
                         <div className="text-zinc-500 text-[14px] font-normal leading-tight">
-                          Idaho
+                          2023
                         </div>
                       </div>
                       <div className="self-stretch h-10 px-2 py-[12px] bg-neutral-100 rounded-lg justify-start items-center gap-2 inline-flex">
                         <div className="text-zinc-500 text-[14px] font-normal leading-tight">
-                          Arkansas
+                          2024
                         </div>
                       </div>
                       <div className="self-stretch h-10 px-2 py-[12px] rounded-lg justify-start items-center gap-2 inline-flex">
                         <div className="text-zinc-500 text-[14px] font-normal leading-tight">
-                          Alaska
+                          2025
                         </div>
                       </div>
                       <div className="self-stretch h-10 px-2 py-[12px] rounded-lg justify-start items-center gap-2 inline-flex">
                         <div className="text-zinc-500 text-[14px] font-normal leading-tight">
-                          Connecticut
+                          2026
                         </div>
                       </div>
                       <div className="self-stretch h-10 px-2 py-[12px] rounded-lg justify-start items-center gap-2 inline-flex">
                         <div className="text-zinc-500 text-[14px] font-normal leading-tight">
-                          Florida
-                        </div>
-                      </div>
-                    </div>
-                    <div className="w-[140px] p-[0px] bg-white flex-col justify-start items-start inline-flex">
-                      <div className="self-stretch h-10 px-2 py-[12px] rounded-lg justify-start items-center gap-2 inline-flex">
-                        <div className="text-zinc-500 text-[14px] font-normal leading-tight">
-                          Alabama
-                        </div>
-                      </div>
-                      <div className="self-stretch h-10 px-2 py-[12px] rounded-lg justify-start items-center gap-2 inline-flex">
-                        <div className="text-zinc-500 text-[14px] font-normal leading-tight">
-                          Indiana
-                        </div>
-                      </div>
-                      <div className="self-stretch h-10 px-2 py-[12px] rounded-lg justify-start items-center gap-2 inline-flex">
-                        <div className="text-zinc-500 text-[14px] font-normal leading-tight">
-                          Utah
-                        </div>
-                      </div>
-                      <div className="self-stretch h-10 px-2 py-[12px] rounded-lg justify-start items-center gap-2 inline-flex">
-                        <div className="text-zinc-500 text-[14px] font-normal leading-tight">
-                          Delaware
-                        </div>
-                      </div>
-                      <div className="self-stretch h-10 px-2 py-[12px] rounded-lg justify-start items-center gap-2 inline-flex">
-                        <div className="text-zinc-500 text-[14px] font-normal leading-tight">
-                          Arizona
-                        </div>
-                      </div>
-                    </div>
-                    <div className="w-[140px] p-[0px] bg-white flex-col justify-start items-start inline-flex">
-                      <div className="self-stretch h-10 px-2 py-[12px] rounded-lg justify-start items-center gap-2 inline-flex">
-                        <div className="text-zinc-500 text-[14px] font-normal leading-tight">
-                          Colorado
-                        </div>
-                      </div>
-                      <div className="self-stretch h-10 px-2 py-[12px] rounded-lg justify-start items-center gap-2 inline-flex">
-                        <div className="text-zinc-500 text-[14px] font-normal leading-tight">
-                          Illinois
-                        </div>
-                      </div>
-                      <div className="self-stretch h-10 px-2 py-[12px] rounded-lg justify-start items-center gap-2 inline-flex">
-                        <div className="text-zinc-500 text-[14px] font-normal leading-tight">
-                          Hawaii
-                        </div>
-                      </div>
-                      <div className="self-stretch h-10 px-2 py-[12px] rounded-lg justify-start items-center gap-2 inline-flex">
-                        <div className="text-zinc-500 text-[14px] font-normal leading-tight">
-                          California
-                        </div>
-                      </div>
-                      <div className="self-stretch h-10 px-2 py-[12px] rounded-lg justify-start items-center gap-2 inline-flex">
-                        <div className="text-zinc-500 text-[14px] font-normal leading-tight">
-                          Idaho
+                          2027
                         </div>
                       </div>
                     </div>
