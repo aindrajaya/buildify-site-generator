@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 
-const SearchBox = ({isMobile}) => {
+const SearchBox = ({ isMobile }) => {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -24,7 +24,7 @@ const SearchBox = ({isMobile}) => {
   };
 
   return (
-    <div className={`${isMobile? "w-80": ""}`}>
+    <div className={`${isMobile ? "w-80" : ""}`}>
       <form>
         <label
           htmlFor="default-search"
@@ -53,7 +53,7 @@ const SearchBox = ({isMobile}) => {
           <input
             type="search"
             id="default-search"
-            className="block w-full p-4 pl-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            className="block w-[100%] md:w-[400px] p-4 pl-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             placeholder="Enter city, location, condo..."
             value={searchQuery}
             onChange={handleInputChange}
