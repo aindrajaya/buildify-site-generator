@@ -16,6 +16,8 @@ function ListingPage({ id }) {
 
   console.log(id, "data from listing page");
   let dataIdNew = id;
+  // const baseUrl = "http://localhost:3000"
+  const baseUrl = "https://buildify-site-generator.vercel.app"
   const [isLoading, setIsLoading] = useState(false);
   const [dataFromServer, setDataFromServer] = useState({
     region: "",
@@ -43,8 +45,7 @@ function ListingPage({ id }) {
     setIsLoading(true);
     async function fetchData() {
       try {
-        const response = await fetch(`http://localhost:3000/api/buildings/detailbuilding?id=${dataIdNew}`);
-        // const response = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/detailbuilding?id=${dataIdNew}`);
+        const response = await fetch(`${baseUrl}/api/buildings/detailbuilding?id=${dataIdNew}`);
         const data = await response.json();
         setDataFromServer(data);
         setIsLoading(false);

@@ -3,6 +3,8 @@ import CardSlider from "./CardSlider";
 import { useRouter } from "next/navigation";
 
 function TrendListing() {
+  // const baseUrl = "http://localhost:3000"
+  const baseUrl = "https://buildify-site-generator.vercel.app"
   const router = useRouter();
   const [featuredItems, setFeaturedItems] = useState();
 
@@ -14,8 +16,7 @@ function TrendListing() {
 
   const getFeaturedData = async () => {
     try {
-      const res = await fetch(`http://localhost:3000/api/listings/trending`);
-      // const res = await fetch(`https://buildify-site-generator.vercel.app/api/listings/trending`);
+      const res = await fetch(`${baseUrl}/api/listings/trending`);
       const data = await res.json();
       setFeaturedItems(data);
     } catch (error) {

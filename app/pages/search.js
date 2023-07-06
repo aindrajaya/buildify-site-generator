@@ -80,8 +80,8 @@ export default function SearchPage({ query, filters }) {
     const getData = async () => {
       try {
         let res;
-        const baseUrl = "http://localhost:3000";
-        // const baseUrl = "https://buildify-site-generator.vercel.app";
+        // const baseUrl = "http://localhost:3000";
+        const baseUrl = "https://buildify-site-generator.vercel.app";
         if (query !== "trending-listings" || "featured-listings") res = await fetch(`${baseUrl}/api/buildings/search?paramsQuery=${query}&insideBoundingBox=${insideBoundingBox}`);
         if (query === "featured-listings") res = await fetch(`${baseUrl}/api/listings/featured`);
         if (query === "trending-listings") res = await fetch(`${baseUrl}/api/listings/trending`);

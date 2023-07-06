@@ -6,6 +6,8 @@ import Spinner from "./utils/Spinner";
 // import CardSkeletonCard from "./utils/CardSkeletonCard"
 
 function OurFeatured() {
+  // const baseUrl = "http://localhost:3000"
+  const baseUrl = "https://buildify-site-generator.vercel.app"
   const router = useRouter();
   const [featuredItems, setFeaturedItems] = useState();
 
@@ -17,8 +19,7 @@ function OurFeatured() {
 
   const getFeaturedData = async () => {
     try {
-      const res = await fetch(`http://localhost:3000/api/listings/featured`);
-      // const res = await fetch(`https://buildify-site-generator.vercel.app/api/listings/featured`);
+      const res = await fetch(`${baseUrl}/api/listings/featured`);
       const data = await res.json();
       setFeaturedItems(data);
     } catch (error) {
@@ -31,14 +32,6 @@ function OurFeatured() {
   }, []);
 
   console.log(featuredItems, "data get for slider");
-
-  // if (featuredItems === undefined) {
-  //   <div className="flex justify-center items-center">
-  //       <CardSkeletonCard />
-  //       <CardSkeletonCard />
-  //       <CardSkeletonCard />
-  //     </div>
-  // }
 
   return (
     <div className=" w-[100%] h-[100%] px-[25px] md:px-[50px] py-[60px] bg-white flex-col justify-start items-center gap-[60px] flex">
