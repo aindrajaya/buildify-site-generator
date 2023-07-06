@@ -9,7 +9,7 @@ import rawData from "../../rawData";
 import MarkerInfoWindow from "../../components/MapComponent/MarkerInfoWindow";
 // import MarkerInfoWindow from "../../components/MapComponent/CobaMarkerWithMap";
 
-export default function SearchPage({ query }) {
+export default function SearchPage({ query, filters }) {
   /**
    * page
    * pages
@@ -78,13 +78,15 @@ export default function SearchPage({ query }) {
     const getData = async () => {
       try {
         let res;
-        // if (query !== "trending-listings" || "featured-listings") res = await fetch(`http://localhost:3000/api/buildings/search?paramsQuery=${query}`);
-        // if (query === "featured-listings") res = await fetch(`http://localhost:3000/api/listings/featured`);
-        // if (query === "trending-listings") res = await fetch(`http://localhost:3000/api/listings/trending`);
+        if (query !== "trending-listings" || "featured-listings") res = await fetch(`http://localhost:3000/api/buildings/search?paramsQuery=${query}`);
+        if (query === "featured-listings") res = await fetch(`http://localhost:3000/api/listings/featured`);
+        if (query === "trending-listings") res = await fetch(`http://localhost:3000/api/listings/trending`);
+        if(filters) res = await fetch(`http://localhost:3000/api/buildings/filters?a=${filters.sellingStatus}&b=${filters.minBeds}&c=${filters.mindBaths}&d=${filters.startPrice}&e=${filters.endPrice}`);
 
-        if(query !== "trending-listings" || "featured-listings") res = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/search?paramsQuery=${query}`);
-        if(query === "featured-listings") res = await fetch(`https://buildify-site-generator.vercel.app/api/listings/featured`);
-        if(query === "trending-listings") res = await fetch(`https://buildify-site-generator.vercel.app/api/listings/trending`);
+        // if(query !== "trending-listings" || "featured-listings" && filters==="No Data") res = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/search?paramsQuery=${query}`);
+        // if(query === "featured-listings" && filters==="No Data") res = await fetch(`https://buildify-site-generator.vercel.app/api/listings/featured`);
+        // if(query === "trending-listings" && filters==="No Data") res = await fetch(`https://buildify-site-generator.vercel.app/api/listings/trending`);
+        // if(filters) res = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/filters?a=${filters.sellingStatus}&b=${filters.minBeds}&c=${filters.mindBaths}&d=${filters.startPrice}&e=${filters.endPrice}`);
         // const res = await fetch(`http://localhost:3000/api/buildings/search?paramsQuery=${query}`);
         // const res = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/search?paramsQuery=${query}`);
         const data = await res.json();
@@ -100,7 +102,7 @@ export default function SearchPage({ query }) {
     // setIsLoading(true)
     getData();
     // setBuildings(rawData)
-  }, [query]);
+  }, [filters, query]);
 
   return (
     <div className="bg-white flex flex-col">
