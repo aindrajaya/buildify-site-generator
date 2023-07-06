@@ -73,23 +73,25 @@ export default function SearchPage({ query, filters }) {
   const [resultToMap, setResultToMap] = useState();
   const [getError, setGetError] = useState();
   const [isLoading, setIsLoading] = useState(false);
+  const [insideBoundingBox, setInsideBoundingBox] = useState("");
+  const [centerLatLngMap, setCenterLatLngMap] = useState("");
 
   useEffect(() => {
     const getData = async () => {
       try {
         let res;
-        if (query !== "trending-listings" || "featured-listings") res = await fetch(`http://localhost:3000/api/buildings/search?paramsQuery=${query}`);
-        if (query === "featured-listings") res = await fetch(`http://localhost:3000/api/listings/featured`);
-        if (query === "trending-listings") res = await fetch(`http://localhost:3000/api/listings/trending`);
-        if(filters) res = await fetch(`http://localhost:3000/api/buildings/filters?a=${filters.sellingStatus}&b=${filters.minBeds}&c=${filters.mindBaths}&d=${filters.startPrice}&e=${filters.endPrice}`);
+        const baseUrl = "http://localhost:3000";
+        // const baseUrl = "https://buildify-site-generator.vercel.app";
+        if (query !== "trending-listings" || "featured-listings") res = await fetch(`${baseUrl}/api/buildings/search?paramsQuery=${query}&insideBoundingBox=${insideBoundingBox}`);
+        if (query === "featured-listings") res = await fetch(`${baseUrl}/api/listings/featured`);
+        if (query === "trending-listings") res = await fetch(`${baseUrl}/api/listings/trending`);
+        if(filters) res = await fetch(`${baseUrl}/api/buildings/filters?a=${filters.sellingStatus}&b=${filters.minBeds}&c=${filters.mindBaths}&d=${filters.startPrice}&e=${filters.endPrice}`);
 
-        // if(query !== "trending-listings" || "featured-listings" && filters==="No Data") res = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/search?paramsQuery=${query}`);
-        // if(query === "featured-listings" && filters==="No Data") res = await fetch(`https://buildify-site-generator.vercel.app/api/listings/featured`);
-        // if(query === "trending-listings" && filters==="No Data") res = await fetch(`https://buildify-site-generator.vercel.app/api/listings/trending`);
-        // if(filters) res = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/filters?a=${filters.sellingStatus}&b=${filters.minBeds}&c=${filters.mindBaths}&d=${filters.startPrice}&e=${filters.endPrice}`);
-        // const res = await fetch(`http://localhost:3000/api/buildings/search?paramsQuery=${query}`);
-        // const res = await fetch(`https://buildify-site-generator.vercel.app/api/buildings/search?paramsQuery=${query}`);
         const data = await res.json();
+        //First call after search from homepage
+        if(data.results?.length > 0 && centerLatLngMap == ""){
+          setCenterLatLngMap([parseFloat(data.results[0].lat), parseFloat(data.results[0].long)]);
+        }
         console.log(data, "get with query");
         // if(data.error) setGetError(data.error)
         setBuildings(data);
@@ -102,7 +104,7 @@ export default function SearchPage({ query, filters }) {
     // setIsLoading(true)
     getData();
     // setBuildings(rawData)
-  }, [filters, query]);
+  }, [filters, query, insideBoundingBox, centerLatLngMap]);
 
   return (
     <div className="bg-white flex flex-col">
@@ -118,7 +120,7 @@ export default function SearchPage({ query, filters }) {
         <div className="relative w-full lg:w-1/2">
           <div className="sticky top-0 overflow-hidden h-[100vh]">
             {/* <Image className="w-full object-cover" src={Map} alt="Map" /> */}
-            <MarkerInfoWindow showToMap={resultToMap || []} />
+            <MarkerInfoWindow showToMap={resultToMap || []} setInsideBoundingBox={setInsideBoundingBox} centerLatLngMap={centerLatLngMap}/>
           </div>
         </div>
         <div className="overflow-y-auto w-full lg:w-1/2">
