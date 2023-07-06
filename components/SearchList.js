@@ -134,7 +134,7 @@ const SearchList = ({ buildings, isLoading }) => {
               )}
             </div>
           </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-4 px-8">
             {results.map((result) => (
               <div key={result.objectID}>
                 {result.objectID &&
@@ -153,6 +153,7 @@ const SearchList = ({ buildings, isLoading }) => {
                           objectFit="cover"
                           className="rounded-2xl"
                         />
+                        <div className="absolute inset-0 rounded-2xl bg-black opacity-50 transition-opacity duration-300 hover:opacity-10" />
                       </div>
                     </div>
 
@@ -191,7 +192,7 @@ const SearchList = ({ buildings, isLoading }) => {
         </div>
       )}
 
-      <div className="flex flex-col justify-between min-h-screen">
+      <div className="flex flex-col justify-between">
         <div className="flex-grow">
           <nav aria-label="Page navigation example">
             <ul className="flex justify-center items-center my-5">

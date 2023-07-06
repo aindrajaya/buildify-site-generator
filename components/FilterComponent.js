@@ -1,18 +1,18 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import SearchBox from "./SearchBox";
 import PriceSliderFilter from "./PriceSlider";
 import UnitSliderFilder from "./UnitSlider";
-import BedAndBaths from "./BedaAndBaths"
-import PriceInputComponent from "./PriceInputComponent"
+import BedAndBaths from "./BedaAndBaths";
+import PriceInputComponent from "./PriceInputComponent";
 
 import SettingIcon from "../public/assets/icons/setting-4.svg";
 
 const FilterComponent = () => {
   const [isMobile, setIsMobile] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [dropdownCityOpen, setDropdownCityOpen] = useState(false);
+  const [dropdownMoveOpen, setDropdownMoveOpen] = useState(false);
   const [dropdownTypeOpen, setDropdownTypeOpen] = useState(false);
   const [dropdownStatusOpen, setDropdownStatusOpen] = useState(false);
   const [dropdownBandBOPen, setDropdownBandBOPen] = useState(false);
@@ -36,17 +36,9 @@ const FilterComponent = () => {
     const filteredData = setFilteredResults(filteredData); // Your filtering logic here;
   };
 
-  const toggleDropdownCity = () => {
-    setDropdownCityOpen(!dropdownCityOpen);
-    setDropdownTypeOpen(false);
-    setDropdownStatusOpen(false);
-    setDropdownBandBOPen(false);
-    setDropdownPriceOpen(false);
-  };
-
   const toggleDropdownType = () => {
     setDropdownTypeOpen(!dropdownTypeOpen);
-    setDropdownCityOpen(false);
+    setDropdownMoveOpen(false);
     setDropdownStatusOpen(false);
     setDropdownBandBOPen(false);
     setDropdownPriceOpen(false);
@@ -54,7 +46,7 @@ const FilterComponent = () => {
 
   const toggleDropdownStatus = () => {
     setDropdownStatusOpen(!dropdownStatusOpen);
-    setDropdownCityOpen(false);
+    setDropdownMoveOpen(false);
     setDropdownTypeOpen(false);
     setDropdownBandBOPen(false);
     setDropdownPriceOpen(false);
@@ -62,7 +54,7 @@ const FilterComponent = () => {
 
   const toggleDropdownBandB = () => {
     setDropdownBandBOPen(!dropdownBandBOPen);
-    setDropdownCityOpen(false);
+    setDropdownMoveOpen(false);
     setDropdownTypeOpen(false);
     setDropdownStatusOpen(false);
     setDropdownPriceOpen(false);
@@ -70,10 +62,18 @@ const FilterComponent = () => {
 
   const toggleDropdownPrice = () => {
     setDropdownPriceOpen(!dropdownPriceOpen);
-    setDropdownCityOpen(false);
+    setDropdownMoveOpen(false);
     setDropdownTypeOpen(false);
     setDropdownStatusOpen(false);
     setDropdownBandBOPen(false);
+  };
+
+  const toggleDropdownMove = () => {
+    setDropdownMoveOpen(!dropdownMoveOpen);
+    setDropdownTypeOpen(false);
+    setDropdownStatusOpen(false);
+    setDropdownBandBOPen(false);
+    setDropdownPriceOpen(false);
   };
 
   const toggleMenu = () => {
@@ -94,10 +94,30 @@ const FilterComponent = () => {
     };
   }, []);
 
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    const closeDropdowns = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setDropdownMoveOpen(false);
+        setDropdownTypeOpen(false);
+        setDropdownStatusOpen(false);
+        setDropdownBandBOPen(false);
+        setDropdownPriceOpen(false);
+      }
+    };
+
+    document.addEventListener("click", closeDropdowns);
+
+    return () => {
+      document.removeEventListener("click", closeDropdowns);
+    };
+  }, []);
+
   return (
-    <div>
+    <div ref={dropdownRef}>
       <nav className="bg-white border-gray-200 dark:bg-gray-900 dark:border-gray-700">
-        <div className="max-w-screen-xl flex flex-wrap items-center justify-between p-4">
+        <div className="max-w-screen-xl flex flex-wrap items-center justify-between md:justify-start p-4 mx-auto">
           <SearchBox isMobile={isMobile} />
 
           {/* <div
@@ -164,7 +184,7 @@ const FilterComponent = () => {
           >
             {/* <ul className="flex flex-col font-medium p-4 md:p-0 mt-4 mr-8 border border-gray-100 rounded-lg bg-gray-50 md:flex-row md:space-x-4 md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700"> */}
             <ul
-              className={`flex flex-col font-medium p-4 md:p-0  md:mr-8 border border-gray-100 rounded-lg bg-gray-50 md:flex-row md:space-x-4 md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700 ${
+              className={`flex flex-col font-medium p-4 md:p-0 md:mr-8 ml-4 border border-gray-100 rounded-lg bg-gray-50 md:flex-row md:space-x-4 md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700 ${
                 isMobile ? "w-full" : ""
               }`}
             >
@@ -172,18 +192,18 @@ const FilterComponent = () => {
                 <button
                   id="dropdownNavbarLink"
                   data-dropdown-toggle="dropdownNavbar"
-                  // className="md:px-3 md:py-2 rounded-lg border-solid border-2 border-gray-200 flex items-center justify-between w-full text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent"
-                  className={`md:px-3 md:py-2 px-4 py-4 mb-4 md:rounded-lg rounded-xl border-solid border-2 md:border-gray-200 border-gray-300 flex items-center justify-between w-full  text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent ${
+                  className={`md:px-3 md:py-2 px-4 py-4 mb-1 md:rounded-lg rounded-xl border-solid border-2 md:border-gray-200 border-gray-300 flex items-center justify-between w-full  text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent ${
                     isMobile ? "md:hidden" : ""
                   }`}
-                  onClick={toggleDropdownCity}
-                  aria-expanded={dropdownCityOpen ? "true" : "false"}
+                  // className="md:px-3 md:py-2 rounded-lg border-solid border-2 border-gray-200 flex items-center justify-between w-full text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent"
+                  onClick={toggleDropdownType}
+                  aria-expanded={toggleDropdownType ? "true" : "false"}
                 >
-                  City{" "}
+                  Type{" "}
                   <svg
                     // className="w-5 h-5 ml-1"
                     className={`w-5 h-5 ml-1 transition-transform duration-300 transform ${
-                      dropdownCityOpen ? "rotate-180" : ""
+                      dropdownTypeOpen ? "rotate-180" : ""
                     }`}
                     aria-hidden="true"
                     fill="currentColor"
@@ -197,11 +217,227 @@ const FilterComponent = () => {
                     ></path>
                   </svg>
                 </button>
-                {dropdownCityOpen && (
+                {dropdownTypeOpen && (
+                  <div
+                    id="dropdownNavbar"
+                    // className="z-10 absolute mt-2 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600"
+                    className={`z-10 absolute mt-1 w-72 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 ${
+                      isMobile ? "hidden" : ""
+                    }`}
+                  >
+                    <ul
+                      className="py-2 text-sm text-gray-700 dark:text-gray-400"
+                      aria-labelledby="dropdownNavbarLink"
+                    >
+                      <li>
+                        <a
+                          href="#"
+                          className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                        >
+                          Condo
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="#"
+                          // className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                          className="block px-4 py-2 opacity-50 cursor-not-allowed"
+                          onClick={(e) => e.preventDefault()}
+                        >
+                          Townhouse (coming soon)
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="#"
+                          // className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                          className="block px-4 py-2 opacity-50 cursor-not-allowed"
+                          onClick={(e) => e.preventDefault()}
+                        >
+                          Single Family House (coming soon)
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                )}
+              </li>
+              <li className="relative">
+                <button
+                  id="dropdownNavbarLink"
+                  data-dropdown-toggle="dropdownNavbar"
+                  className={`md:px-3 md:py-2 px-4 py-4 mb-1 md:rounded-lg rounded-xl border-solid border-2 md:border-gray-200 border-gray-300 flex items-center justify-between w-full  text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent ${
+                    isMobile ? "md:hidden" : ""
+                  }`}
+                  // className="md:px-3 md:py-2 rounded-lg border-solid border-2 border-gray-200 flex items-center justify-between w-full text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent"
+                  onClick={toggleDropdownStatus}
+                  aria-expanded={toggleDropdownStatus ? "true" : "false"}
+                >
+                  Status{" "}
+                  <svg
+                    // className="w-5 h-5 ml-1"
+                    className={`w-5 h-5 ml-1 transition-transform duration-300 transform ${
+                      dropdownStatusOpen ? "rotate-180" : ""
+                    }`}
+                    aria-hidden="true"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                      clipRule="evenodd"
+                    ></path>
+                  </svg>
+                </button>
+                {dropdownStatusOpen && (
+                  <div
+                    id="dropdownNavbar"
+                    // className="z-10 absolute mt-2 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600"
+                    className={`z-10 absolute mt-1 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 ${
+                      isMobile ? "hidden" : ""
+                    }`}
+                  >
+                    <ul
+                      className="py-2 text-sm text-gray-700 dark:text-gray-400"
+                      aria-labelledby="dropdownNavbarLink"
+                    >
+                      <li>
+                        <a
+                          href="#"
+                          className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                        >
+                          Available
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="#"
+                          className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                        >
+                          Selling Now
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                )}
+              </li>
+              <li className="relative">
+                <button
+                  id="dropdownNavbarLink"
+                  data-dropdown-toggle="dropdownNavbar"
+                  // className="md:px-3 md:py-2 rounded-lg border-solid border-2 border-gray-200 flex items-center justify-between w-full text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent"
+                  className={`md:px-3 md:py-2 px-4 py-4 mb-1 md:rounded-lg rounded-xl border-solid border-2 md:border-gray-200 border-gray-300 flex items-center justify-between w-full  text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent ${
+                    isMobile ? "md:hidden" : ""
+                  }`}
+                  onClick={toggleDropdownPrice}
+                  aria-expanded={toggleDropdownPrice ? "true" : "false"}
+                >
+                  Price{" "}
+                  <svg
+                    // className="w-5 h-5 ml-1"
+                    className={`w-5 h-5 ml-1 transition-transform duration-300 transform ${
+                      dropdownPriceOpen ? "rotate-180" : ""
+                    }`}
+                    aria-hidden="true"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                      clipRule="evenodd"
+                    ></path>
+                  </svg>
+                </button>
+                {dropdownPriceOpen && (
+                  <div
+                    id="dropdownNavbar"
+                    // className="z-10 absolute mt-2 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600"
+                    className={`z-10 absolute mt-1 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 ${
+                      isMobile ? "hidden" : ""
+                    }`}
+                  >
+                    <PriceInputComponent />
+                  </div>
+                )}
+              </li>
+              <li className="relative">
+                <button
+                  id="dropdownNavbarLink"
+                  data-dropdown-toggle="dropdownNavbar"
+                  className={`md:px-3 md:py-2 px-4 py-4 mb-1 md:rounded-lg rounded-xl border-solid border-2 md:border-gray-200 border-gray-300 flex items-center justify-between w-full  text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent ${
+                    isMobile ? "md:hidden" : ""
+                  }`}
+                  // className="md:px-3 md:py-2 rounded-lg border-solid border-2 border-gray-200 flex items-center justify-between w-full text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent"
+                  onClick={toggleDropdownBandB}
+                  aria-expanded={toggleDropdownBandB ? "true" : "false"}
+                >
+                  Beds & Baths{" "}
+                  <svg
+                    // className="w-5 h-5 ml-1"
+                    className={`w-5 h-5 ml-1 transition-transform duration-300 transform ${
+                      dropdownBandBOPen ? "rotate-180" : ""
+                    }`}
+                    aria-hidden="true"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                      clipRule="evenodd"
+                    ></path>
+                  </svg>
+                </button>
+                {dropdownBandBOPen && (
+                  <div
+                    id="dropdownNavbar"
+                    // className="z-10 absolute mt-2 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600"
+                    className={`z-10 absolute mt-1 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 ${
+                      isMobile ? "hidden" : ""
+                    }`}
+                  >
+                    <BedAndBaths />
+                  </div>
+                )}
+              </li>
+              <li className="relative">
+                <button
+                  id="dropdownNavbarLink"
+                  data-dropdown-toggle="dropdownNavbar"
+                  // className="md:px-3 md:py-2 rounded-lg border-solid border-2 border-gray-200 flex items-center justify-between w-full text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent"
+                  className={`md:px-3 md:py-2 px-4 py-4 mb-1 md:rounded-lg rounded-xl border-solid border-2 md:border-gray-200 border-gray-300 flex items-center justify-between w-full  text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent ${
+                    isMobile ? "md:hidden" : ""
+                  }`}
+                  onClick={toggleDropdownMove}
+                  aria-expanded={dropdownMoveOpen ? "true" : "false"}
+                >
+                  Move in Date{" "}
+                  <svg
+                    // className="w-5 h-5 ml-1"
+                    className={`w-5 h-5 ml-1 transition-transform duration-300 transform ${
+                      dropdownMoveOpen ? "rotate-180" : ""
+                    }`}
+                    aria-hidden="true"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                      clipRule="evenodd"
+                    ></path>
+                  </svg>
+                </button>
+                {dropdownMoveOpen && (
                   <div
                     id="dropdownNavbar"
                     // className="z-10 absolute mt-2 w-[452px] h-[216px] p-2 bg-white rounded-lg shadow border border-neutral-100 justify-start items-start gap-2 inline-flex"
-                    className={`z-10 absolute mt-2 w-[452px] h-[216px] p-2 bg-white rounded-lg shadow border border-neutral-100 justify-start items-start gap-2 inline-flex ${
+                    className={`z-10 absolute mt-1 w-[452px] h-[216px] p-2 bg-white rounded-lg shadow border border-neutral-100 justify-start items-start gap-2 inline-flex ${
                       isMobile ? "hidden" : ""
                     }`}
                   >
@@ -286,222 +522,6 @@ const FilterComponent = () => {
                         </div>
                       </div>
                     </div>
-                  </div>
-                )}
-              </li>
-              <li className="relative">
-                <button
-                  id="dropdownNavbarLink"
-                  data-dropdown-toggle="dropdownNavbar"
-                  className={`md:px-3 md:py-2 px-4 py-4 mb-4 md:rounded-lg rounded-xl border-solid border-2 md:border-gray-200 border-gray-300 flex items-center justify-between w-full  text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent ${
-                    isMobile ? "md:hidden" : ""
-                  }`}
-                  // className="md:px-3 md:py-2 rounded-lg border-solid border-2 border-gray-200 flex items-center justify-between w-full text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent"
-                  onClick={toggleDropdownType}
-                  aria-expanded={toggleDropdownType ? "true" : "false"}
-                >
-                  Type{" "}
-                  <svg
-                    // className="w-5 h-5 ml-1"
-                    className={`w-5 h-5 ml-1 transition-transform duration-300 transform ${
-                      dropdownTypeOpen ? "rotate-180" : ""
-                    }`}
-                    aria-hidden="true"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                      clipRule="evenodd"
-                    ></path>
-                  </svg>
-                </button>
-                {dropdownTypeOpen && (
-                  <div
-                    id="dropdownNavbar"
-                    // className="z-10 absolute mt-2 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600"
-                    className={`z-10 absolute mt-2 w-72 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 ${
-                      isMobile ? "hidden" : ""
-                    }`}
-                  >
-                    <ul
-                      className="py-2 text-sm text-gray-700 dark:text-gray-400"
-                      aria-labelledby="dropdownNavbarLink"
-                    >
-                      <li>
-                        <a
-                          href="#"
-                          className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
-                        >
-                          Condo
-                        </a>
-                      </li>
-                      <li>
-                        <a
-                          href="#"
-                          // className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
-                          className="block px-4 py-2 opacity-50 cursor-not-allowed"
-                          onClick={(e) => e.preventDefault()}
-                        >
-                          Townhouse (coming soon)
-                        </a>
-                      </li>
-                      <li>
-                        <a
-                          href="#"
-                          // className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
-                          className="block px-4 py-2 opacity-50 cursor-not-allowed"
-                          onClick={(e) => e.preventDefault()}
-                        >
-                          Single Family House (coming soon)
-                        </a>
-                      </li>
-                    </ul>
-                  </div>
-                )}
-              </li>
-              <li className="relative">
-                <button
-                  id="dropdownNavbarLink"
-                  data-dropdown-toggle="dropdownNavbar"
-                  className={`md:px-3 md:py-2 px-4 py-4 mb-4 md:rounded-lg rounded-xl border-solid border-2 md:border-gray-200 border-gray-300 flex items-center justify-between w-full  text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent ${
-                    isMobile ? "md:hidden" : ""
-                  }`}
-                  // className="md:px-3 md:py-2 rounded-lg border-solid border-2 border-gray-200 flex items-center justify-between w-full text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent"
-                  onClick={toggleDropdownStatus}
-                  aria-expanded={toggleDropdownStatus ? "true" : "false"}
-                >
-                  Status{" "}
-                  <svg
-                    // className="w-5 h-5 ml-1"
-                    className={`w-5 h-5 ml-1 transition-transform duration-300 transform ${
-                      dropdownStatusOpen ? "rotate-180" : ""
-                    }`}
-                    aria-hidden="true"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                      clipRule="evenodd"
-                    ></path>
-                  </svg>
-                </button>
-                {dropdownStatusOpen && (
-                  <div
-                    id="dropdownNavbar"
-                    // className="z-10 absolute mt-2 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600"
-                    className={`z-10 absolute mt-2 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 ${
-                      isMobile ? "hidden" : ""
-                    }`}
-                  >
-                    <ul
-                      className="py-2 text-sm text-gray-700 dark:text-gray-400"
-                      aria-labelledby="dropdownNavbarLink"
-                    >
-                      <li>
-                        <a
-                          href="#"
-                          className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
-                        >
-                          Available
-                        </a>
-                      </li>
-                      <li>
-                        <a
-                          href="#"
-                          className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
-                        >
-                          Selling Now
-                        </a>
-                      </li>
-                    </ul>
-                  </div>
-                )}
-              </li>
-              <li className="relative">
-                <button
-                  id="dropdownNavbarLink"
-                  data-dropdown-toggle="dropdownNavbar"
-                  // className="md:px-3 md:py-2 rounded-lg border-solid border-2 border-gray-200 flex items-center justify-between w-full text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent"
-                  className={`md:px-3 md:py-2 px-4 py-4 mb-4 md:rounded-lg rounded-xl border-solid border-2 md:border-gray-200 border-gray-300 flex items-center justify-between w-full  text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent ${
-                    isMobile ? "md:hidden" : ""
-                  }`}
-                  onClick={toggleDropdownPrice}
-                  aria-expanded={toggleDropdownPrice ? "true" : "false"}
-                >
-                  Price{" "}
-                  <svg
-                    // className="w-5 h-5 ml-1"
-                    className={`w-5 h-5 ml-1 transition-transform duration-300 transform ${
-                      dropdownPriceOpen ? "rotate-180" : ""
-                    }`}
-                    aria-hidden="true"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                      clipRule="evenodd"
-                    ></path>
-                  </svg>
-                </button>
-                {dropdownPriceOpen && (
-                  <div
-                    id="dropdownNavbar"
-                    // className="z-10 absolute mt-2 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600"
-                    className={`z-10 absolute mt-2 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 ${
-                      isMobile ? "hidden" : ""
-                    }`}
-                  >
-                    <PriceInputComponent />
-                  </div>
-                )}
-              </li>
-              <li className="relative">
-                <button
-                  id="dropdownNavbarLink"
-                  data-dropdown-toggle="dropdownNavbar"
-                  className={`md:px-3 md:py-2 px-4 py-4 mb-4 md:rounded-lg rounded-xl border-solid border-2 md:border-gray-200 border-gray-300 flex items-center justify-between w-full  text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent ${
-                    isMobile ? "md:hidden" : ""
-                  }`}
-                  // className="md:px-3 md:py-2 rounded-lg border-solid border-2 border-gray-200 flex items-center justify-between w-full text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent"
-                  onClick={toggleDropdownBandB}
-                  aria-expanded={toggleDropdownBandB ? "true" : "false"}
-                >
-                  Beds & Baths{" "}
-                  <svg
-                    // className="w-5 h-5 ml-1"
-                    className={`w-5 h-5 ml-1 transition-transform duration-300 transform ${
-                      dropdownBandBOPen ? "rotate-180" : ""
-                    }`}
-                    aria-hidden="true"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                      clipRule="evenodd"
-                    ></path>
-                  </svg>
-                </button>
-                {dropdownBandBOPen && (
-                  <div
-                    id="dropdownNavbar"
-                    // className="z-10 absolute mt-2 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600"
-                    className={`z-10 absolute mt-2 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 ${
-                      isMobile ? "hidden" : ""
-                    }`}
-                  >
-                    <BedAndBaths />
                   </div>
                 )}
               </li>
