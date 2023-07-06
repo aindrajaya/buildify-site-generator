@@ -217,10 +217,10 @@ Marker.propTypes = {
   }),
 };
 
-export default function MarkerInfoWindow({ showToMap, singleData }) {
-  console.log(showToMap, "data dari search result di market info window");
+export default function MarkerInfoWindow({ showToMap, singleData, setInsideBoundingBox, centerLatLngMap }) {
+  // console.log(showToMap, "data dari search result di market info window");
   const [places, setPlaces] = React.useState([]);
-  console.log(places, "update data");
+  // console.log(places, "update data");
   const [mapDimensions, setMapDimensions] = useState({ width: 0, height: 0 });
 
   const handleMapResize = () => {
@@ -321,14 +321,25 @@ export default function MarkerInfoWindow({ showToMap, singleData }) {
     return null;
   };
 
+  const onChangeCallback = (ev) => {
+    console.log(ev, "onChangeCallback");
+    const TopLeftRightBottom = [
+      ev.bounds.nw.lat, ev.bounds.nw.lng,
+      ev.bounds.se.lat, ev.bounds.se.lng
+    ].join(",");
+    setInsideBoundingBox(TopLeftRightBottom);
+  }
+
   return (
     <>
-      {!isEmpty(places) && (
+      {/* {!isEmpty(places) && ( */}
         <GoogleMap
           defaultZoom={10}
           defaultCenter={CENTER}
+          center={centerLatLngMap}
           // bootstrapURLKeys={{ key: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
           onChildClick={onChildClickCallback}
+          onChange={onChangeCallback}
         >
           {/* {singleData && (
             <Marker key={singleData.objectID} lat={singleData._geoloc.lat} lng={singleData._geoloc.lng} show={singleData.show} place={singleData}/>
@@ -339,7 +350,7 @@ export default function MarkerInfoWindow({ showToMap, singleData }) {
           ))} */}
           {renderMarkers()}
         </GoogleMap>
-      )}
+      {/* )} */}
     </>
   );
 }
