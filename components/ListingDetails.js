@@ -47,8 +47,8 @@ const cardDataFeatured = [
 const ListingDetails = ({ data, singleData }) => {
   // console.log(data, "from listing details component")
   let dataIdNew = data;
-  // const baseUrl = "http://localhost:3000"
-  const baseUrl = "https://buildify-site-generator.vercel.app"
+  const baseUrl = "http://localhost:3000";
+  // const baseUrl = "https://buildify-site-generator.vercel.app"
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [dataFromServer, setDataFromServer] = useState({
@@ -95,7 +95,9 @@ const ListingDetails = ({ data, singleData }) => {
     setIsLoading(true);
     async function fetchData() {
       try {
-        const response = await fetch(`${baseUrl}}/api/buildings/detailbuilding?id=${dataIdNew}`);
+        const response = await fetch(
+          `${baseUrl}}/api/buildings/detailbuilding?id=${dataIdNew}`
+        );
         const data = await response.json();
         setDataFromServer(data);
         setIsLoading(false);

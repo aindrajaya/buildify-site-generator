@@ -8,10 +8,13 @@ import GoogleMap from "./GoogleMap";
 import InfoWindowTail from "./InfoWindowTail";
 
 // import Location from "../../public/assets/icons/location.png";
-import Location from "../../public/assets/icons/Location.svg"
+import Location from "../../public/assets/icons/Location.svg";
 import Image from "next/image";
 import Featured1 from "../../public/assets/images/featured1.png";
 import LocationCard from "../../public/assets/images/location.png";
+
+import { useRouter } from "next/navigation";
+import Spinner from "../utils/Spinner";
 
 // Info window Component
 const InfoWindow = ({ place, mapDimensions }) => {
@@ -188,12 +191,31 @@ const Marker = ({ place, mapDimensions }) => {
     display: "flex",
     flexDirection: "column-reverse",
   };
+
+  const router = useRouter();
+
+  const handleClick = () => {
+    // Navigate to the Listing page with the corresponding ID
+    {
+      results.map((result) => (
+        <div key={result.objectID}>
+          {result.objectID !== undefined ? (
+            router.push(`/pages/listing/${result.objectID}`)
+          ) : (
+            <Spinner />
+          )}
+        </div>
+      ));
+    }
+  };
+
   return (
     <>
       <div
         className={markerStyle}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
+        onClick={handleClick}
       >
         <Image src={Location} alt="Location Icon" width={50} />
         {isHovered && (
@@ -217,7 +239,12 @@ Marker.propTypes = {
   }),
 };
 
-export default function MarkerInfoWindow({ showToMap, singleData, setInsideBoundingBox, centerLatLngMap }) {
+export default function MarkerInfoWindow({
+  showToMap,
+  singleData,
+  setInsideBoundingBox,
+  centerLatLngMap,
+}) {
   // console.log(showToMap, "data dari search result di market info window");
   const [places, setPlaces] = React.useState([]);
   // console.log(places, "update data");
@@ -324,32 +351,34 @@ export default function MarkerInfoWindow({ showToMap, singleData, setInsideBound
   const onChangeCallback = (ev) => {
     console.log(ev, "onChangeCallback");
     const TopLeftRightBottom = [
-      ev.bounds.nw.lat, ev.bounds.nw.lng,
-      ev.bounds.se.lat, ev.bounds.se.lng
+      ev.bounds.nw.lat,
+      ev.bounds.nw.lng,
+      ev.bounds.se.lat,
+      ev.bounds.se.lng,
     ].join(",");
     setInsideBoundingBox(TopLeftRightBottom);
-  }
+  };
 
   return (
     <>
       {/* {!isEmpty(places) && ( */}
-        <GoogleMap
-          defaultZoom={10}
-          defaultCenter={CENTER}
-          center={centerLatLngMap}
-          // bootstrapURLKeys={{ key: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
-          onChildClick={onChildClickCallback}
-          onChange={onChangeCallback}
-        >
-          {/* {singleData && (
+      <GoogleMap
+        defaultZoom={10}
+        defaultCenter={CENTER}
+        center={centerLatLngMap}
+        // bootstrapURLKeys={{ key: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
+        onChildClick={onChildClickCallback}
+        onChange={onChangeCallback}
+      >
+        {/* {singleData && (
             <Marker key={singleData.objectID} lat={singleData._geoloc.lat} lng={singleData._geoloc.lng} show={singleData.show} place={singleData}/>
           )}
           {showToMap.name !== "" && places.map((place) => (
             // <Marker key={place.id} lat={place.geometry.location.lat} lng={place.geometry.location.lng} show={place.show} place={place}/>
             <Marker key={place.objectID} lat={place._geoloc.lat} lng={place._geoloc.lng} show={place.show} place={place}/>
           ))} */}
-          {renderMarkers()}
-        </GoogleMap>
+        {renderMarkers()}
+      </GoogleMap>
       {/* )} */}
     </>
   );

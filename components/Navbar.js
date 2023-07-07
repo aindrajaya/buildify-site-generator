@@ -44,7 +44,7 @@ const Navbar = () => {
 
   return (
     <nav className="bg-[#236BFE] border-gray-200 dark:bg-gray-900 w-[100%] z-10">
-      <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+      <div className=" flex flex-wrap items-center justify-between mx-4 p-4">
         <Link href="/" className="flex items-center">
           <img
             src="https://uploads-ssl.webflow.com/633cd45b6676f53abdcfecd2/633cd45b6676f5a778cfed00_Logo%20White.svg"

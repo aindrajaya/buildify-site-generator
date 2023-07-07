@@ -102,7 +102,7 @@ const SearchList = ({ buildings, isLoading }) => {
                         href="#"
                         className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
                       >
-                        Menu 1
+                        Featured
                       </a>
                     </li>
                     <li>
@@ -110,7 +110,7 @@ const SearchList = ({ buildings, isLoading }) => {
                         href="#"
                         className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
                       >
-                        Menu 2
+                        Price (High - Low)
                       </a>
                     </li>
                     <li>
@@ -118,23 +118,15 @@ const SearchList = ({ buildings, isLoading }) => {
                         href="#"
                         className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
                       >
-                        Menu 3
+                        Price (Low - High)
                       </a>
                     </li>
                   </ul>
-                  <div className="py-1">
-                    <a
-                      href="#"
-                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-400 dark:hover:text-white"
-                    >
-                      Sign out
-                    </a>
-                  </div>
                 </div>
               )}
             </div>
           </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-4 px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4 px-8">
             {results.map((result) => (
               <div key={result.objectID}>
                 {result.objectID &&
@@ -153,7 +145,7 @@ const SearchList = ({ buildings, isLoading }) => {
                           objectFit="cover"
                           className="rounded-2xl"
                         />
-                        <div className="absolute inset-0 rounded-2xl bg-black opacity-50 transition-opacity duration-300 hover:opacity-10" />
+                        <div className="absolute inset-0 rounded-2xl bg-black opacity-20 transition-opacity duration-300 hover:opacity-5" />
                       </div>
                     </div>
 

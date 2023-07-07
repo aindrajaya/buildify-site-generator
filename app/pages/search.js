@@ -80,17 +80,28 @@ export default function SearchPage({ query, filters }) {
     const getData = async () => {
       try {
         let res;
-        // const baseUrl = "http://localhost:3000";
-        const baseUrl = "https://buildify-site-generator.vercel.app";
-        if (query !== "trending-listings" || "featured-listings") res = await fetch(`${baseUrl}/api/buildings/search?paramsQuery=${query}&insideBoundingBox=${insideBoundingBox}`);
-        if (query === "featured-listings") res = await fetch(`${baseUrl}/api/listings/featured`);
-        if (query === "trending-listings") res = await fetch(`${baseUrl}/api/listings/trending`);
-        if(filters) res = await fetch(`${baseUrl}/api/buildings/filters?a=${filters.sellingStatus}&b=${filters.minBeds}&c=${filters.mindBaths}&d=${filters.startPrice}&e=${filters.endPrice}`);
+        const baseUrl = "http://localhost:3000";
+        // const baseUrl = "https://buildify-site-generator.vercel.app";
+        if (query !== "trending-listings" || "featured-listings")
+          res = await fetch(
+            `${baseUrl}/api/buildings/search?paramsQuery=${query}&insideBoundingBox=${insideBoundingBox}`
+          );
+        if (query === "featured-listings")
+          res = await fetch(`${baseUrl}/api/listings/featured`);
+        if (query === "trending-listings")
+          res = await fetch(`${baseUrl}/api/listings/trending`);
+        if (filters)
+          res = await fetch(
+            `${baseUrl}/api/buildings/filters?a=${filters.sellingStatus}&b=${filters.minBeds}&c=${filters.mindBaths}&d=${filters.startPrice}&e=${filters.endPrice}`
+          );
 
         const data = await res.json();
         //First call after search from homepage
-        if(data.results?.length > 0 && centerLatLngMap == ""){
-          setCenterLatLngMap([parseFloat(data.results[0].lat), parseFloat(data.results[0].long)]);
+        if (data.results?.length > 0 && centerLatLngMap == "") {
+          setCenterLatLngMap([
+            parseFloat(data.results[0].lat),
+            parseFloat(data.results[0].long),
+          ]);
         }
         console.log(data, "get with query");
         // if(data.error) setGetError(data.error)
@@ -120,7 +131,11 @@ export default function SearchPage({ query, filters }) {
         <div className="relative w-full lg:w-1/2">
           <div className="sticky top-0 overflow-hidden h-[100vh]">
             {/* <Image className="w-full object-cover" src={Map} alt="Map" /> */}
-            <MarkerInfoWindow showToMap={resultToMap || []} setInsideBoundingBox={setInsideBoundingBox} centerLatLngMap={centerLatLngMap}/>
+            <MarkerInfoWindow
+              showToMap={resultToMap || []}
+              setInsideBoundingBox={setInsideBoundingBox}
+              centerLatLngMap={centerLatLngMap}
+            />
           </div>
         </div>
         <div className="overflow-y-auto w-full lg:w-1/2">

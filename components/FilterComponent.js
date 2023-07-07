@@ -117,7 +117,7 @@ const FilterComponent = () => {
   return (
     <div ref={dropdownRef}>
       <nav className="bg-white border-gray-200 dark:bg-gray-900 dark:border-gray-700">
-        <div className="max-w-screen-xl flex flex-wrap items-center justify-between md:justify-start p-4 mx-auto">
+        <div className=" flex flex-wrap items-center justify-between md:justify-start p-4 mx-4">
           <SearchBox isMobile={isMobile} />
 
           {/* <div
@@ -423,7 +423,7 @@ const FilterComponent = () => {
                   onClick={toggleDropdownMove}
                   aria-expanded={dropdownMoveOpen ? "true" : "false"}
                 >
-                  Move in Date{" "}
+                  Occupancy{" "}
                   <svg
                     // className="w-5 h-5 ml-1"
                     className={`w-5 h-5 ml-1 transition-transform duration-300 transform ${
