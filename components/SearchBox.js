@@ -1,26 +1,72 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 
-const SearchBox = ({ isMobile }) => {
+const cities = [
+  { id: 1, name: "Toronto, Ontario", value: "toronto" },
+  { id: 2, name: "Vancouver, British Columbia", value: "vancouver" },
+  { id: 3, name: "Montreal, Quebec", value: "montreal" },
+  { id: 4, name: "Calgary, Alberta", value: "calgary" },
+  { id: 5, name: "Edmonton, Alberta", value: "edmonton" },
+  { id: 6, name: "Ottawa, Ontario", value: "ottawa" },
+  { id: 7, name: "Winnipeg, Manitoba", value: "winnipeg" },
+  { id: 8, name: "Quebec City, Quebec", value: "quebec" },
+  { id: 9, name: "Hamilton, Ontario", value: "hamilton" },
+  { id: 10, name: "Kitchener, Ontario", value: "kitchener" },
+  { id: 11, name: "Victoria, British Columbia", value: "victoria" },
+  { id: 12, name: "Halifax, Nova Scotia", value: "halifax" },
+  { id: 13, name: "Saskatoon, Saskatchewan", value: "saskatoon" },
+  { id: 14, name: "Regina, Saskatchewan", value: "regina" },
+  { id: 15, name: "London, Ontario", value: "london" },
+  { id: 16, name: "St. John's, Newfoundland and Labrador", value: "stjohns" },
+  { id: 17, name: "Charlottetown, Prince Edward Island", value: "charlottetown" },
+  { id: 18, name: "Yellowknife, Northwest Territories", value: "yellowknife" },
+  { id: 19, name: "Whitehorse, Yukon", value: "whitehorse" },
+  { id: 20, name: "Iqaluit, Nunavut", value: "iqaluit" },
+  // Add more cities...
+];
+
+const SearchBox = ({ isMobile, newFilterQueryCallback }) => {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
+  const [suggestions, setSuggestions] = useState([]);
 
   const handleInputChange = (e) => {
-    setSearchQuery(e.target.value);
+    const {value} = e.target;
+    setSearchQuery(value);
+
+    if(value === ""){
+      setSuggestions([]); // Clear suggestions when input value is empty
+    } else {
+      const filtered = cities.filter((city) =>
+        city.name.toLowerCase().includes(value.toLowerCase()) 
+      );
+      const limitedSuggestions = filtered.slice(0, 4); // Limit to 4 suggestions
+      setSuggestions(limitedSuggestions);
+    }
   };
 
   const handleKeyDownEnter = (e) => {
     if (e.key === "Enter") {
       e.preventDefault();
-      searchTermQuery(searchQuery);
+      handleSearch();
     }
   };
+
+  const handleSearch = (data) => {
+    if(data === ""){
+      alert("Please insert a Search value");
+    } else {
+      newFilterQueryCallback({query: data})
+      searchTermQuery(data);
+    }
+  }
 
   const searchTermQuery = (params) => {
     //Handle API request for search based on term
     const url = `/pages/search-page?searchQuery=${params}`;
     router.push(url);
     setSearchQuery("");
+    setSuggestions([])
   };
 
   return (
@@ -60,6 +106,19 @@ const SearchBox = ({ isMobile }) => {
             onKeyDown={handleKeyDownEnter}
             required
           />
+          {suggestions.length > 0 && (
+            <ul className="absolute w-full bg-white rounded-lg shadow mt-2">
+              {suggestions.map((city) => (
+                <li
+                  key={city.id}
+                  className="px-4 py-2 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 text-black"
+                  onClick={() => handleSearch(city.value)}
+                >
+                  {city.name}  
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </form>
     </div>
