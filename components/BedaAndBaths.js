@@ -1,15 +1,27 @@
 import React, { useState } from 'react';
 
-const BedaAndBaths = () => {
+const BedaAndBaths = ({newFilterQueryCallback}) => {
   const [bedrooms, setBedrooms] = useState('Any');
   const [bathrooms, setBathrooms] = useState('Any');
 
   const handleBedroomChange = (value) => {
     setBedrooms(value);
+    if(value === 'Any') {
+      value = "-";
+    } else if(value === '4+') {
+      value = "4";
+    }
+    newFilterQueryCallback({bed: value})
   };
 
   const handleBathroomChange = (value) => {
     setBathrooms(value);
+    if(value === 'Any') {
+      value = "-";
+    } else if(value === '4+') { 
+      value = "4";
+    }
+    newFilterQueryCallback({bath: value})
   };
 
   const bedroomOptions = ['Any', '1', '2', '3', '4+'];
