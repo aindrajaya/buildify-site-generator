@@ -3,9 +3,9 @@ import PropTypes from "prop-types";
 import isEmpty from "lodash.isempty";
 
 //Component and Const
-import CENTER from "./la_center";
 import GoogleMap from "./GoogleMap";
 import InfoWindowTail from "./InfoWindowTail";
+import la_center from "./la_center";
 
 // import Location from "../../public/assets/icons/location.png";
 import Location from "../../public/assets/icons/Location.svg";
@@ -103,7 +103,7 @@ const InfoWindow = ({ place, mapDimensions }) => {
           <div className=" self-stretch grow shrink basis-0 relative">
             <div className=" w-[326px] h-[244px] left-0 top-0 absolute bg-zinc-100 rounded-tl-xl rounded-tr-xl" />
             <Image
-              className=" z-[99] w-[326px] h-[244px]  absolute rounded-tl-xl rounded-tr-xl"
+              className=" z-[99] w-[326px] h-[244px] absolute rounded-tl-xl rounded-tr-xl"
               src={place.coverPhoto?.url}
               // src={Featured1}
               alt="Property Image"
@@ -197,15 +197,15 @@ const Marker = ({ place, mapDimensions }) => {
   const handleClick = () => {
     // Navigate to the Listing page with the corresponding ID
     {
-      results.map((result) => (
-        <div key={result.objectID}>
-          {result.objectID !== undefined ? (
-            router.push(`/pages/listing/${result.objectID}`)
+      // results.map((result) => (
+        <div key={place.objectID}>
+          {place.objectID !== undefined ? (
+            router.push(`/pages/listings/${place.objectID}`)
           ) : (
             <Spinner />
           )}
         </div>
-      ));
+      // ));
     }
   };
 
@@ -244,6 +244,7 @@ export default function MarkerInfoWindow({
   singleData,
   setInsideBoundingBox,
   centerLatLngMap,
+  setMapApiLoaded
 }) {
   // console.log(showToMap, "data dari search result di market info window");
   const [places, setPlaces] = React.useState([]);
@@ -257,6 +258,16 @@ export default function MarkerInfoWindow({
       setMapDimensions({ width, height });
     }
   };
+
+  const [isLoading, setIsLoading] = useState(true);
+
+  React.useEffect(() => {
+    const timeout = setTimeout(() => {
+      setIsLoading(false);
+    }, 7000);
+
+    return () => clearTimeout(timeout);
+  }, []);
 
   React.useEffect(() => {
     handleMapResize();
@@ -359,16 +370,23 @@ export default function MarkerInfoWindow({
     setInsideBoundingBox(TopLeftRightBottom);
   };
 
+  const handleMapLoaded = (map)=>{
+    setMapApiLoaded(true)
+  }
+
+  console.log(centerLatLngMap, "centerLatLngMap available")
+
   return (
     <>
-      {/* {!isEmpty(places) && ( */}
+      {centerLatLngMap ? (
       <GoogleMap
         defaultZoom={10}
-        defaultCenter={CENTER}
+        defaultCenter={centerLatLngMap}
         center={centerLatLngMap}
         // bootstrapURLKeys={{ key: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
         onChildClick={onChildClickCallback}
         onChange={onChangeCallback}
+        onGoogleApiLoaded={({map}) => handleMapLoaded(map)}
       >
         {/* {singleData && (
             <Marker key={singleData.objectID} lat={singleData._geoloc.lat} lng={singleData._geoloc.lng} show={singleData.show} place={singleData}/>
@@ -379,7 +397,25 @@ export default function MarkerInfoWindow({
           ))} */}
         {renderMarkers()}
       </GoogleMap>
-      {/* )} */}
+      ): (
+      <div className="relative h-screen">
+        <GoogleMap
+          defaultZoom={10}
+          defaultCenter={la_center}
+          onGoogleApiLoaded={({map}) => handleMapLoaded(map)}
+        />
+        <div className="absolute top-0 left-0 w-full h-full bg-black opacity-50"/>
+        {isLoading ? (
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-2xl font-bold text-white">
+            {"Loading Map..."}
+          </div>
+        ):(
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-2xl font-bold text-white">
+            {"No data"}
+          </div>
+        )}
+      </div>
+      )}
     </>
   );
 }
