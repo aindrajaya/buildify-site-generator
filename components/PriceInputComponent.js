@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import Spinner from './utils/Spinner';
 
-const PriceInputComponent = ({ onPriceChange }) => {
+const PriceInputComponent = ({newFilterQueryCallback }) => {
   const [minPrice, setMinPrice] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
+  const [isLoadingApply, setIsLoadingApply] = useState(false);
 
   const handleMinPriceChange = (event) => {
     setMinPrice(event.target.value);
@@ -15,8 +17,14 @@ const PriceInputComponent = ({ onPriceChange }) => {
   const handleFilterClick = () => {
     const min = parseFloat(minPrice);
     const max = parseFloat(maxPrice);
+    setIsLoadingApply(true);
+    newFilterQueryCallback({ minPrice: min, maxPrice: max });
+    setTimeout(() => {
+      setIsLoadingApply(false);
+    }, 4000);
     if (min <= max) {
-      onPriceChange(min, max);
+      // Handle valid price range
+      // You can perform any action here
     } else {
       // Handle invalid price range
       // You can show an error message or perform any other action
@@ -24,7 +32,7 @@ const PriceInputComponent = ({ onPriceChange }) => {
   };
 
   return (
-    <div className="w-[370px] h-36 p-4 bg-white rounded-lg shadow border border-neutral-100 flex-col justify-start items-start gap-6 inline-flex">
+    <div className="w-[370px] h-46 p-4 bg-white rounded-lg shadow border border-neutral-100 flex-col justify-start items-start gap-6 inline-flex">
       <div className="self-stretch text-gray-800 text-[14px] font-medium leading-tight">Price Range</div>
       <div className="self-stretch justify-start items-center gap-8 inline-flex">
         <div className="grow shrink basis-0 flex-col justify-start items-start gap-2 inline-flex">
@@ -54,6 +62,15 @@ const PriceInputComponent = ({ onPriceChange }) => {
             />
           </div>
         </div>
+      </div>
+      <div className='self-stretch text-gray-800 text-[14px] font-medium leading-tight'>
+        <button className='' type='button' onClick={handleFilterClick}>
+          {isLoadingApply ? (
+            <Spinner /> 
+          ) : (
+            'Apply'
+          )}
+        </button>
       </div>
     </div>
   );
