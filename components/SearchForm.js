@@ -6,26 +6,26 @@ import Search from "../public/assets/icons/search-normal.png";
 import LocationDropdown from "../public/assets/icons/location2.png";
 
 const cities = [
-  { id: 1, name: "Toronto, Ontario" },
-  { id: 2, name: "Vancouver, British Columbia" },
-  { id: 3, name: "Montreal, Quebec" },
-  { id: 4, name: "Calgary, Alberta" },
-  { id: 5, name: "Edmonton, Alberta" },
-  { id: 6, name: "Ottawa, Ontario" },
-  { id: 7, name: "Winnipeg, Manitoba" },
-  { id: 8, name: "Quebec City, Quebec" },
-  { id: 9, name: "Hamilton, Ontario" },
-  { id: 10, name: "Kitchener, Ontario" },
-  { id: 11, name: "Victoria, British Columbia" },
-  { id: 12, name: "Halifax, Nova Scotia" },
-  { id: 13, name: "Saskatoon, Saskatchewan" },
-  { id: 14, name: "Regina, Saskatchewan" },
-  { id: 15, name: "London, Ontario" },
-  { id: 16, name: "St. John's, Newfoundland and Labrador" },
-  { id: 17, name: "Charlottetown, Prince Edward Island" },
-  { id: 18, name: "Yellowknife, Northwest Territories" },
-  { id: 19, name: "Whitehorse, Yukon" },
-  { id: 20, name: "Iqaluit, Nunavut" },
+  { id: 1, name: "Toronto, Ontario", value: "toronto" },
+  { id: 2, name: "Vancouver, British Columbia", value: "vancouver" },
+  { id: 3, name: "Montreal, Quebec", value: "montreal" },
+  { id: 4, name: "Calgary, Alberta", value: "calgary" },
+  { id: 5, name: "Edmonton, Alberta", value: "edmonton" },
+  { id: 6, name: "Ottawa, Ontario", value: "ottawa" },
+  { id: 7, name: "Winnipeg, Manitoba", value: "winnipeg" },
+  { id: 8, name: "Quebec City, Quebec", value: "quebec" },
+  { id: 9, name: "Hamilton, Ontario", value: "hamilton" },
+  { id: 10, name: "Kitchener, Ontario", value: "kitchener" },
+  { id: 11, name: "Victoria, British Columbia", value: "victoria" },
+  { id: 12, name: "Halifax, Nova Scotia", value: "halifax" },
+  { id: 13, name: "Saskatoon, Saskatchewan", value: "saskatoon" },
+  { id: 14, name: "Regina, Saskatchewan", value: "regina" },
+  { id: 15, name: "London, Ontario", value: "london" },
+  { id: 16, name: "St. John's, Newfoundland and Labrador", value: "stjohns" },
+  { id: 17, name: "Charlottetown, Prince Edward Island", value: "charlottetown" },
+  { id: 18, name: "Yellowknife, Northwest Territories", value: "yellowknife" },
+  { id: 19, name: "Whitehorse, Yukon", value: "whitehorse" },
+  { id: 20, name: "Iqaluit, Nunavut", value: "iqaluit" },
   // Add more cities...
 ];
 
@@ -55,6 +55,12 @@ const SearchForm = () => {
     suggestions.length < 4
       ? "top-[196px] left-0 right-0 mx-auto"
       : "mt-[275px] left-0 right-0 mx-auto";
+
+  const handleSuggestionsClick = (city) => {
+    setValueInput(city.value);
+    setSuggestions([]);
+  }
+
 
   const clicked = (params) => {
     if (valueInput === "") {
@@ -98,6 +104,7 @@ const SearchForm = () => {
             <li
               className="w-[563px] h-12 p-3 rounded-lg justify-start items-center gap-3 inline-flex"
               key={city.id}
+              onClick={() => handleSuggestionsClick(city)}
             >
               <div className="w-4 h-4 relative">
                 <Image
