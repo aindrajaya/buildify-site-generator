@@ -17,9 +17,9 @@ import Spinner from "./utils/Spinner";
 import CardSkeletonLine from "./utils/CardSkeletonLine";
 
 const SearchList = ({ buildings, isLoading }) => {
-  console.log(isLoading, "loading state");
+  // console.log(isLoading, "loading state");
   const { total, results, page, perPage } = buildings;
-  console.log(results);
+  // console.log(results);
   /**
    * results
    *  geographicAddress
@@ -159,7 +159,7 @@ const SearchList = ({ buildings, isLoading }) => {
                       <p className="text-gray-500 text-lg my-1">
                         Start From:{" "}
                         <span className="text-black">
-                          ${result?.startPrice}
+                          {formatToUSD(result?.startPrice || 0)}
                         </span>
                       </p>
                     </div>
