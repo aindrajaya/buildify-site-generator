@@ -8,8 +8,10 @@ import BedAndBaths from "./BedaAndBaths";
 import PriceInputComponent from "./PriceInputComponent";
 
 import SettingIcon from "../public/assets/icons/setting-4.svg";
+import CheckIcon from "../public/assets/icons/checkIcon.svg";
+import Spinner from "./utils/Spinner";
 
-const FilterComponent = () => {
+const FilterComponent = ({newFilterQueryCallback}) => {
   const [isMobile, setIsMobile] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownMoveOpen, setDropdownMoveOpen] = useState(false);
@@ -17,9 +19,28 @@ const FilterComponent = () => {
   const [dropdownStatusOpen, setDropdownStatusOpen] = useState(false);
   const [dropdownBandBOPen, setDropdownBandBOPen] = useState(false);
   const [dropdownPriceOpen, setDropdownPriceOpen] = useState(false);
+  const [selectedFilters, setSelectedFilters] = useState([]);
 
   const [searchQuery, setSearchQuery] = useState("");
   const [filteredResults, setFilteredResults] = useState([]);
+  const [selectedStatus, setSelectedStatus] = useState(null);
+  const [isLoadingFilter, setIsLoadingFilter] = useState(false);
+  const handleFilterClick = (e) => {
+    e.preventDefault();
+    setIsLoadingFilter(true);
+    // console.log(isLoadingFilter, "filter loading")
+    newFilterQueryCallback({
+      clear:true  
+    });
+    setTimeout(() => {
+      setIsLoadingFilter(false);
+    }, 3000)
+  }
+
+  const handleStatusItemClick = (status)  => {
+    setSelectedStatus(status);
+  }
+
 
   // Function to handle search query change
   const handleSearchQueryChange = (event) => {
@@ -117,8 +138,9 @@ const FilterComponent = () => {
   return (
     <div ref={dropdownRef}>
       <nav className="bg-white border-gray-200 dark:bg-gray-900 dark:border-gray-700">
-        <div className=" flex flex-wrap items-center justify-between md:justify-start p-4 mx-4">
-          <SearchBox isMobile={isMobile} />
+        {/* <div className=" flex flex-wrap items-center justify-between md:justify-start p-4 mx-4"> */}
+        <div className=" flex flex-wrap items-center justify-between p-4">
+          <SearchBox isMobile={isMobile} newFilterQueryCallback={newFilterQueryCallback}/>
 
           {/* <div
             className={`flex md:flex-row md:order-2 ${
@@ -229,7 +251,12 @@ const FilterComponent = () => {
                       className="py-2 text-sm text-gray-700 dark:text-gray-400"
                       aria-labelledby="dropdownNavbarLink"
                     >
-                      <li>
+                      <li
+                        onClick={(e) => {
+                          e.preventDefault();
+                          newFilterQueryCallback({type:"+condo"});
+                        }}
+                      >
                         <a
                           href="#"
                           className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
@@ -302,28 +329,85 @@ const FilterComponent = () => {
                       className="py-2 text-sm text-gray-700 dark:text-gray-400"
                       aria-labelledby="dropdownNavbarLink"
                     >
-                      <li>
+                      <li
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleStatusItemClick("Registration");
+                          newFilterQueryCallback({sellingStatus:"+Registration"});
+                        }}
+                        className={`flex items-center ${
+                          selectedStatus === "Registration" ? "font-semibold" : ""
+                        }`}
+                      >
                         <a
                           href="#"
-                          className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                          className="w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white flex items-center"
                         >
-                          For Sale
+                          <span className="flex-grow">Registration</span>
+                          {selectedStatus === "Registration" && (
+                            <span className="flex items-center ml-2">
+                              <Image 
+                                src={CheckIcon}
+                                alt="check icon"
+                                width={16}
+                                height={16}
+                              />
+                            </span>
+                          )}
                         </a>
                       </li>
-                      <li>
+                      <li
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleStatusItemClick("Selling");
+                          newFilterQueryCallback({sellingStatus:"+Selling Now"});
+                        }}
+                        className={`flex items-center ${
+                          selectedStatus === "Selling" ? "font-semibold" : ""
+                        }`}
+                      >
                         <a
                           href="#"
-                          className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                          className="w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white flex items-center"
                         >
-                          Sold
+                          <span className="flex-grow">Selling</span>
+                          {selectedStatus === "Selling" && (
+                            <span className="flex items-center ml-2">
+                              <Image 
+                                src={CheckIcon}
+                                alt="check icon"
+                                width={16}
+                                height={16}
+                              />
+                            </span>
+                          )}
                         </a>
                       </li>
-                      <li>
+                      <li
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleStatusItemClick("Sold Out");
+                          newFilterQueryCallback({sellingStatus:"+Sold Out"});
+                        }}
+                        className={`flex items-center ${
+                          selectedStatus === "Sold Out" ? "font-semibold" : ""
+                        }`}
+                      >
                         <a
                           href="#"
-                          className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                          className="w-full px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white flex items-center"
                         >
-                          Registration
+                          <span className="flex-grow">Sold Out</span>
+                          {selectedStatus === "Sold Out" && (
+                            <span className="flex items-center ml-2">
+                              <Image 
+                                src={CheckIcon}
+                                alt="check icon"
+                                width={16}
+                                height={16}
+                              />
+                            </span>
+                          )}
                         </a>
                       </li>
                     </ul>
@@ -367,7 +451,7 @@ const FilterComponent = () => {
                       isMobile ? "hidden" : ""
                     }`}
                   >
-                    <PriceInputComponent />
+                    <PriceInputComponent newFilterQueryCallback={newFilterQueryCallback}/>
                   </div>
                 )}
               </li>
@@ -408,7 +492,7 @@ const FilterComponent = () => {
                       isMobile ? "hidden" : ""
                     }`}
                   >
-                    <BedAndBaths />
+                    <BedAndBaths newFilterQueryCallback={newFilterQueryCallback}/>
                   </div>
                 )}
               </li>
@@ -450,27 +534,67 @@ const FilterComponent = () => {
                     }`}
                   >
                     <div className="w-[140px] p-[0px] bg-white flex-col justify-start items-start inline-flex">
-                      <div className="self-stretch h-10 px-2 py-[12px] rounded-lg justify-start items-center gap-2 inline-flex">
+                      <div 
+                        onClick={(e) => {
+                          e.preventDefault();
+                          newFilterQueryCallback({
+                            moveInDate:"+2023"
+                          });
+                        }}
+                        className="self-stretch h-10 px-2 py-[12px] rounded-lg justify-start items-center gap-2 inline-flex"
+                      >
                         <div className="text-zinc-500 text-[14px] font-normal leading-tight">
                           2023
                         </div>
                       </div>
-                      <div className="self-stretch h-10 px-2 py-[12px] bg-neutral-100 rounded-lg justify-start items-center gap-2 inline-flex">
+                      <div 
+                        onClick={(e) => {
+                          e.preventDefault();
+                          newFilterQueryCallback({
+                            moveInDate:"+2024"
+                          });
+                        }}
+                        className="self-stretch h-10 px-2 py-[12px] bg-neutral-100 rounded-lg justify-start items-center gap-2 inline-flex"
+                      >
                         <div className="text-zinc-500 text-[14px] font-normal leading-tight">
                           2024
                         </div>
                       </div>
-                      <div className="self-stretch h-10 px-2 py-[12px] rounded-lg justify-start items-center gap-2 inline-flex">
+                      <div 
+                        onClick={(e) => {
+                          e.preventDefault();
+                          newFilterQueryCallback({
+                            moveInDate:"+2025"
+                          });
+                        }}
+                        className="self-stretch h-10 px-2 py-[12px] rounded-lg justify-start items-center gap-2 inline-flex"
+                      >
                         <div className="text-zinc-500 text-[14px] font-normal leading-tight">
                           2025
                         </div>
                       </div>
-                      <div className="self-stretch h-10 px-2 py-[12px] rounded-lg justify-start items-center gap-2 inline-flex">
+                      <div 
+                        onClick={(e) => {
+                          e.preventDefault();
+                          newFilterQueryCallback({
+                            moveInDate:"+2026"
+                          });
+                        }}
+                        className="self-stretch h-10 px-2 py-[12px] rounded-lg justify-start items-center gap-2 inline-flex"
+                      >
                         <div className="text-zinc-500 text-[14px] font-normal leading-tight">
                           2026
                         </div>
                       </div>
-                      <div className="self-stretch h-10 px-2 py-[12px] rounded-lg justify-start items-center gap-2 inline-flex">
+                      <div 
+                        onClick={(e) => {
+                          e.preventDefault();
+                          newFilterQueryCallback({
+                            moveInDate:"+2027"
+                          });
+                        }}
+                        className="self-stretch h-10 px-2 py-[12px] rounded-lg justify-start items-center gap-2 inline-flex"
+                      >
                         <div className="text-zinc-500 text-[14px] font-normal leading-tight">
                           2027
                         </div>
@@ -481,11 +605,25 @@ const FilterComponent = () => {
               </li>
               <li className="relative">
                 <div className="w-full p-2 bg-white justify-between items-center gap-4 inline-flex">
-                  <div className=" md:px-2 md:py-1 text-gray-900 hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent">
+                  <button 
+                    type="button"
+                    onClick={handleFilterClick}
+                    // onClick={(e) => {
+                    //   e.preventDefault();
+                    //   setIsLoadingFilter(true);
+                    //   newFilterQueryCallback({
+                    //     clear:true
+                    //   });
+                    //   setTimeout(() => {
+                    //     setIsLoadingFilter(false);
+                    //   }, 5000)
+                    // }}
+                    className=" md:px-2 md:py-1 text-gray-900 hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 dark:text-white md:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white md:dark:hover:bg-transparent"
+                  >
                     <div className="text-zinc-700 text-[14px] font-medium">
-                      Clear Filters
+                      {isLoadingFilter ? <Spinner /> : "Clear Filters"}
                     </div>
-                  </div>
+                  </button>
                   <div
                     className={`${
                       !isMobile ? "md:hidden" : ""
