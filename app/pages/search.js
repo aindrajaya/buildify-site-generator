@@ -179,8 +179,8 @@ export default function SearchPage() {
       console.log("getData async", insideBoundingBox, centerLatLngMap, filterQuery);
       try {
         let res;
-        const baseUrl = "http://localhost:3000";
-        // const baseUrl = "https://buildify-site-generator.vercel.app";
+        // const baseUrl = "http://localhost:3000";
+        const baseUrl = "https://buildify-site-generator.vercel.app";
         if (query !== "trending-listings" || query !== "featured-listings")
           res = await fetch(
             `${baseUrl}/api/buildings/search?paramsQuery=${query}&insideBoundingBox=${insideBoundingBox}&${filterQuery}`
