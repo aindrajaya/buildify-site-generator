@@ -3,10 +3,53 @@ import {parse} from "url"
 
 export async function GET(req, res) {
   const { query } = parse(req.url, true);
-  const querySearch = query.paramsQuery || null;
-  const insideBoundingBox = query.insideBoundingBox || "";
+  // const querySearch = query.paramsQuery || null;
+  // const insideBoundingBox = query.insideBoundingBox || "";
+  const querySearch = query.paramsQuery ? `search=${query.paramsQuery}`: "";
+  const insideBoundingBox = query.insideBoundingBox ? `insideBoundingBox=${query.insideBoundingBox}` : "";
+  
+  const retrieveAttributes = [
+    'objectID',
+    'coverPhoto',
+    'coverPhoto.url',
+    'name',
+    'geographicAddress',
+    'startPrice',
+    '_geoloc',
+    '_geoloc.lat',
+    '_geoloc.lng',
+    'region',
+    'state'
+  ].join(",");
 
-  const options = {
+  const minBeds = parseInt(query.minBeds || 0);
+  const minBaths = parseInt(query.minBaths || 0);
+  const startPrice = parseInt(query.startPrice || 0);
+  const endPrice = parseInt(query.endPrice || 0);
+  const moveInDate = parseInt(query.moveInDate || 0);
+  const sellingStatus = query.sellingStatus || "Selling Now";
+  let filterQuery = ``;
+  if(minBeds == 4){
+    filterQuery = filterQuery + ` minBeds >= ${minBeds} `;
+  } else {
+    filterQuery = filterQuery + (minBeds != 0 ? ` minBeds = ${minBeds} ` : "");
+  }
+  if(minBaths == 4){
+    filterQuery = filterQuery + ` AND minBaths >= ${minBaths} `;
+  } else {
+    filterQuery = filterQuery + (minBaths != 0 ? ` AND minBaths = ${minBaths} `:"");
+  }
+
+  filterQuery = filterQuery + (startPrice != 0 ? `AND startPrice > ${startPrice}`: "");
+  filterQuery = filterQuery + (endPrice != 0 ? ` AND endPrice < ${endPrice} `: "");
+  filterQuery = filterQuery + (` AND sellingStatus:"${sellingStatus}" `);
+  filterQuery = filterQuery + (moveInDate != 0 ? ` AND firstOccupancyDate:${moveInDate} `: "");
+  filterQuery = filterQuery.trim();
+  if(filterQuery.slice(0,4).toLowerCase() === "and "){
+    filterQuery = filterQuery.slice(4)
+  }
+  console.log(filterQuery, "from api buildings search by filter")
+  const options = { 
     method: 'GET',
     headers: {
       accept: 'application/json',
@@ -15,16 +58,17 @@ export async function GET(req, res) {
   };
 
   try {
-    let data, response;
     const url = `https://api.getbuildify.com/${process.env.PRODUCT_ID_BUILDIFY}/search_listings`
-    console.log(querySearch, "data from server");
+    let urlStr = "";
+    // console.log(querySearch, "data from server");
     if(insideBoundingBox == ""){
-      response = await fetch(`${url}?search=${querySearch}&perPage=100`, options)
-      data = await response.json();
+      urlStr =`${url}?${querySearch}&retrieveAttributes=${retrieveAttributes}&perPage=20`
     } else {
-      response = await fetch(`${url}?search=${querySearch}&insideBoundingBox=${insideBoundingBox}`, options)
-      data = await response.json();
+      urlStr = `${url}?${insideBoundingBox}&retrieveAttributes=${retrieveAttributes}&filterQuery=${filterQuery}`
     }
+    console.log(urlStr)
+    const response = await fetch(urlStr, options);
+    const data = await response.json();
     return NextResponse.json(data);
   } catch (error) {
     console.error('Error fetching listing data from route:', error);
