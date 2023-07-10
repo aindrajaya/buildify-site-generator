@@ -6,10 +6,14 @@ import Navbar from "../../components/Navbar";
 import FilterComponent from "../../components/FilterComponent";
 import SearchList from "../../components/SearchList";
 import rawData from "../../rawData";
+import { useRouter, useSearchParams } from "next/navigation";
 import MarkerInfoWindow from "../../components/MapComponent/MarkerInfoWindow";
 // import MarkerInfoWindow from "../../components/MapComponent/CobaMarkerWithMap";
+import { mapBuildingsForSearchLists, filterQueryToString } from "@/utils/converter";
+import CENTER from "@/components/MapComponent/la_center";
 
-export default function SearchPage({ query, filters }) {
+export default function SearchPage() {
+  const searchParams = useSearchParams();
   /**
    * page
    * pages
@@ -21,19 +25,7 @@ export default function SearchPage({ query, filters }) {
     page: 0,
     pages: 0,
     perPage: 0,
-    results: [
-      {
-        objectID: "",
-        coverPhoto: {
-          url: "",
-        },
-        name: "",
-        geographicAddress: "",
-        startPrice: 0,
-        region: "",
-        state: "",
-      },
-    ],
+    results: mapBuildingsForSearchLists([]),
     total: 0,
   });
   /**
@@ -70,37 +62,144 @@ export default function SearchPage({ query, filters }) {
   //   startPrice: 0,
   //   amenities: []
   // })
+  const router = useRouter();
   const [resultToMap, setResultToMap] = useState();
   const [getError, setGetError] = useState();
   const [isLoading, setIsLoading] = useState(false);
   const [insideBoundingBox, setInsideBoundingBox] = useState("");
   const [centerLatLngMap, setCenterLatLngMap] = useState("");
+  const [mapApiLoaded, setMapApiLoaded] = useState(false);
+  const [filters, setFilters] = useState({
+    minBeds: 0,
+    minBaths: 0,
+    startPrice: 0,
+    endPrice: 0,
+    sellingStatus: "",
+    type: [],
+    moveInDate: 0,
+  });
+  const [filterQuery, setFilterQuery] = useState("");
+
+  const newFilterQueryCallback = (params = {}) => {
+    console.log("newFilterQueryCallback", params);
+    let oldFilters = filters;
+
+    if(params?.clear){
+      oldFilters = {
+        minBeds: 0,
+        minBaths: 0,
+        startPrice: 0,
+        endPrice: 0,
+        sellingStatus: "",
+        type: [],
+        moveInDate: 0,
+      };
+      setFilters(oldFilters);
+      setFilterQuery(filterQueryToString(filters));
+      return;
+    }
+
+    if(params?.query){
+      const url = `/pages/search-page?${params.query}`;
+      router.push(url);
+    }
+
+    if(params?.type){ //+Condos + or -Condos
+      let type = oldFilters.type || [];
+      const symbol = params.type.charAt(0);
+      const newStr = params.type.slice(1);
+      if(symbol == "+" && type.indexOf(newStr) === -1){
+        type.push(newStr);
+      } else if(symbol == "-" && type.indexOf(newStr) !== -1){
+        // type = type.filter((item) => item !== newStr);
+        type.splice(type.indexOf(newStr), 1);
+      }
+      oldFilters.type = type;
+    }
+
+    if(params?.minPrice){
+      oldFilters.startPrice = params.minPrice;
+    }
+
+    if(params?.maxPrice){
+      oldFilters.endPrice = params.maxPrice;
+    }
+
+    if(params?.bed){
+      const symbol = params.bed.charAt(0);
+      if(symbol === "-"){
+        oldFilters.minBeds = 0;
+      } else {
+        oldFilters.minBeds = params.bed;
+      }
+    }
+
+    if(params?.bath){
+      const symbol = params.bath.charAt(0);
+      if(symbol === "-"){
+        oldFilters.minBaths = 0;
+      }else {
+        oldFilters.minBaths = params.bath;
+      }
+    }
+
+    if(params?.sellingStatus){
+      const symbol = params.sellingStatus.charAt(0);
+      const newStr = params.sellingStatus.slice(1);
+      if(symbol === "+" && (typeof oldFilters.sellingStatus === "undefined" || oldFilters.sellingStatus !== newStr)){
+        oldFilters.sellingStatus = newStr;
+      } else if(symbol === "-" && oldFilters?.sellingStatus === newStr){
+        delete oldFilters.sellingStatus;
+      }
+    }
+
+    if(params?.moveInDate){
+      const symbol = params.moveInDate.charAt(0);
+      if(symbol == "-"){
+        oldFilters.moveInDate = 0;
+      } else {
+        oldFilters.moveInDate = params.moveInDate;
+      }
+    }
+    setFilters(oldFilters);
+    console.log("newFilterQueryCallback", filters);
+    setFilterQuery(filterQueryToString(filters));
+    console.log("filterQuery", filterQueryToString(filters));
+  }
 
   useEffect(() => {
+    setInsideBoundingBox("")
+  }, []);
+
+  useEffect(() => {
+    // console.log(searchParams);
+    const query = searchParams.get("searchQuery");
+
     const getData = async () => {
+      console.log("getData async", insideBoundingBox, centerLatLngMap, filterQuery);
       try {
         let res;
         const baseUrl = "http://localhost:3000";
         // const baseUrl = "https://buildify-site-generator.vercel.app";
-        if (query !== "trending-listings" || "featured-listings")
+        if (query !== "trending-listings" || query !== "featured-listings")
           res = await fetch(
-            `${baseUrl}/api/buildings/search?paramsQuery=${query}&insideBoundingBox=${insideBoundingBox}`
+            `${baseUrl}/api/buildings/search?paramsQuery=${query}&insideBoundingBox=${insideBoundingBox}&${filterQuery}`
           );
         if (query === "featured-listings")
           res = await fetch(`${baseUrl}/api/listings/featured`);
         if (query === "trending-listings")
           res = await fetch(`${baseUrl}/api/listings/trending`);
-        if (filters)
-          res = await fetch(
-            `${baseUrl}/api/buildings/filters?a=${filters.sellingStatus}&b=${filters.minBeds}&c=${filters.mindBaths}&d=${filters.startPrice}&e=${filters.endPrice}`
-          );
+        // if (filters)
+        //   res = await fetch(
+        //     `${baseUrl}/api/buildings/filters?a=${filters.sellingStatus}&b=${filters.minBeds}&c=${filters.minBaths}&d=${filters.startPrice}&e=${filters.endPrice}`
+        //   );
 
         const data = await res.json();
         //First call after search from homepage
-        if (data.results?.length > 0 && centerLatLngMap == "") {
+        if (data.results?.length > 0 && insideBoundingBox == "") {
           setCenterLatLngMap([
-            parseFloat(data.results[0].lat),
-            parseFloat(data.results[0].long),
+            (data.results[0]._geoloc.lat),
+            (data.results[0]._geoloc.lng),
           ]);
         }
         console.log(data, "get with query");
@@ -113,9 +212,16 @@ export default function SearchPage({ query, filters }) {
       }
     };
     // setIsLoading(true)
-    getData();
+    if((!query & !centerLatLngMap) || (query == "" && !centerLatLngMap)){
+      console.log(query);
+      setCenterLatLngMap([CENTER[0], CENTER[1]]);
+    } else if(mapApiLoaded){
+      getData()
+    } else if(!centerLatLngMap){
+      getData();
+    }
     // setBuildings(rawData)
-  }, [filters, query, insideBoundingBox, centerLatLngMap]);
+  }, [insideBoundingBox, centerLatLngMap, searchParams, filterQuery, mapApiLoaded]);
 
   return (
     <div className="bg-white flex flex-col">
@@ -123,7 +229,7 @@ export default function SearchPage({ query, filters }) {
         <Navbar />
       </div>
       <div className="sticky top-16 z-10">
-        <FilterComponent />
+        <FilterComponent newFilterQueryCallback={newFilterQueryCallback}/>
       </div>
 
       <div className="flex flex-wrap">
@@ -135,6 +241,7 @@ export default function SearchPage({ query, filters }) {
               showToMap={resultToMap || []}
               setInsideBoundingBox={setInsideBoundingBox}
               centerLatLngMap={centerLatLngMap}
+              setMapApiLoaded = {setMapApiLoaded}
             />
           </div>
         </div>
