@@ -36,19 +36,18 @@ const SearchForm = () => {
   const router = useRouter();
   console.log(valueInput, "input value");
 
-  const handleSearchChange = (e) => {
+  const handleSearchChange = async (e) => {
     const { value } = e.target;
     setValueInput(value);
+    console.log(suggestions, "data suggestions");
 
-    if (value === "") {
-      setSuggestions([]); // Clear suggestions when input value is empty
-    } else {
-      const filtered = cities.filter((city) =>
-        city.name.toLowerCase().includes(value.toLowerCase())
-      );
-      const limitedSuggestions = filtered.slice(0, 4); // Limit to 4 suggestions
-      setSuggestions(limitedSuggestions);
-    }
+    setSuggestions([]); //clear suggsetions when input value is empty
+    // const baseUrl = "http://localhost:3000";
+    const baseUrl = "https://buildify-site-generator.vercel.app";
+    const res = await fetch(`${baseUrl}/api/buildings/suggestion?paramsQuery=${value}`);
+    const filtered = await res.json();
+    
+    setSuggestions(filtered.results);
   };
 
   const suggestionBoxStyle =
@@ -56,8 +55,8 @@ const SearchForm = () => {
       ? "top-[196px] left-0 right-0 mx-auto"
       : "mt-[275px] left-0 right-0 mx-auto";
 
-  const handleSuggestionsClick = (city) => {
-    setValueInput(city.value);
+  const handleSuggestionsClick = (data) => {
+    setValueInput(data.name);
     setSuggestions([]);
   }
 
@@ -100,11 +99,11 @@ const SearchForm = () => {
         <div
           className={`w-[579px] bg-white rounded-lg shadow absolute ${suggestionBoxStyle}`}
         >
-          {suggestions.map((city) => (
+          {suggestions.map((data) => (
             <li
               className="w-[563px] h-12 p-3 rounded-lg justify-start items-center gap-3 inline-flex"
-              key={city.id}
-              onClick={() => handleSuggestionsClick(city)}
+              key={data.objectID}
+              onClick={() => handleSuggestionsClick(data)}
             >
               <div className="w-4 h-4 relative">
                 <Image
@@ -114,7 +113,7 @@ const SearchForm = () => {
                 />
               </div>
               <div className="w-[385px] text-gray-800 text-[16px] font-normal leading-normal">
-                {city.name}
+                {data.name}, {data.geographicAddress}
               </div>
             </li>
           ))}
