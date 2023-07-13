@@ -27,14 +27,14 @@ const FilterComponent = ({newFilterQueryCallback}) => {
   const [isLoadingFilter, setIsLoadingFilter] = useState(false);
   const handleFilterClick = (e) => {
     e.preventDefault();
-    setIsLoadingFilter(true);
+    // setIsLoadingFilter(true);
     // console.log(isLoadingFilter, "filter loading")
     newFilterQueryCallback({
       clear:true  
     });
-    setTimeout(() => {
-      setIsLoadingFilter(false);
-    }, 3000)
+    // setTimeout(() => {
+    //   setIsLoadingFilter(false);
+    // }, 3000)
   }
 
   const handleStatusItemClick = (status)  => {
