@@ -10,9 +10,10 @@ import Trending2 from "../public/assets/images/trending2.png";
 import Trending3 from "../public/assets/images/trending3.png";
 import ArrowLeft from "../public/assets/images/arrow-left.png";
 import ArrowRight from "../public/assets/images/arrow-right.png";
+import Dots from "../public/assets/icons/dots.png";
 import Link from "next/link";
 import Spinner from "./utils/Spinner";
-import CardSkeletonSingle from "./utils/CardSkeletonSingle"
+import CardSkeletonSingle from "./utils/CardSkeletonSingle";
 
 const cardDataFeatured = [
   { id: 1, imageSrc: Featured1 },
@@ -44,24 +45,22 @@ const cardDataTrending = [
   { id: 12, imageSrc: Trending1 },
 ];
 
-
-
 const CardSlider = ({ handleItems, category, items }) => {
   // const [showData, setShowData] = useState()
   const [activeIndex, setActiveIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
-  const [showFeaturedData, setShowFeaturedData] = useState()
-  const [showTrendingData, setShowTrendingData] = useState()
+  const [showFeaturedData, setShowFeaturedData] = useState();
+  const [showTrendingData, setShowTrendingData] = useState();
 
   let resData;
-  if(items) resData = items.results; 
+  if (items) resData = items.results;
   // const resData = showData.results;
-  console.log(resData, "data akhir from slider -------")
+  console.log(resData, "data akhir from slider -------");
 
   useEffect(() => {
-    if (category === "trending" && resData) setShowTrendingData(items)
-    if (category === "featured" && resData) setShowFeaturedData(items)
-  }, [category, items, resData])
+    if (category === "trending" && resData) setShowTrendingData(items);
+    if (category === "featured" && resData) setShowFeaturedData(items);
+  }, [category, items, resData]);
 
   let slicedCardData = [];
   if (category === "trending" && showTrendingData) {
@@ -117,7 +116,6 @@ const CardSlider = ({ handleItems, category, items }) => {
     // setActiveIndex((prevIndex) => (prevIndex === cardData.length - 1 ? 0 : prevIndex + 1));
   };
 
-
   useEffect(() => {
     const handleResize = () => {
       setIsMobile(window.innerWidth < 768);
@@ -142,69 +140,72 @@ const CardSlider = ({ handleItems, category, items }) => {
           <Image src={ArrowLeft} alt="Previous" />
         </div>
       </button>
-        <div className="w-full flex justify-center">
-          {slicedCardData.map((card, idx) => (
-            <div
-              key={idx}
-              className="grow shrink basis-0 flex-col justify-start items-center gap-1 inline-flex"
-            >
-              {/* Need to change to dynamic data from API */}
-              <Link href={`/pages/listings/${card.objectID}`}>
-                <div className="transform transition-transform duration-300 scale-90">
-                  <div className="w-full flex flex-col justify-center items-center gap-3">
-                    <div className="w-auto h-56 overflow-hidden rounded-2xl">
-                      {!card?.coverPhoto?.url ? (
-                        <Spinner />
-                      ) : (
-                        <Image
-                          src={card?.coverPhoto?.url}
-                          alt="Map"
-                          layout="contain"
-                          width={500}
-                          height={700}
-                          className="rounded-2xl"
-                        />
-                      )}
-                    </div>
-                    <div className="self-stretch h-[100%] flex-col justify-center items-start gap-1">
-                      {!resData && !items ? (
-                        <>
-                          <CardSkeletonSingle />
-                          <CardSkeletonSingle />
-                        </>
-                      ) : (
-                        <>
-                          <div className="text-gray-800 text-[16px] font-medium leading-normal text-start">
-                            {card.name}
-                          </div>
-                          <div className="text-zinc-500 text-[14px] font-normal leading-tight text-start">
-                            {card.geographicAddress}
-                          </div>
-                        </>
-                      )}
-                      {category === "trending" && (
-                        <div className="self-stretch">
-                          <span className="text-zinc-500 text-[14px] font-normal leading-tight">
-                            Start From:
-                          </span>
-                          <span className="text-gray-800 text-[14px] font-normal leading-tight">
-                            {" "}
-                          </span>
-                          <span className="text-gray-800 text-[14px] font-medium leading-tight">
-                            ${card.startPrice}
-                          </span>
-                        </div>
-                      )}
+      <div className="w-full flex justify-center">
+        {slicedCardData.map((card, idx) => (
+          <div
+            key={idx}
+            className="grow shrink basis-0 flex-col justify-start items-center gap-1 inline-flex"
+          >
+            {/* Need to change to dynamic data from API */}
+            <Link href={`/pages/listings/${card.objectID}`}>
+              <div className="transform transition-transform duration-300 scale-90 relative">
+                <div className="w-full flex flex-col justify-center items-center gap-3">
+                  <div className="Features mt-4 ml-4 px-3 py-2 bg-white rounded justify-center items-center gap-2 inline-flex absolute top-0 left-0">
+                    <Image className="w-[10px]" src={Dots} alt="dots" />
+                    <div className="Featured text-gray-400 text-xs font-medium leading-none">
+                      Selling Now
                     </div>
                   </div>
+                  <div className="w-auto h-56 overflow-hidden rounded-2xl">
+                    {!card?.coverPhoto?.url ? (
+                      <Spinner />
+                    ) : (
+                      <Image
+                        src={card?.coverPhoto?.url}
+                        alt="Map"
+                        layout="contain"
+                        width={500}
+                        height={700}
+                        className="rounded-2xl"
+                      />
+                    )}
+                  </div>
+                  <div className="self-stretch h-[100%] flex-col justify-center items-start gap-1">
+                    {!resData && !items ? (
+                      <>
+                        <CardSkeletonSingle />
+                        <CardSkeletonSingle />
+                      </>
+                    ) : (
+                      <>
+                        <div className="text-gray-800 text-[16px] font-medium leading-normal text-start">
+                          {card.name}
+                        </div>
+                        <div className="text-zinc-500 text-[14px] font-normal leading-tight text-start">
+                          {card.geographicAddress}
+                        </div>
+                      </>
+                    )}
+                    {category === "trending" && (
+                      <div className="self-stretch">
+                        <span className="text-zinc-500 text-[14px] font-normal leading-tight">
+                          Start From:
+                        </span>
+                        <span className="text-gray-800 text-[14px] font-normal leading-tight">
+                          {" "}
+                        </span>
+                        <span className="text-gray-800 text-[14px] font-medium leading-tight">
+                          ${card.startPrice}
+                        </span>
+                      </div>
+                    )}
+                  </div>
                 </div>
-
-              </Link>
-            </div>
-          ))}
-        </div>
-      
-      
+              </div>
+            </Link>
+          </div>
+        ))}
+      </div>
 
       <button
         onClick={handleNext}

@@ -6,8 +6,8 @@ import Spinner from "./utils/Spinner";
 // import CardSkeletonCard from "./utils/CardSkeletonCard"
 
 function OurFeatured() {
-  // const baseUrl = "http://localhost:3000";
-  const baseUrl = "https://buildify-site-generator.vercel.app"
+  const baseUrl = "http://localhost:3000";
+  // const baseUrl = "https://buildify-site-generator.vercel.app"
   const router = useRouter();
   const [featuredItems, setFeaturedItems] = useState();
 

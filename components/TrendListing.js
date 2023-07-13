@@ -3,8 +3,8 @@ import CardSlider from "./CardSlider";
 import { useRouter } from "next/navigation";
 
 function TrendListing() {
-  // const baseUrl = "http://localhost:3000";
-  const baseUrl = "https://buildify-site-generator.vercel.app"
+  const baseUrl = "http://localhost:3000";
+  // const baseUrl = "https://buildify-site-generator.vercel.app"
   const router = useRouter();
   const [featuredItems, setFeaturedItems] = useState();
 
