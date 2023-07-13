@@ -41,16 +41,6 @@ const SearchBox = ({ isMobile, newFilterQueryCallback }) => {
     const filtered = await res.json();
     console.log(filtered);
     setSuggestions(filtered.results);
-
-    if(value === ""){
-      setSuggestions([]); // Clear suggestions when input value is empty
-    } else {
-      const filtered = cities.filter((data) =>
-        data.name.toLowerCase().includes(value.toLowerCase()) 
-      );
-      const limitedSuggestions = filtered.slice(0, 4); // Limit to 4 suggestions
-      setSuggestions(limitedSuggestions);
-    }
   };
 
   const handleKeyDownEnter = (e) => {
@@ -122,7 +112,7 @@ const SearchBox = ({ isMobile, newFilterQueryCallback }) => {
                   className="px-4 py-2 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 text-black"
                   onClick={() => handleSearch(data.name)}
                 >
-                  {data.region}, {data.geographicAddress}  
+                  {data.name}, {data.geographicAddress}  
                 </li>
               ))}
             </ul>
