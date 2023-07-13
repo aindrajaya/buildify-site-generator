@@ -21,7 +21,8 @@ export async function GET(req, res) {
     '_geoloc.lat',
     '_geoloc.lng',
     'region',
-    'state'
+    'state',
+    'sellingStatus',
   ].join(",");
 
   const minBeds = parseInt(query.minBeds || 0);
