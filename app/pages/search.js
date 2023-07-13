@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import Map from "../../public/assets/images/map.png";
 import Navbar from "../../components/Navbar";
@@ -13,7 +13,6 @@ import { mapBuildingsForSearchLists, filterQueryToString } from "@/utils/convert
 import CENTER from "@/components/MapComponent/la_center";
 
 export default function SearchPage() {
-  const searchParams = useSearchParams();
   /**
    * page
    * pages
@@ -79,24 +78,28 @@ export default function SearchPage() {
     moveInDate: 0,
   });
   const [filterQuery, setFilterQuery] = useState("");
+  const searchParams = useSearchParams();
+  const query = searchParams.get("searchQuery") ?? "";
+  const previousLoadData = useRef({"query":"-", "filter":"-", "insideBoundingBox":"-"});
 
   const newFilterQueryCallback = (params = {}) => {
     console.log("newFilterQueryCallback", params);
     let oldFilters = filters;
 
     if(params?.clear){
-      oldFilters = {
-        minBeds: 0,
-        minBaths: 0,
-        startPrice: 0,
-        endPrice: 0,
-        sellingStatus: "",
-        type: [],
-        moveInDate: 0,
-      };
-      setFilters(oldFilters);
-      setFilterQuery(filterQueryToString(filters));
-      return;
+      oldFilters.minBeds= 0;
+      oldFilters.minBaths= 0;
+      oldFilters.startPrice= 0;
+      oldFilters.endPrice= 0;
+      oldFilters.sellingStatus= "";
+      oldFilters.type= [];
+      oldFilters.moveInDate= 0;
+      const url = `/pages/search-page`;
+      router.push(url);
+    }
+
+    if(params?.resetInsideBoundingBox){
+      setInsideBoundingBox("");
     }
 
     if(params?.query){
@@ -168,32 +171,24 @@ export default function SearchPage() {
   }
 
   useEffect(() => {
-    setInsideBoundingBox("")
-  }, []);
-
-  useEffect(() => {
-    // console.log(searchParams);
-    const query = searchParams.get("searchQuery");
-
-    const getData = async () => {
-      console.log("getData async", insideBoundingBox, centerLatLngMap, filterQuery);
+    const getData = async (ev="") => {
+      setIsLoading(true)
+      console.log(`getData async: ${ev}`, insideBoundingBox, centerLatLngMap, filterQuery);
       try {
-        let res;
+        let full_url;
         // const baseUrl = "http://localhost:3000";
         const baseUrl = "https://buildify-site-generator.vercel.app";
-        if (query !== "trending-listings" || query !== "featured-listings")
-          res = await fetch(
-            `${baseUrl}/api/buildings/search?paramsQuery=${query}&insideBoundingBox=${insideBoundingBox}&${filterQuery}`
-          );
-        if (query === "featured-listings")
-          res = await fetch(`${baseUrl}/api/listings/featured`);
-        if (query === "trending-listings")
-          res = await fetch(`${baseUrl}/api/listings/trending`);
+        if (query !== "trending-listings" || query !== "featured-listings"){
+          full_url = `${baseUrl}/api/buildings/search?paramsQuery=${query}&insideBoundingBox=${insideBoundingBox}&${filterQuery}`
+        }
+        if (query === "featured-listings") full_url = `${baseUrl}/api/listings/featured`;
+        if (query === "trending-listings") full_url = `${baseUrl}/api/listings/trending`;
         // if (filters)
         //   res = await fetch(
         //     `${baseUrl}/api/buildings/filters?a=${filters.sellingStatus}&b=${filters.minBeds}&c=${filters.minBaths}&d=${filters.startPrice}&e=${filters.endPrice}`
         //   );
 
+        const res = await fetch(full_url);
         const data = await res.json();
         //First call after search from homepage
         if (data.results?.length > 0 && insideBoundingBox == "") {
@@ -211,17 +206,25 @@ export default function SearchPage() {
         console.error(error);
       }
     };
-    // setIsLoading(true)
-    if((!query & !centerLatLngMap) || (query == "" && !centerLatLngMap)){
-      console.log(query);
-      setCenterLatLngMap([CENTER[0], CENTER[1]]);
-    } else if(mapApiLoaded){
-      getData()
-    } else if(!centerLatLngMap){
-      getData();
+
+    //Check if filterQueryh and query have changed
+    if(filterQuery !== previousLoadData.current.filter || query !== previousLoadData.current.query || insideBoundingBox !== previousLoadData.current.insideBoundingBox){
+      //Update the previous values
+      console.log({
+        "filter": filterQuery !== previousLoadData.current.filter,
+        "query": query !== previousLoadData.current.query,
+        "insideBoundingBox": insideBoundingBox !== previousLoadData.current.insideBoundingBox,
+      })
+      previousLoadData.current = {"query": query, "filter": filterQuery, "insideBoundingBox": insideBoundingBox};
+
+      if(!centerLatLngMap){
+        setCenterLatLngMap([CENTER[0], CENTER[1]]);
+        getData("empty centerLatLngMap");
+      } else if(mapApiLoaded){
+        getData("map api has loaded")
+      }
     }
-    // setBuildings(rawData)
-  }, [insideBoundingBox, centerLatLngMap, searchParams, filterQuery, mapApiLoaded]);
+  }, [insideBoundingBox, centerLatLngMap, searchParams, filterQuery, mapApiLoaded, query]);
 
   return (
     <div className="bg-white flex flex-col">
@@ -242,6 +245,7 @@ export default function SearchPage() {
               setInsideBoundingBox={setInsideBoundingBox}
               centerLatLngMap={centerLatLngMap}
               setMapApiLoaded = {setMapApiLoaded}
+              isParentLoading={isLoading}
             />
           </div>
         </div>
@@ -250,7 +254,6 @@ export default function SearchPage() {
             buildings={buildings}
             error={getError}
             isLoading={isLoading}
-            setIsLoading={setIsLoading}
           />
         </div>
       </div>
