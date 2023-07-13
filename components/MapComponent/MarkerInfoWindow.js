@@ -4,8 +4,6 @@ import isEmpty from "lodash.isempty";
 
 //Component and Const
 import GoogleMap from "./GoogleMap";
-import InfoWindowTail from "./InfoWindowTail";
-import la_center from "./la_center";
 
 // import Location from "../../public/assets/icons/location.png";
 import Location from "../../public/assets/icons/Location.svg";
@@ -244,7 +242,8 @@ export default function MarkerInfoWindow({
   singleData,
   setInsideBoundingBox,
   centerLatLngMap,
-  setMapApiLoaded
+  setMapApiLoaded,
+  isParentLoading
 }) {
   // console.log(showToMap, "data dari search result di market info window");
   const [places, setPlaces] = React.useState([]);
@@ -324,7 +323,7 @@ export default function MarkerInfoWindow({
       );
     }
 
-    if (places.length > 0) {
+    if (places?.length > 0) {
       // Render multiple markers
       return places.map((place) => (
         <Marker
@@ -379,42 +378,38 @@ export default function MarkerInfoWindow({
   return (
     <>
       {centerLatLngMap ? (
-      <GoogleMap
-        defaultZoom={10}
-        defaultCenter={centerLatLngMap}
-        center={centerLatLngMap}
-        // bootstrapURLKeys={{ key: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
-        onChildClick={onChildClickCallback}
-        onChange={onChangeCallback}
-        onGoogleApiLoaded={({map}) => handleMapLoaded(map)}
-      >
-        {/* {singleData && (
-            <Marker key={singleData.objectID} lat={singleData._geoloc.lat} lng={singleData._geoloc.lng} show={singleData.show} place={singleData}/>
-          )}
-          {showToMap.name !== "" && places.map((place) => (
-            // <Marker key={place.id} lat={place.geometry.location.lat} lng={place.geometry.location.lng} show={place.show} place={place}/>
-            <Marker key={place.objectID} lat={place._geoloc.lat} lng={place._geoloc.lng} show={place.show} place={place}/>
-          ))} */}
-        {renderMarkers()}
-      </GoogleMap>
-      ): (
-      <div className="relative h-screen">
         <GoogleMap
           defaultZoom={10}
-          defaultCenter={la_center}
+          defaultCenter={centerLatLngMap}
+          center={centerLatLngMap}
+          // bootstrapURLKeys={{ key: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
+          onChildClick={onChildClickCallback}
+          onChange={onChangeCallback}
           onGoogleApiLoaded={({map}) => handleMapLoaded(map)}
-        />
-        <div className="absolute top-0 left-0 w-full h-full bg-black opacity-50"/>
-        {isLoading ? (
+        >
+          {/* {singleData && (
+              <Marker key={singleData.objectID} lat={singleData._geoloc.lat} lng={singleData._geoloc.lng} show={singleData.show} place={singleData}/>
+            )}
+            {showToMap.name !== "" && places.map((place) => (
+              // <Marker key={place.id} lat={place.geometry.location.lat} lng={place.geometry.location.lng} show={place.show} place={place}/>
+              <Marker key={place.objectID} lat={place._geoloc.lat} lng={place._geoloc.lng} show={place.show} place={place}/>
+            ))} */}
+          { places?.length != 0 ? renderMarkers() : '' }
+        </GoogleMap>
+      ) : ''}
+      { isParentLoading ? (
+        <div className="absolute top-0 left-0 w-full h-full bg-black opacity-75">
           <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-2xl font-bold text-white">
             {"Loading Map..."}
           </div>
-        ):(
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-2xl font-bold text-white">
-            {"No data"}
-          </div>
-        )}
-      </div>
+        </div>
+        ): ( places?.length == 0 ? (
+            <div className="absolute top-0 left-0 w-full h-full bg-black opacity-75">
+              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-2xl font-bold text-white">
+                {"No data"}
+              </div>
+            </div>
+          ) : ''
       )}
     </>
   );
