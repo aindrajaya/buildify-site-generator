@@ -10,6 +10,7 @@ import Trending2 from "../public/assets/images/trending2.png";
 import Trending3 from "../public/assets/images/trending3.png";
 import ArrowLeft from "../public/assets/images/arrow-left.png";
 import ArrowRight from "../public/assets/images/arrow-right.png";
+import Dots from "../public/assets/icons/dots.png";
 import Link from "next/link";
 import Spinner from "./utils/Spinner";
 import CardSkeletonSingle from "./utils/CardSkeletonSingle"
@@ -50,18 +51,18 @@ const CardSlider = ({ handleItems, category, items }) => {
   // const [showData, setShowData] = useState()
   const [activeIndex, setActiveIndex] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
-  const [showFeaturedData, setShowFeaturedData] = useState()
-  const [showTrendingData, setShowTrendingData] = useState()
+  const [showFeaturedData, setShowFeaturedData] = useState();
+  const [showTrendingData, setShowTrendingData] = useState();
 
   let resData;
   if(items) resData = items.results; 
   // const resData = showData.results;
-  console.log(resData, "data akhir from slider -------")
+  console.log(resData, "data akhir from slider -------");
 
   useEffect(() => {
-    if (category === "trending" && resData) setShowTrendingData(items)
-    if (category === "featured" && resData) setShowFeaturedData(items)
-  }, [category, items, resData])
+    if (category === "trending" && resData) setShowTrendingData(items);
+    if (category === "featured" && resData) setShowFeaturedData(items);
+  }, [category, items, resData]);
 
   let slicedCardData = [];
   if (category === "trending" && showTrendingData) {
@@ -152,6 +153,12 @@ const CardSlider = ({ handleItems, category, items }) => {
               <Link href={`/pages/listings/${card.objectID}`}>
                 <div className="transform transition-transform duration-300 scale-90">
                   <div className="w-full flex flex-col justify-center items-center gap-3">
+                    <div className="Features mt-4 ml-4 px-3 py-2 bg-white rounded justify-center items-center gap-2 inline-flex absolute top-0 left-0">
+                      <Image className="w-[10px]" src={Dots} alt="dots"/>
+                      <div className="Featured text-gray-400 text-xs font-medium leading-none">
+                        {card?.sellingStatus}
+                      </div>
+                    </div>
                     <div className="w-auto h-56 overflow-hidden rounded-2xl">
                       {!card?.coverPhoto?.url ? (
                         <Spinner />
