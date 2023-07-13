@@ -30,15 +30,23 @@ const SearchBox = ({ isMobile, newFilterQueryCallback }) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [suggestions, setSuggestions] = useState([]);
 
-  const handleInputChange = (e) => {
+  const handleInputChange = async (e) => {
     const {value} = e.target;
     setSearchQuery(value);
+
+    setSuggestions([]); //clear suggsetions when input value is empty
+    // const baseUrl = "http://localhost:3000";
+    const baseUrl = "https://buildify-site-generator.vercel.app";
+    const res = await fetch(`${baseUrl}/api/buildings/suggestion?paramsQuery=${value}`);
+    const filtered = await res.json();
+    console.log(filtered);
+    setSuggestions(filtered.results);
 
     if(value === ""){
       setSuggestions([]); // Clear suggestions when input value is empty
     } else {
-      const filtered = cities.filter((city) =>
-        city.name.toLowerCase().includes(value.toLowerCase()) 
+      const filtered = cities.filter((data) =>
+        data.name.toLowerCase().includes(value.toLowerCase()) 
       );
       const limitedSuggestions = filtered.slice(0, 4); // Limit to 4 suggestions
       setSuggestions(limitedSuggestions);
@@ -48,7 +56,7 @@ const SearchBox = ({ isMobile, newFilterQueryCallback }) => {
   const handleKeyDownEnter = (e) => {
     if (e.key === "Enter") {
       e.preventDefault();
-      handleSearch();
+      handleSearch(e.currentTarget.value);
     }
   };
 
@@ -56,15 +64,15 @@ const SearchBox = ({ isMobile, newFilterQueryCallback }) => {
     if(data === ""){
       alert("Please insert a Search value");
     } else {
-      newFilterQueryCallback({query: data})
+      newFilterQueryCallback({query: `searchQuery=${data}`, resetInsideBoundingBox: true})
       searchTermQuery(data);
     }
   }
 
   const searchTermQuery = (params) => {
     //Handle API request for search based on term
-    const url = `/pages/search-page?searchQuery=${params}`;
-    router.push(url);
+    // const url = `/pages/search-page?searchQuery=${params}`;
+    // router.push(url);
     setSearchQuery("");
     setSuggestions([])
   };
@@ -108,13 +116,13 @@ const SearchBox = ({ isMobile, newFilterQueryCallback }) => {
           />
           {suggestions.length > 0 && (
             <ul className="absolute w-full bg-white rounded-lg shadow mt-2">
-              {suggestions.map((city) => (
+              {suggestions.map((data) => (
                 <li
-                  key={city.id}
+                  key={data.objectID}
                   className="px-4 py-2 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 text-black"
-                  onClick={() => handleSearch(city.value)}
+                  onClick={() => handleSearch(data.name)}
                 >
-                  {city.name}  
+                  {data.region}, {data.geographicAddress}  
                 </li>
               ))}
             </ul>
