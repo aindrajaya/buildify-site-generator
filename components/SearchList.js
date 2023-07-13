@@ -10,6 +10,7 @@ import House3 from "../public/assets/images/house3.png";
 import House4 from "../public/assets/images/house4.png";
 import embedLogo from "../public/assets/icons/embedly.svg";
 import layer2logo from "../public/assets/icons/Layer2.svg";
+import Dots from "../public/assets/icons/dots.png";
 
 //utils
 import { formatToUSD } from "../utils/converter";
@@ -36,6 +37,7 @@ const SearchList = ({ buildings, isLoading }) => {
    *  startPrice
    *  amenities
    */
+  const [sortType, setSortType] = useState('Featured');
 
   const [dropdownNewListingOpen, setDropdownNewListingOpen] = useState(false);
   const toggleDropdownNewListing = () => {
@@ -53,6 +55,26 @@ const SearchList = ({ buildings, isLoading }) => {
       clearTimeout(timer); // Clear the timer if the component is unmounted before the delay
     };
   }, []);
+
+  const sortResults = (results, sortType) => {
+    let sorted = [...results];
+    switch (sortType) {
+      case 'Featured':
+        sorted.sort((a) => (a.sellingStatus === 'Selling Now' ? -1 : 1));
+        break;
+      case 'Price (High - Low)':
+        sorted.sort((a, b) => { return b.startPrice - a.startPrice });
+        break;
+      case 'Price (Low - High)':
+        sorted.sort((a, b) => { return a.startPrice - b.startPrice });
+        break;
+    }
+    return sorted;
+  };
+
+  const sortedResults = sortResults(results, sortType);
+
+  console.log(results, "results to check data")
 
   return (
     <div>
@@ -80,7 +102,9 @@ const SearchList = ({ buildings, isLoading }) => {
                   >
                     New Listing{" "}
                     <svg
-                      className="w-5 h-5 ml-1"
+                      className={`w-5 h-5 ml-1 transition-transform duration-300 transform ${
+                        dropdownNewListingOpen ? "rotate-180" : ""
+                      }`}
                       aria-hidden="true"
                       fill="currentColor"
                       viewBox="0 0 20 20"
@@ -103,36 +127,36 @@ const SearchList = ({ buildings, isLoading }) => {
                         aria-labelledby="dropdownNavbarLink"
                       >
                         <li>
-                          <a
-                            href="#"
+                          <button
+                            onClick={() => setSortType('Featured')}
                             className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
                           >
                             Featured
-                          </a>
+                          </button>
                         </li>
                         <li>
-                          <a
-                            href="#"
+                          <button
+                            onClick={() => setSortType('Price (High - Low)')}
                             className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
                           >
                             Price (High - Low)
-                          </a>
+                          </button>
                         </li>
                         <li>
-                          <a
-                            href="#"
+                          <button
+                            onClick={() => setSortType('Price (Low - High)')}
                             className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
                           >
                             Price (Low - High)
-                          </a>
+                          </button>
                         </li>
                       </ul>
                     </div>
                   )}
                 </div>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4 px-8">
-                {results.map((result) => (
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-3 3xl:grid-cols-4 gap-4 px-8">
+                {sortedResults.map((result) => (
                   <div key={result.objectID}>
                     {result.objectID &&
                     result.coverPhoto &&
@@ -142,7 +166,14 @@ const SearchList = ({ buildings, isLoading }) => {
                     result.startPrice !== undefined ? (
                       <Link href={`/pages/listings/${result.objectID}`}>
                         <div className="w-auto h-56 overflow-hidden rounded-2xl">
+                          
                           <div className="relative w-full h-full">
+                            <div className="z-10 mt-4 ml-4 px-3 py-2 bg-white rounded justify-center items-center gap-2 inline-flex absolute top-0 left-0">
+                              <Image className="z-10 w-[10px]" src={Dots} alt="dots"/>
+                              <div className="z-10 text-gray-400 text-xs font-medium leading-none">
+                                {result?.sellingStatus}
+                              </div>
+                            </div>
                             <Image
                               src={result?.coverPhoto.url}
                               alt="Map"
