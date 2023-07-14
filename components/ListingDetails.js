@@ -29,6 +29,7 @@ import TickCircle from "../public/assets/icons/tick-circle.svg";
 import CardSlider from "./CardSlider";
 import SingleMap from "./MapComponent/SingleMapWithMarker";
 import DetailImageSlider from "./DetailImageSlider";
+import { formatToUSD } from "../utils/converter";
 
 const cardDataFeatured = [
   { id: 1, imageSrc: Featured1 },
@@ -202,11 +203,11 @@ const ListingDetails = ({ data, singleData }) => {
                 Start From:
               </div>
               <span className="text-gray-800 text-base font-medium leading-tight">
-                ${" "}
+                
                 {isLoading ? (
                   <LoadingSpinner />
                 ) : (
-                  dataFromServer.startPrice || "Not Showed"
+                  formatToUSD(dataFromServer.startPrice || 0) || "Not Showed"
                 )}
               </span>
             </div>
@@ -312,7 +313,7 @@ const ListingDetails = ({ data, singleData }) => {
                 {isLoading ? (
                   <CardSkeletonSingle />  
                 ) : (
-                  "$ "+dataFromServer.parkingCost || "0"
+                  formatToUSD(dataFromServer.parkingCost || 0)
                 )}
               </div>
             </div>
@@ -324,7 +325,7 @@ const ListingDetails = ({ data, singleData }) => {
                 {isLoading ? (
                   <CardSkeletonSingle />
                 ) : (
-                  `$ ` + dataFromServer.ccOrMaintFee
+                  formatToUSD(dataFromServer.ccOrMaintFee || 0)
                 )}
               </div>
             </div>
@@ -441,7 +442,7 @@ const ListingDetails = ({ data, singleData }) => {
                 <span className="text-zinc-500 text-base font-normal leading-normal">
                   {/* $68,000 60,000*Currently available for suites 600 sf and
                   larger. Other suites will be waitlisted */}
-                  ${dataFromServer.parkingCost}
+                  {formatToUSD(dataFromServer.parkingCost || 0)}
                     <br/>
                    {dataFromServer.parkingRestriction}
                   <br />
@@ -451,7 +452,7 @@ const ListingDetails = ({ data, singleData }) => {
                   Locker:{" "}
                 </span>
                 <span className="text-zinc-500 text-base font-normal leading-normal">
-                  ${dataFromServer.storageCost}
+                  {formatToUSD(dataFromServer.storageCost || 0)}
                 </span>
               </div>
             </div>
@@ -545,7 +546,7 @@ const ListingDetails = ({ data, singleData }) => {
                   </div>
                 </div>
                 <div className="w-40 mt-8 md:w-72 text-zinc-700 text-lg md:text-xl font-medium leading-normal">
-                  ${item.startPrice}
+                  {formatToUSD(item.startPrice || 0)}
                 </div>
               </div>
               <div className="w-4 h-4 md:w-6 md:h-6 relative">
