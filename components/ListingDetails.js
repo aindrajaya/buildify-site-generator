@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from "react";
+import React, { Fragment, useEffect, useState, useRef } from "react";
 import RequestAccess from "./Modal/RequestAcces";
 import ConfirmationDialog from "./Modal/ConfirmationDialog";
 import UnitName from "./Modal/UnitName";
@@ -49,6 +49,8 @@ const cardDataFeatured = [
 
 const ListingDetails = ({ data, singleData }) => {
   // console.log(data, "from listing details component")
+  const node = useRef();
+  const [isMobile, setIsMobile] = useState(true);
   const [insideBoundingBox, setInsideBoundingBox] = useState("");
   const [centerLatLngMap, setCenterLatLngMap] = useState([]);
   const [mapApiLoaded, setMapApiLoaded] = useState(true);
@@ -56,6 +58,7 @@ const ListingDetails = ({ data, singleData }) => {
   // const baseUrl = "http://localhost:3000";
   const baseUrl = "https://buildify-site-generator.vercel.app"
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [filter, setFilter] = useState({ beds: null, baths: null });
   const [isModalFloorImageOpen, setIsModalFloorImageOpen] = useState(false);
   const [selectedFloorPlan, setSelectedFloorPlan] = useState(null)
   const [isLoading, setIsLoading] = useState(false);
@@ -86,6 +89,7 @@ const ListingDetails = ({ data, singleData }) => {
   );
   const dataToArray = [dataFromServer]
   const [featuredItems, setFeaturedItems] = useState();
+  const [dropdownTypeOpen, setDropdownTypeOpen] = useState(false);
 
   const getFeaturedData = async () => {
     try {
@@ -96,6 +100,20 @@ const ListingDetails = ({ data, singleData }) => {
       console.log(error, "error to fetch in feature slide listing");
     }
   };
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+
+    handleResize();
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
 
   useEffect(() => {
     getFeaturedData();
@@ -119,6 +137,21 @@ const ListingDetails = ({ data, singleData }) => {
     fetchData();
   }, [data, dataIdNew]);
 
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if(node.current && node.current.contains(e.target)){
+        return;
+      }
+      setDropdownTypeOpen(false);
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    }
+  }, [])
+
   const openModal = () => {
     setIsModalOpen(true);
   };
@@ -139,6 +172,10 @@ const ListingDetails = ({ data, singleData }) => {
     setSelectedFloorPlan(item)
     setIsModalFloorImageOpen(true)
   }
+
+  const toggleDropdownType = () => {
+    setDropdownTypeOpen(!dropdownTypeOpen);
+  };
 
   return (
     <div className="max-w-full mx-auto p-4 md:p-8 flex flex-col justify-start items-start">
@@ -488,105 +525,148 @@ const ListingDetails = ({ data, singleData }) => {
           {/* The blur layer */}
           {/* <div className="absolute inset-0 bg-white bg-opacity-30 backdrop-filter backdrop-blur-md"></div> */}
 
-          <div className="self-stretch pb-2 flex flex-wrap">
-            <div className="p-0 border border-gray-200 justify-start items-start flex mb-4 sm:mb-0">
-              <div className="px-1 py-2 border border-blue-600 justify-start items-start gap-2 flex">
-                <div className="text-zinc-700 text-lg md:text-xl font-bold leading-tight">
-                  For Sale (4)
-                </div>
+          <div className="self-stretch pb-2 flex flex-wrap justify-between">
+            <div className="justify-start items-start flex">
+              <div className="px-6 py-3 border-b border-blue-600 justify-start items-start gap-2.5 flex">
+                <div className="text-zinc-700 text-sm font-bold leading-tight">For Sale ({dataFromServer.floorPlans?.filter(item => item.numberOfBedrooms >= 0).length})</div>
               </div>
-              <div className="px-1 py-2 border justify-start items-start gap-2 flex">
-                <div className="text-zinc-500 text-lg md:text-xl font-medium leading-tight">
-                  Already Sold
-                </div>
+              <div className="px-6 py-3 border-b justify-start items-start gap-2.5 flex">
+                <div className="text-zinc-500 text-sm font-medium leading-tight">Already Sold</div>
               </div>
             </div>
-            <div className="p-0 justify-start items-start gap-2 flex">
-              <div className="p-0 justify-start items-center gap-2 flex">
-                <div className="px-1 py-2 rounded-lg border border-gray-200 justify-start items-center gap-2 flex">
-                  <div className="text-zinc-700 text-lg md:text-xl font-medium leading-tight">
-                    3 Bed (4)
-                  </div>
-                  <div className="w-4 h-4 relative">
-                    <div className="w-3 h-3 left-0 top-0 absolute"></div>
-                  </div>
+            <div ref={node} className="justify-end items-end gap-4 flex">
+              <div className="justify-end items-center gap-2">
+                <button
+                  id="dropdownNavbarLink"
+                  data-dropdown-toggle="dropdownNavbar"
+                  // className="md:px-3 md:py-2 rounded-lg border-solid border-2 border-gray-200 flex items-center justify-between w-full text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent"
+                  className={`md:px-3 md:py-2 px-4 py-4 mb-1 md:rounded-lg rounded-xl border-solid border-2 md:border-gray-200 border-gray-300 flex items-center justify-between w-full  text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent ${
+                    isMobile ? "md:hidden" : ""
+                  }`}
+                  onClick={toggleDropdownType}
+                  aria-expanded={toggleDropdownType ? "true" : "false"}
+                >
+                  Sort{" "+`All (${dataFromServer.floorPlans?.filter(item => item.numberOfBedrooms >= 0).length})`}
+                  <svg
+                    className={`w-5 h-5 ml-1 transition-transform duration-300 transform ${
+                      dropdownTypeOpen ? "rotate-180" : ""
+                    }`}
+                    aria-hidden="true"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                      clipRule="evenodd"
+                    ></path>
+                  </svg>
+                </button>
+                <div className="relative">
+                  {dropdownTypeOpen && (
+                    <div
+                      id="dropdownNavbar"
+                      className={`z-10 absolute mt-1 w-72 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 ${
+                        isMobile ? "hidden" : ""
+                      }`}
+                    >
+                      <ul
+                        className="p-2 text-sm text-gray-700 dark:text-gray-400"
+                        aria-labelledby="dropdownNavbarLink"
+                      >
+                        <li 
+                          onClick={() => setFilter({ ...filter, beds: filter.beds === null ? null : null, baths: null })}
+                          className={`self-stretch h-10 px-1 py-4 rounded-lg justify-start items-center gap-2 flex mb-2 sm:mb-0 ${filter.beds === null ? 'bg-neutral-100' : ''}`}
+                        >
+                          <div className="text-zinc-500 text-lg md:text-xl font-normal leading-tight p-2">
+                            All ({dataFromServer.floorPlans?.filter(item => item.numberOfBedrooms >= 0).length})
+                          </div>
+                        </li>
+                        <li
+                          onClick={() => setFilter({ ...filter, beds: filter.beds === 1 ? null : 1, baths: null })}
+                          className={`self-stretch h-10 px-1 py-4 rounded-lg justify-start items-center gap-2 flex mb-2 sm:mb-0 ${filter.beds === 1 ? 'bg-neutral-100' : ''}`}
+                        >
+                          <div className="text-zinc-500 text-lg md:text-xl font-normal leading-tight">
+                            1 Bed ({dataFromServer.floorPlans?.filter(item => item.numberOfBedrooms === 1).length})
+                          </div>
+                        </li>
+                        <li 
+                          onClick={() => setFilter({ ...filter, beds: filter.beds === 2 ? null : 2, baths: null })}
+                          className={`self-stretch h-10 px-1 py-4 rounded-lg justify-start items-center gap-2 flex ${filter.beds === 2 ? 'bg-neutral-100' : ''}`}
+                        >
+                          <div className="text-zinc-500 text-lg md:text-xl font-normal leading-tight">
+                            2 Bed ({dataFromServer.floorPlans?.filter(item => item.numberOfBedrooms === 2).length})
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="h-auto p-2 bg-white rounded-lg shadow border border-neutral-100 flex-col sm:flex-row justify-start items-start flex">
-            <div className="self-stretch h-10 px-1 py-4 rounded-lg justify-start items-center gap-2 flex mb-2 sm:mb-0">
-              <div className="text-zinc-500 text-lg md:text-xl font-normal leading-tight">
-                All (8)
+          <div className={`h-[450px] ${dataFromServer.floorPlans?.slice(0,3) ? 'overflow-y-auto' : ''}`}>
+            {(isSeeMore ? dataFromServer.floorPlans || [] : dataFromServer.floorPlans?.slice(0,3) || [])
+              .filter(item => (filter.beds !== null ? item.numberOfBedrooms === filter.beds : true) && (filter.baths !== null ? item.numberOfBathrooms === filter.baths : true))
+              .map((item, idx) => (
+              <Fragment key={idx}>
+                <div className="self-stretch py-6 pl-4 md:py-8 border-b w-full border-gray-200 justify-start items-center gap-6 sm:flex-row inline-flex">
+                {/* Image Floorplans */}
+                <div className="w-16 h-12 md:w-24 md:h-24 bg-black bg-opacity-5 rounded-lg">
+                  <Image 
+                    src={item.image.url || "https://via.placeholder.com/100x100"}
+                    width={256}
+                    height={188}
+                    alt="floorplans"
+                    onClick={(() => openFloorPlanModal(item))}
+                    style={{
+                      objectFit: "contain",
+                      width: "100%",
+                      height: "100%"
+                    }}
+                  />
+                </div>
+                <div className="flex-grow flex-shrink-0 p-0 flex-col justify-start items-start gap-2 ml-0 sm:ml-4">
+                  <div className="self-stretch h-8 p-0 flex-col justify-start items-start gap-2 flex">
+                    <div className="self-stretch text-zinc-700 text-lg md:text-xl font-medium leading-normal">
+                      Unit Name: {item.name}
+                    </div>
+                    <div className="self-stretch p-0 justify-start items-center gap-2 inline-flex mb-4">
+                      <div className="p-0 justify-start items-center gap-2 flex">
+                        <div className="w-3 h-3 left-1.33 top-1.33 absolute"></div>
+                        <div className="text-zinc-500 text-base md:text-lg font-normal leading-tight">
+                          {item.numberOfBathrooms} bath
+                        </div>
+                      </div>
+                      <div className="p-0 justify-start items-center gap-2 flex">
+                        <div className="w-4 h-4 relative"></div>
+                        <div className="text-zinc-500 text-base md:text-lg font-normal leading-tight">
+                          {item.numberOfBedrooms} beds
+                        </div>
+                      </div>
+                      <div className="p-0 justify-start items-center gap-2 flex">
+                        <div className="w-4 h-4 relative"></div>
+                        <div className="text-zinc-500 text-base md:text-lg font-normal leading-tight">
+                          {item.squareFeet} sq.ft.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="w-40 mt-8 md:w-72 text-zinc-700 text-lg md:text-xl font-medium leading-normal">
+                    {formatToUSD(item.startPrice || 0)}
+                  </div>
+                </div>
+                <div className="w-4 h-4 md:w-6 md:h-6 relative">
+                  <div className="w-4 h-4 left-0 top-0 absolute"></div>
+                </div>
+                <ModalWithArrow isOpen={isModalFloorImageOpen} onClose={closeFloorPlanModal} data={selectedFloorPlan}/>
               </div>
-            </div>
-            <div className="self-stretch h-10 px-1 py-4 bg-neutral-100 rounded-lg justify-start items-center gap-2 flex mb-2 sm:mb-0">
-              <div className="text-zinc-500 text-lg md:text-xl font-normal leading-tight">
-                2 Bed (6)
-              </div>
-            </div>
-            <div className="self-stretch h-10 px-1 py-4 rounded-lg justify-start items-center gap-2 flex">
-              <div className="text-zinc-500 text-lg md:text-xl font-normal leading-tight">
-                3 Bed (4)
-              </div>
-            </div>
+              </Fragment>
+            ))}
           </div>
-          {(isSeeMore ? dataFromServer.floorPlans?.slice(0,10) || [] : dataFromServer.floorPlans?.slice(0,3) || []).map((item, idx) => (
-            <Fragment key={idx}>
-              <div className="self-stretch py-6 pl-4 md:py-8 border border-gray-200 justify-start items-center gap-6 sm:flex-row inline-flex">
-              {/* Image Floorplans */}
-              <div className="w-16 h-12 md:w-24 md:h-24 bg-black bg-opacity-5 rounded-lg">
-                <Image 
-                  src={item.image.url || "https://via.placeholder.com/100x100"}
-                  width={256}
-                  height={188}
-                  alt="floorplans"
-                  onClick={(() => openFloorPlanModal(item))}
-                  style={{
-                    objectFit: "contain",
-                    width: "100%",
-                    height: "100%"
-                  }}
-                />
-              </div>
-              <div className="flex-grow flex-shrink-0 p-0 flex-col justify-start items-start gap-2 ml-0 sm:ml-4">
-                <div className="self-stretch h-8 p-0 flex-col justify-start items-start gap-2 flex">
-                  <div className="self-stretch text-zinc-700 text-lg md:text-xl font-medium leading-normal">
-                    Unit Name: {item.name}
-                  </div>
-                  <div className="self-stretch p-0 justify-start items-center gap-2 inline-flex mb-4">
-                    <div className="p-0 justify-start items-center gap-2 flex">
-                      <div className="w-3 h-3 left-1.33 top-1.33 absolute"></div>
-                      <div className="text-zinc-500 text-base md:text-lg font-normal leading-tight">
-                        {item.numberOfBathrooms} bath
-                      </div>
-                    </div>
-                    <div className="p-0 justify-start items-center gap-2 flex">
-                      <div className="w-4 h-4 relative"></div>
-                      <div className="text-zinc-500 text-base md:text-lg font-normal leading-tight">
-                        {item.numberOfBedrooms} beds
-                      </div>
-                    </div>
-                    <div className="p-0 justify-start items-center gap-2 flex">
-                      <div className="w-4 h-4 relative"></div>
-                      <div className="text-zinc-500 text-base md:text-lg font-normal leading-tight">
-                        {item.squareFeet} sq.ft.
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="w-40 mt-8 md:w-72 text-zinc-700 text-lg md:text-xl font-medium leading-normal">
-                  {formatToUSD(item.startPrice || 0)}
-                </div>
-              </div>
-              <div className="w-4 h-4 md:w-6 md:h-6 relative">
-                <div className="w-4 h-4 left-0 top-0 absolute"></div>
-              </div>
-              <ModalWithArrow isOpen={isModalFloorImageOpen} onClose={closeFloorPlanModal} data={selectedFloorPlan}/>
-            </div>
-            </Fragment>
-          ))}
+          
           {/* Button Register to View, will call modal */}
           {/* <button
             onClick={setIsModalOpen}
@@ -611,8 +691,6 @@ const ListingDetails = ({ data, singleData }) => {
           </button>
         </div>
       </div>
-
-      {/* {isModalOpen && <ModalWithArrow close={() => setIsModalFloorImageOpen(false)}/>} */}
 
       {/* Lead */}
       <div className="self-stretch h-auto p-8 border-t border-gray-200 flex-col justify-start items-start flex">
@@ -647,11 +725,6 @@ const ListingDetails = ({ data, singleData }) => {
           Where it`ll be
         </div>
         <div className="w-full h-56 sm:h-80 relative">
-          {/* <img
-            className="w-full h-full rounded-lg"
-            src="https://via.placeholder.com/676x340"
-            alt="Location"
-          /> */}
           <div className="h-full">
             <SingleMap 
               place={dataToArray || []}
@@ -665,12 +738,6 @@ const ListingDetails = ({ data, singleData }) => {
                 {dataFromServer.geographicAddress}
               </div>
             </div>
-            {/* <div className="w-16 sm:w-24 h-16 sm:h-24 relative">
-              <div className="w-full h-full bg-blue-600 bg-opacity-10 rounded-full"></div>
-              <div className="w-9 sm:w-12 h-9 sm:h-12 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 absolute">
-                <div className="w-full h-full bg-blue-600 rounded-full"></div>
-              </div>
-            </div> */}
           </div>
         </div>
       </div>
