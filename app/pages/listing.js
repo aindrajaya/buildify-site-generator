@@ -17,8 +17,8 @@ function ListingPage({ id }) {
 
   console.log(id, "data from listing page");
   let dataIdNew = id;
-  const baseUrl = "http://localhost:3000";
-  // const baseUrl = "https://buildify-site-generator.vercel.app"
+  // const baseUrl = "http://localhost:3000";
+  const baseUrl = "https://buildify-site-generator.vercel.app"
   const [isLoading, setIsLoading] = useState(false);
   const [centerLatLngMap, setCenterLatLngMap] = useState([]);
   const [dataFromServer, setDataFromServer] = useState({

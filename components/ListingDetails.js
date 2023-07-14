@@ -51,8 +51,8 @@ const ListingDetails = ({ data, singleData }) => {
   const [centerLatLngMap, setCenterLatLngMap] = useState([]);
   const [mapApiLoaded, setMapApiLoaded] = useState(true);
   let dataIdNew = data;
-  const baseUrl = "http://localhost:3000";
-  // const baseUrl = "https://buildify-site-generator.vercel.app"
+  // const baseUrl = "http://localhost:3000";
+  const baseUrl = "https://buildify-site-generator.vercel.app"
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [dataFromServer, setDataFromServer] = useState([])
