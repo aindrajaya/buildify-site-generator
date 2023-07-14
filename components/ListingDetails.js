@@ -27,7 +27,8 @@ import Developer from "../public/assets/icons/developer.svg";
 import TickCircle from "../public/assets/icons/tick-circle.svg";
 
 import CardSlider from "./CardSlider";
-import MarkerInfoWindow from "./MapComponent/MarkerInfoWindow";
+import SingleMap from "./MapComponent/SingleMapWithMarker";
+import DetailImageSlider from "./DetailImageSlider";
 
 const cardDataFeatured = [
   { id: 1, imageSrc: Featured1 },
@@ -46,35 +47,39 @@ const cardDataFeatured = [
 
 const ListingDetails = ({ data, singleData }) => {
   // console.log(data, "from listing details component")
+  const [insideBoundingBox, setInsideBoundingBox] = useState("");
+  const [centerLatLngMap, setCenterLatLngMap] = useState([]);
+  const [mapApiLoaded, setMapApiLoaded] = useState(true);
   let dataIdNew = data;
-  // const baseUrl = "http://localhost:3000";
-  const baseUrl = "https://buildify-site-generator.vercel.app"
+  const baseUrl = "http://localhost:3000";
+  // const baseUrl = "https://buildify-site-generator.vercel.app"
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [dataFromServer, setDataFromServer] = useState({
-    region: "",
-    name: "",
-    coverPhoto: {
-      url: "",
-    },
-    geographicAddress: "",
-    startPrice: 0,
-    summary: "",
-    type: "",
-    ccOrMaintFee: 0,
-    completionDate: "",
-    parkingCost: 0,
-    amenities: [],
-    _geoloc: {
-      lat: 0,
-      lng: 0,
-    },
-  });
+  const [dataFromServer, setDataFromServer] = useState([])
+  // const [dataFromServer, setDataFromServer] = useState([{
+  //   region: "",
+  //   name: "",
+  //   coverPhoto: {
+  //     url: "",
+  //   },
+  //   geographicAddress: "",
+  //   startPrice: 0,
+  //   summary: "",
+  //   type: "",
+  //   ccOrMaintFee: 0,
+  //   completionDate: "",
+  //   parkingCost: 0,
+  //   amenities: [],
+  //   _geoloc: {
+  //     lat: 0,
+  //     lng: 0,
+  //   },
+  // }]);
   console.log(
     dataFromServer,
     "get data detiails from listing details component"
   );
-
+  const dataToArray = [dataFromServer]
   const [featuredItems, setFeaturedItems] = useState();
 
   const getFeaturedData = async () => {
@@ -89,14 +94,15 @@ const ListingDetails = ({ data, singleData }) => {
 
   useEffect(() => {
     getFeaturedData();
-  }, []);
+    setCenterLatLngMap([dataFromServer._geoloc?.lat, dataFromServer._geoloc?.lng])
+  }, [dataFromServer._geoloc?.lat, dataFromServer._geoloc?.lng]);
 
   useEffect(() => {
     setIsLoading(true);
     async function fetchData() {
       try {
         const response = await fetch(
-          `${baseUrl}}/api/buildings/detailbuilding?id=${dataIdNew}`
+          `${baseUrl}/api/buildings/detailbuilding?id=${dataIdNew}`
         );
         const data = await response.json();
         setDataFromServer(data);
@@ -145,15 +151,19 @@ const ListingDetails = ({ data, singleData }) => {
             </div>
           </div>
         </div>
+        {/* <DetailImageSlider images={dataFromServer}/> */}
         <div className="self-stretch px-8 md:px-4 lg:px-8 bg-white rounded-lg justify-start items-center gap-4 md:gap-2 lg:gap-8 flex">
-          <img
+          <Image
             className="w-full h-[360px] object-cover rounded-lg"
-            src={`${
-              isLoading
-                ? "https://via.placeholder.com/668x360"
-                : dataFromServer.coverPhoto?.url
-            }`}
+            src={dataFromServer.coverPhoto?.url}
+            // src={`${
+            //   isLoading
+            //     ? "https://via.placeholder.com/668x360"
+            //     : dataFromServer.coverPhoto?.url
+            // }`}
             alt="Placeholder"
+            width={668}
+            height={360}
           />
           {/* <div className="w-8 h-8 md:w-10 md:h-10 p-2 bg-black bg-opacity-40 rounded-lg justify-center items-center gap-2 flex">
             <div className="w-4 h-4 md:w-6 md:h-6 relative">
@@ -677,7 +687,10 @@ const ListingDetails = ({ data, singleData }) => {
             alt="Location"
           /> */}
           <div className="h-full">
-            <MarkerInfoWindow singleData={singleData} />
+            <SingleMap 
+              place={dataToArray || []}
+              centerLatLngMap={centerLatLngMap}
+            />
           </div>
 
           <div className="w-48 sm:w-64 h-40 sm:h-48 p-2 sm:p-4 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 absolute flex-col justify-center items-center gap-2">
