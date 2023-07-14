@@ -18,7 +18,11 @@ const cities = [
   { id: 14, name: "Regina, Saskatchewan", value: "regina" },
   { id: 15, name: "London, Ontario", value: "london" },
   { id: 16, name: "St. John's, Newfoundland and Labrador", value: "stjohns" },
-  { id: 17, name: "Charlottetown, Prince Edward Island", value: "charlottetown" },
+  {
+    id: 17,
+    name: "Charlottetown, Prince Edward Island",
+    value: "charlottetown",
+  },
   { id: 18, name: "Yellowknife, Northwest Territories", value: "yellowknife" },
   { id: 19, name: "Whitehorse, Yukon", value: "whitehorse" },
   { id: 20, name: "Iqaluit, Nunavut", value: "iqaluit" },
@@ -31,13 +35,15 @@ const SearchBox = ({ isMobile, newFilterQueryCallback }) => {
   const [suggestions, setSuggestions] = useState([]);
 
   const handleInputChange = async (e) => {
-    const {value} = e.target;
+    const { value } = e.target;
     setSearchQuery(value);
 
     setSuggestions([]); //clear suggsetions when input value is empty
-    // const baseUrl = "http://localhost:3000";
-    const baseUrl = "https://buildify-site-generator.vercel.app";
-    const res = await fetch(`${baseUrl}/api/buildings/suggestion?paramsQuery=${value}`);
+    const baseUrl = "http://localhost:3000";
+    // const baseUrl = "https://buildify-site-generator.vercel.app";
+    const res = await fetch(
+      `${baseUrl}/api/buildings/suggestion?paramsQuery=${value}`
+    );
     const filtered = await res.json();
     console.log(filtered);
     setSuggestions(filtered.results);
@@ -51,20 +57,23 @@ const SearchBox = ({ isMobile, newFilterQueryCallback }) => {
   };
 
   const handleSearch = (data) => {
-    if(data === ""){
+    if (data === "") {
       alert("Please insert a Search value");
     } else {
-      newFilterQueryCallback({query: `searchQuery=${data}`, resetInsideBoundingBox: true})
+      newFilterQueryCallback({
+        query: `searchQuery=${data}`,
+        resetInsideBoundingBox: true,
+      });
       searchTermQuery(data);
     }
-  }
+  };
 
   const searchTermQuery = (params) => {
     //Handle API request for search based on term
     // const url = `/pages/search-page?searchQuery=${params}`;
     // router.push(url);
     setSearchQuery("");
-    setSuggestions([])
+    setSuggestions([]);
   };
 
   return (
@@ -112,7 +121,7 @@ const SearchBox = ({ isMobile, newFilterQueryCallback }) => {
                   className="px-4 py-2 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 text-black"
                   onClick={() => handleSearch(data.name)}
                 >
-                  {data.name}, {data.geographicAddress}  
+                  {data.name}, {data.geographicAddress}
                 </li>
               ))}
             </ul>

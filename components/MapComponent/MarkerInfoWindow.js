@@ -96,7 +96,7 @@ const InfoWindow = ({ place, mapDimensions }) => {
 
   return (
     <div className={infoWindowStyle}>
-      <div className=" w-[326px] h-[600px] flex-col justify-start items-start inline-flex absolute top-[-24rem] z-99">
+      <div className=" w-[326px] h-[600px] flex-col justify-start items-start inline-flex absolute top-[-24rem] z-50">
         <div className=" self-stretch h-[244px] flex-col justify-center items-center flex">
           <div className=" self-stretch grow shrink basis-0 relative">
             <div className=" w-[326px] h-[244px] left-0 top-0 absolute bg-zinc-100 rounded-tl-xl rounded-tr-xl" />
@@ -196,13 +196,13 @@ const Marker = ({ place, mapDimensions }) => {
     // Navigate to the Listing page with the corresponding ID
     {
       // results.map((result) => (
-        <div key={place.objectID}>
-          {place.objectID !== undefined ? (
-            router.push(`/pages/listings/${place.objectID}`)
-          ) : (
-            <Spinner />
-          )}
-        </div>
+      <div key={place.objectID}>
+        {place.objectID !== undefined ? (
+          router.push(`/pages/listings/${place.objectID}`)
+        ) : (
+          <Spinner />
+        )}
+      </div>;
       // ));
     }
   };
@@ -243,7 +243,7 @@ export default function MarkerInfoWindow({
   setInsideBoundingBox,
   centerLatLngMap,
   setMapApiLoaded,
-  isParentLoading
+  isParentLoading,
 }) {
   // console.log(showToMap, "data dari search result di market info window");
   const [places, setPlaces] = React.useState([]);
@@ -369,11 +369,11 @@ export default function MarkerInfoWindow({
     setInsideBoundingBox(TopLeftRightBottom);
   };
 
-  const handleMapLoaded = (map)=>{
-    setMapApiLoaded(true)
-  }
+  const handleMapLoaded = (map) => {
+    setMapApiLoaded(true);
+  };
 
-  console.log(centerLatLngMap, "centerLatLngMap available")
+  console.log(centerLatLngMap, "centerLatLngMap available");
 
   return (
     <>
@@ -385,7 +385,7 @@ export default function MarkerInfoWindow({
           // bootstrapURLKeys={{ key: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY }}
           onChildClick={onChildClickCallback}
           onChange={onChangeCallback}
-          onGoogleApiLoaded={({map}) => handleMapLoaded(map)}
+          onGoogleApiLoaded={({ map }) => handleMapLoaded(map)}
         >
           {/* {singleData && (
               <Marker key={singleData.objectID} lat={singleData._geoloc.lat} lng={singleData._geoloc.lng} show={singleData.show} place={singleData}/>
@@ -394,22 +394,25 @@ export default function MarkerInfoWindow({
               // <Marker key={place.id} lat={place.geometry.location.lat} lng={place.geometry.location.lng} show={place.show} place={place}/>
               <Marker key={place.objectID} lat={place._geoloc.lat} lng={place._geoloc.lng} show={place.show} place={place}/>
             ))} */}
-          { places?.length != 0 ? renderMarkers() : '' }
+          {places?.length != 0 ? renderMarkers() : ""}
         </GoogleMap>
-      ) : ''}
-      { isParentLoading ? (
+      ) : (
+        ""
+      )}
+      {isParentLoading ? (
         <div className="absolute top-0 left-0 w-full h-full bg-black opacity-75">
           <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-2xl font-bold text-white">
             {"Loading Map..."}
           </div>
         </div>
-        ): ( places?.length == 0 ? (
-            <div className="absolute top-0 left-0 w-full h-full bg-black opacity-75">
-              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-2xl font-bold text-white">
-                {"No data"}
-              </div>
-            </div>
-          ) : ''
+      ) : places?.length == 0 ? (
+        <div className="absolute top-0 left-0 w-full h-full bg-black opacity-75">
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-2xl font-bold text-white">
+            {"No data"}
+          </div>
+        </div>
+      ) : (
+        ""
       )}
     </>
   );

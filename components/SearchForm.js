@@ -22,7 +22,11 @@ const cities = [
   { id: 14, name: "Regina, Saskatchewan", value: "regina" },
   { id: 15, name: "London, Ontario", value: "london" },
   { id: 16, name: "St. John's, Newfoundland and Labrador", value: "stjohns" },
-  { id: 17, name: "Charlottetown, Prince Edward Island", value: "charlottetown" },
+  {
+    id: 17,
+    name: "Charlottetown, Prince Edward Island",
+    value: "charlottetown",
+  },
   { id: 18, name: "Yellowknife, Northwest Territories", value: "yellowknife" },
   { id: 19, name: "Whitehorse, Yukon", value: "whitehorse" },
   { id: 20, name: "Iqaluit, Nunavut", value: "iqaluit" },
@@ -42,11 +46,13 @@ const SearchForm = () => {
     console.log(suggestions, "data suggestions");
 
     setSuggestions([]); //clear suggsetions when input value is empty
-    // const baseUrl = "http://localhost:3000";
-    const baseUrl = "https://buildify-site-generator.vercel.app";
-    const res = await fetch(`${baseUrl}/api/buildings/suggestion?paramsQuery=${value}`);
+    const baseUrl = "http://localhost:3000";
+    // const baseUrl = "https://buildify-site-generator.vercel.app";
+    const res = await fetch(
+      `${baseUrl}/api/buildings/suggestion?paramsQuery=${value}`
+    );
     const filtered = await res.json();
-    
+
     setSuggestions(filtered.results);
   };
 
@@ -58,8 +64,7 @@ const SearchForm = () => {
   const handleSuggestionsClick = (data) => {
     setValueInput(data.name);
     setSuggestions([]);
-  }
-
+  };
 
   const clicked = (params) => {
     if (valueInput === "") {

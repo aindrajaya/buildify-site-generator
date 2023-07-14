@@ -37,7 +37,7 @@ const SearchList = ({ buildings, isLoading }) => {
    *  startPrice
    *  amenities
    */
-  const [sortType, setSortType] = useState('Featured');
+  const [sortType, setSortType] = useState("Featured");
 
   const [dropdownNewListingOpen, setDropdownNewListingOpen] = useState(false);
   const toggleDropdownNewListing = () => {
@@ -59,14 +59,18 @@ const SearchList = ({ buildings, isLoading }) => {
   const sortResults = (results, sortType) => {
     let sorted = [...results];
     switch (sortType) {
-      case 'Featured':
-        sorted.sort((a) => (a.sellingStatus === 'Selling Now' ? -1 : 1));
+      case "Featured":
+        sorted.sort((a) => (a.sellingStatus === "Selling Now" ? -1 : 1));
         break;
-      case 'Price (High - Low)':
-        sorted.sort((a, b) => { return b.startPrice - a.startPrice });
+      case "Price (High - Low)":
+        sorted.sort((a, b) => {
+          return b.startPrice - a.startPrice;
+        });
         break;
-      case 'Price (Low - High)':
-        sorted.sort((a, b) => { return a.startPrice - b.startPrice });
+      case "Price (Low - High)":
+        sorted.sort((a, b) => {
+          return a.startPrice - b.startPrice;
+        });
         break;
     }
     return sorted;
@@ -74,149 +78,149 @@ const SearchList = ({ buildings, isLoading }) => {
 
   const sortedResults = sortResults(results, sortType);
 
-  console.log(results, "results to check data")
+  console.log(results, "results to check data");
 
   return (
     <div>
-      {
-        (isLoading) ? (
+      {isLoading ? (
+        <div className="flex flex-col lg:flex-row justify-between items-center gap-8 py-4 lg:py-8 px-4">
+          <CardSkeletonLine />
+        </div>
+      ) : total !== 0 && results ? (
+        <>
           <div className="flex flex-col lg:flex-row justify-between items-center gap-8 py-4 lg:py-8 px-4">
-              <CardSkeletonLine />
-          </div>
-        ) : (total !== 0 && results ? (
-            <>
-              <div className="flex flex-col lg:flex-row justify-between items-center gap-8 py-4 lg:py-8 px-4">
-                <div className="flex flex-col">
-                  <h3 className="text-black font-bold text-2xl">
-                    {results[0].region + `, ` + results[0].state}{" "}
-                  </h3>
-                  <p className="text-black text-lg">{total} search results</p>
-                </div>
-                <div className="relative">
-                  <button
-                    id="dropdownNavbarLink"
-                    data-dropdown-toggle="dropdownNavbar"
-                    className="md:px-6 md:py-3 rounded-lg border-solid border-2 border-gray-200 flex items-center justify-between w-full text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent"
-                    onClick={toggleDropdownNewListing}
-                    aria-expanded={toggleDropdownNewListing ? "true" : "false"}
+            <div className="flex flex-col">
+              <h3 className="text-black font-bold text-2xl">
+                {results[0].region + `, ` + results[0].state}{" "}
+              </h3>
+              <p className="text-black text-lg">{total} search results</p>
+            </div>
+            <div className="relative">
+              <button
+                id="dropdownNavbarLink"
+                data-dropdown-toggle="dropdownNavbar"
+                className="md:px-6 md:py-3 rounded-lg border-solid border-2 border-gray-200 flex items-center justify-between w-full text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent"
+                onClick={toggleDropdownNewListing}
+                aria-expanded={toggleDropdownNewListing ? "true" : "false"}
+              >
+                New Listing{" "}
+                <svg
+                  className={`w-5 h-5 ml-1 transition-transform duration-300 transform ${
+                    dropdownNewListingOpen ? "rotate-180" : ""
+                  }`}
+                  aria-hidden="true"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fillRule="evenodd"
+                    d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                    clipRule="evenodd"
+                  ></path>
+                </svg>
+              </button>
+              {dropdownNewListingOpen && (
+                <div
+                  id="dropdownNavbar"
+                  className="z-10 absolute mt-2 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600"
+                >
+                  <ul
+                    className="py-2 text-sm text-gray-700 dark:text-gray-400"
+                    aria-labelledby="dropdownNavbarLink"
                   >
-                    New Listing{" "}
-                    <svg
-                      className={`w-5 h-5 ml-1 transition-transform duration-300 transform ${
-                        dropdownNewListingOpen ? "rotate-180" : ""
-                      }`}
-                      aria-hidden="true"
-                      fill="currentColor"
-                      viewBox="0 0 20 20"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                        clipRule="evenodd"
-                      ></path>
-                    </svg>
-                  </button>
-                  {dropdownNewListingOpen && (
-                    <div
-                      id="dropdownNavbar"
-                      className="z-10 absolute mt-2 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600"
-                    >
-                      <ul
-                        className="py-2 text-sm text-gray-700 dark:text-gray-400"
-                        aria-labelledby="dropdownNavbarLink"
+                    <li>
+                      <button
+                        onClick={() => setSortType("Featured")}
+                        className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
                       >
-                        <li>
-                          <button
-                            onClick={() => setSortType('Featured')}
-                            className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
-                          >
-                            Featured
-                          </button>
-                        </li>
-                        <li>
-                          <button
-                            onClick={() => setSortType('Price (High - Low)')}
-                            className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
-                          >
-                            Price (High - Low)
-                          </button>
-                        </li>
-                        <li>
-                          <button
-                            onClick={() => setSortType('Price (Low - High)')}
-                            className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
-                          >
-                            Price (Low - High)
-                          </button>
-                        </li>
-                      </ul>
-                    </div>
-                  )}
+                        Featured
+                      </button>
+                    </li>
+                    <li>
+                      <button
+                        onClick={() => setSortType("Price (High - Low)")}
+                        className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                      >
+                        Price (High - Low)
+                      </button>
+                    </li>
+                    <li>
+                      <button
+                        onClick={() => setSortType("Price (Low - High)")}
+                        className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
+                      >
+                        Price (Low - High)
+                      </button>
+                    </li>
+                  </ul>
                 </div>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-3 3xl:grid-cols-4 gap-4 px-8">
-                {sortedResults.map((result) => (
-                  <div key={result.objectID}>
-                    {result.objectID &&
-                    result.coverPhoto &&
-                    result.coverPhoto.url &&
-                    result.name &&
-                    result.geographicAddress &&
-                    result.startPrice !== undefined ? (
-                      <Link href={`/pages/listings/${result.objectID}`}>
-                        <div className="w-auto h-56 overflow-hidden rounded-2xl">
-                          
-                          <div className="relative w-full h-full">
-                            <div className="z-10 mt-4 ml-4 px-3 py-2 bg-white rounded justify-center items-center gap-2 inline-flex absolute top-0 left-0">
-                              <Image className="z-10 w-[10px]" src={Dots} alt="dots"/>
-                              <div className="z-10 text-gray-400 text-xs font-medium leading-none">
-                                {result?.sellingStatus}
-                              </div>
-                            </div>
-                            <Image
-                              src={result?.coverPhoto.url}
-                              alt="Map"
-                              layout="fill"
-                              objectFit="cover"
-                              className="rounded-2xl"
-                            />
-                            <div className="absolute inset-0 rounded-2xl bg-black opacity-20 transition-opacity duration-300 hover:opacity-5" />
+              )}
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-3 3xl:grid-cols-4 gap-4 px-8 z-10">
+            {sortedResults.map((result) => (
+              <div key={result.objectID}>
+                {result.objectID &&
+                result.coverPhoto &&
+                result.coverPhoto.url &&
+                result.name &&
+                result.geographicAddress &&
+                result.startPrice !== undefined ? (
+                  <Link href={`/pages/listings/${result.objectID}`}>
+                    <div className="w-auto h-56 overflow-hidden rounded-2xl">
+                      <div className="relative w-full h-full">
+                        <div className="z-[5] mt-4 ml-4 px-3 py-2 bg-white rounded justify-center items-center gap-2 inline-flex relative">
+                          <Image
+                            className="z-10 w-[10px]"
+                            src={Dots}
+                            alt="dots"
+                          />
+                          <div className="z-10 text-gray-400 text-xs font-medium leading-none">
+                            {result?.sellingStatus}
                           </div>
                         </div>
+                        <Image
+                          src={result?.coverPhoto.url}
+                          alt="Map"
+                          layout="fill"
+                          objectFit="cover"
+                          className="rounded-2xl"
+                        />
+                        <div className="absolute inset-0 rounded-2xl bg-black opacity-20 transition-opacity duration-300 hover:opacity-5" />
+                      </div>
+                    </div>
 
-                        <div className="mb-6 mt-4">
-                          <h4 className="text-black font-medium text-xl">
-                            {result?.name}
-                          </h4>
-                          <p className="text-gray-500 text-lg my-1">
-                            {result?.geographicAddress}
-                          </p>
-                          <p className="text-gray-500 text-lg my-1">
-                            Start From:{" "}
-                            <span className="text-black">
-                              {formatToUSD(result?.startPrice || 0)}
-                            </span>
-                          </p>
-                        </div>
-                      </Link>
-                    ) : (
-                      <Spinner />
-                    )}
-                  </div>
-                ))}
+                    <div className="mb-6 mt-4">
+                      <h4 className="text-black font-medium text-xl">
+                        {result?.name}
+                      </h4>
+                      <p className="text-gray-500 text-lg my-1">
+                        {result?.geographicAddress}
+                      </p>
+                      <p className="text-gray-500 text-lg my-1">
+                        Start From:{" "}
+                        <span className="text-black">
+                          {formatToUSD(result?.startPrice || 0)}
+                        </span>
+                      </p>
+                    </div>
+                  </Link>
+                ) : (
+                  <Spinner />
+                )}
               </div>
-            </>
-          ) : (
-            <div className="flex flex-col lg:flex-row justify-between items-center gap-8 py-4 lg:py-8 px-4">
-              <div className="flex flex-col">
-                  <h3 className="text-black font-bold text-2xl">No Data</h3>
-                  <p className="text-black text-lg">{total} search results</p>
-                </div>
-            </div>
-          )
-        )
-      }
+            ))}
+          </div>
+        </>
+      ) : (
+        <div className="flex flex-col lg:flex-row justify-between items-center gap-8 py-4 lg:py-8 px-4">
+          <div className="flex flex-col">
+            <h3 className="text-black font-bold text-2xl">No Data</h3>
+            <p className="text-black text-lg">{total} search results</p>
+          </div>
+        </div>
+      )}
 
       <div className="flex flex-col justify-between">
         <div className="flex-grow">
@@ -309,7 +313,7 @@ const SearchList = ({ buildings, isLoading }) => {
             </ul>
           </nav>
         </div>
-        <div className="w-full max-w-full bg-blue-600">
+        <div className="w-full max-w-full bg-blue-600 sticky bottom-0">
           <div className="border border-zinc-400 flex flex-col md:flex-row justify-between items-start gap-6 p-4 md:p-8">
             <div className="w-full md:w-[442px] flex flex-col justify-start items-start gap-2">
               <div className="w-full md:w-[100%] flex justify-start items-center gap-2">

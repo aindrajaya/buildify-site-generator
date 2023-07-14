@@ -43,7 +43,7 @@ const Navbar = () => {
   }, []);
 
   return (
-    <nav className="bg-[#236BFE] border-gray-200 dark:bg-gray-900 w-[100%] z-10">
+    <nav className="bg-[#236BFE] border-gray-200 dark:bg-gray-900 w-[100%] z-[9999]">
       <div className=" flex flex-wrap items-center justify-between mx-4 p-4">
         <Link href="/" className="flex items-center">
           <img
