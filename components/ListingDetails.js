@@ -417,7 +417,7 @@ const ListingDetails = ({ data, singleData }) => {
               <div className="text-zinc-700 text-base font-medium leading-normal">
                 Extended Deposit Structure
               </div>
-              {dataFromServer.paymentStructures.slice(0,1).map((item,idx) => (
+              {dataFromServer.paymentStructures.slice(0).map((item,idx) => (
                 <div key={idx} className="text-zinc-500 text-base font-normal leading-normal">
                   {item.milestones.map((list, idx) => (
                     <div key={idx}>
