@@ -417,7 +417,7 @@ const ListingDetails = ({ data, singleData }) => {
               <div className="text-zinc-700 text-base font-medium leading-normal">
                 Extended Deposit Structure
               </div>
-              {dataFromServer.paymentStructures.slice(0).map((item,idx) => (
+              {dataFromServer.paymentStructures?.slice(0,1).map((item,idx) => (
                 <div key={idx} className="text-zinc-500 text-base font-normal leading-normal">
                   {item.milestones.map((list, idx) => (
                     <div key={idx}>
@@ -514,7 +514,7 @@ const ListingDetails = ({ data, singleData }) => {
               </div>
             </div>
           </div>
-          {dataFromServer.floorPlans?.slice(3).map((item, idx) => (
+          {dataFromServer.floorPlans?.slice(0,3).map((item, idx) => (
             <>
               <div className="self-stretch py-6 pl-4 md:py-8 border border-gray-200 justify-start items-center gap-6 sm:flex-row inline-flex">
               <div className="w-16 h-16 md:w-24 md:h-24 bg-black bg-opacity-5 rounded-lg"></div>
