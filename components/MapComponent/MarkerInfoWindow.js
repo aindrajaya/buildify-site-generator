@@ -91,7 +91,7 @@ const InfoWindow = ({ place, mapDimensions }) => {
     backgroundColor: "white",
     fontSize: 14,
     zIndex: 9999,
-    maxWidth: mapDimensions.width - 20,
+    // maxWidth: mapDimensions.width - 20,
   };
 
   return (
@@ -178,7 +178,7 @@ InfoWindow.propTypes = {
 };
 
 // Marker Component
-const Marker = ({ place, mapDimensions }) => {
+export const Marker = ({ place, mapDimensions }) => {
   const [isHovered, setIsHovered] = useState(false);
 
   const markerStyle = {
@@ -245,7 +245,7 @@ export default function MarkerInfoWindow({
   setMapApiLoaded,
   isParentLoading
 }) {
-  // console.log(showToMap, "data dari search result di market info window");
+  // console.log(setInsideBoundingBox, centerLatLngMap, "data dari search result di market info window");
   const [places, setPlaces] = React.useState([]);
   // console.log(places, "update data");
   const [mapDimensions, setMapDimensions] = useState({ width: 0, height: 0 });
@@ -279,7 +279,7 @@ export default function MarkerInfoWindow({
   React.useEffect(() => {
     if (!singleData) {
       const updateData =
-        showToMap && showToMap.map((get) => ({ ...get, show: false }));
+        showToMap.length !== 0 && showToMap?.map((get) => ({ ...get, show: false }));
       setPlaces(updateData);
     } else {
       const updateData = singleData ? { ...singleData, show: false } : null;
@@ -328,8 +328,8 @@ export default function MarkerInfoWindow({
       return places.map((place) => (
         <Marker
           key={place.objectID}
-          lat={place._geoloc.lat}
-          lng={place._geoloc.lng}
+          lat={place._geoloc?.lat}
+          lng={place._geoloc?.lng}
           show={place.show}
           place={place}
           mapDimensions={mapDimensions}
@@ -373,7 +373,7 @@ export default function MarkerInfoWindow({
     setMapApiLoaded(true)
   }
 
-  console.log(centerLatLngMap, "centerLatLngMap available")
+  console.log(showToMap, "singledata yang terkirim")
 
   return (
     <>
@@ -401,9 +401,9 @@ export default function MarkerInfoWindow({
         <div className="absolute top-0 left-0 w-full h-full bg-black opacity-75">
           <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-2xl font-bold text-white">
             {"Loading Map..."}
-          </div>
+          </div>  
         </div>
-        ): ( places?.length == 0 ? (
+        ): ( places?.length == 0? (
             <div className="absolute top-0 left-0 w-full h-full bg-black opacity-75">
               <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-2xl font-bold text-white">
                 {"No data"}
