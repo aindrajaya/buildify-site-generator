@@ -168,9 +168,9 @@ const SearchList = ({ buildings, isLoading }) => {
                         <div className="w-auto h-56 overflow-hidden rounded-2xl">
                           
                           <div className="relative w-full h-full">
-                            <div className="z-10 mt-4 ml-4 px-3 py-2 bg-white rounded justify-center items-center gap-2 inline-flex absolute top-0 left-0">
-                              <Image className="z-10 w-[10px]" src={Dots} alt="dots"/>
-                              <div className="z-10 text-gray-400 text-xs font-medium leading-none">
+                            <div className="z-[5] mt-4 ml-4 px-3 py-2 bg-white rounded justify-center items-center gap-2 inline-flex absolute top-0 left-0">
+                              <Image className="z-[5] w-[10px]" src={Dots} alt="dots"/>
+                              <div className="z-[5] text-gray-400 text-xs font-medium leading-none">
                                 {result?.sellingStatus}
                               </div>
                             </div>
