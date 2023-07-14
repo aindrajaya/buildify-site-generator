@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { Fragment, useEffect, useState } from "react";
 import RequestAccess from "./Modal/RequestAcces";
 import ConfirmationDialog from "./Modal/ConfirmationDialog";
 import UnitName from "./Modal/UnitName";
@@ -30,6 +30,7 @@ import CardSlider from "./CardSlider";
 import SingleMap from "./MapComponent/SingleMapWithMarker";
 import DetailImageSlider from "./DetailImageSlider";
 import { formatToUSD } from "../utils/converter";
+import ModalWithArrow from "./Modal/ModalWithArrow"
 
 const cardDataFeatured = [
   { id: 1, imageSrc: Featured1 },
@@ -55,7 +56,10 @@ const ListingDetails = ({ data, singleData }) => {
   // const baseUrl = "http://localhost:3000";
   const baseUrl = "https://buildify-site-generator.vercel.app"
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isModalFloorImageOpen, setIsModalFloorImageOpen] = useState(false);
+  const [selectedFloorPlan, setSelectedFloorPlan] = useState(null)
   const [isLoading, setIsLoading] = useState(false);
+  const [isSeeMore, setIsSeeMore] = useState(false);
   const [dataFromServer, setDataFromServer] = useState([])
   // const [dataFromServer, setDataFromServer] = useState([{
   //   region: "",
@@ -122,6 +126,19 @@ const ListingDetails = ({ data, singleData }) => {
   const closeModal = () => {
     setIsModalOpen(false);
   };
+
+  const closeFloorPlanModal = () => {
+    setIsModalFloorImageOpen(false);
+  };
+
+  const handleSeeMoreClick = () => {
+    setIsSeeMore(!isSeeMore);
+  };
+
+  const openFloorPlanModal = (item) => {
+    setSelectedFloorPlan(item)
+    setIsModalFloorImageOpen(true)
+  }
 
   return (
     <div className="max-w-full mx-auto p-4 md:p-8 flex flex-col justify-start items-start">
@@ -469,7 +486,7 @@ const ListingDetails = ({ data, singleData }) => {
 
         <div className="self-stretch p-0 flex-col justify-start items-start flex relative">
           {/* The blur layer */}
-          <div className="absolute inset-0 bg-white bg-opacity-30 backdrop-filter backdrop-blur-md"></div>
+          {/* <div className="absolute inset-0 bg-white bg-opacity-30 backdrop-filter backdrop-blur-md"></div> */}
 
           <div className="self-stretch pb-2 flex flex-wrap">
             <div className="p-0 border border-gray-200 justify-start items-start flex mb-4 sm:mb-0">
@@ -515,10 +532,24 @@ const ListingDetails = ({ data, singleData }) => {
               </div>
             </div>
           </div>
-          {dataFromServer.floorPlans?.slice(0,3).map((item, idx) => (
-            <>
+          {(isSeeMore ? dataFromServer.floorPlans?.slice(0,10) || [] : dataFromServer.floorPlans?.slice(0,3) || []).map((item, idx) => (
+            <Fragment key={idx}>
               <div className="self-stretch py-6 pl-4 md:py-8 border border-gray-200 justify-start items-center gap-6 sm:flex-row inline-flex">
-              <div className="w-16 h-16 md:w-24 md:h-24 bg-black bg-opacity-5 rounded-lg"></div>
+              {/* Image Floorplans */}
+              <div className="w-16 h-12 md:w-24 md:h-24 bg-black bg-opacity-5 rounded-lg">
+                <Image 
+                  src={item.image.url || "https://via.placeholder.com/100x100"}
+                  width={256}
+                  height={188}
+                  alt="floorplans"
+                  onClick={(() => openFloorPlanModal(item))}
+                  style={{
+                    objectFit: "contain",
+                    width: "100%",
+                    height: "100%"
+                  }}
+                />
+              </div>
               <div className="flex-grow flex-shrink-0 p-0 flex-col justify-start items-start gap-2 ml-0 sm:ml-4">
                 <div className="self-stretch h-8 p-0 flex-col justify-start items-start gap-2 flex">
                   <div className="self-stretch text-zinc-700 text-lg md:text-xl font-medium leading-normal">
@@ -552,11 +583,12 @@ const ListingDetails = ({ data, singleData }) => {
               <div className="w-4 h-4 md:w-6 md:h-6 relative">
                 <div className="w-4 h-4 left-0 top-0 absolute"></div>
               </div>
+              <ModalWithArrow isOpen={isModalFloorImageOpen} onClose={closeFloorPlanModal} data={selectedFloorPlan}/>
             </div>
-            </>
+            </Fragment>
           ))}
           {/* Button Register to View, will call modal */}
-          <button
+          {/* <button
             onClick={setIsModalOpen}
             className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
           >
@@ -565,19 +597,22 @@ const ListingDetails = ({ data, singleData }) => {
                 Register to View
               </div>
             </div>
-          </button>
+          </button> */}
         </div>
         <RequestAccess isOpen={isModalOpen} onClose={closeModal} />
+        
 
         {/* Trial Modal */}
         {/* <ConfirmationDialog isOpen={isModalOpen} onClose={closexModal} /> */}
         {/* <UnitName isOpen={isModalOpen} onClose={closeModal}  /> */}
         <div className="p-0 rounded-lg justify-start items-center gap-2 inline-flex">
-          <div className="text-blue-600 text-base md:text-lg font-medium leading-normal">
-            See More
-          </div>
+          <button onClick={handleSeeMoreClick} className="text-blue-600 text-base md:text-lg font-medium leading-normal">
+            {!isSeeMore ? "See More" : "Fewer again"}
+          </button>
         </div>
       </div>
+
+      {/* {isModalOpen && <ModalWithArrow close={() => setIsModalFloorImageOpen(false)}/>} */}
 
       {/* Lead */}
       <div className="self-stretch h-auto p-8 border-t border-gray-200 flex-col justify-start items-start flex">
