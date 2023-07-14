@@ -156,12 +156,12 @@ const ListingDetails = ({ data, singleData }) => {
         <div className="self-stretch px-8 md:px-4 lg:px-8 bg-white rounded-lg justify-start items-center gap-4 md:gap-2 lg:gap-8 flex">
           <Image
             className="w-full h-[360px] object-cover rounded-lg"
-            src={dataFromServer.coverPhoto?.url}
-            // src={`${
-            //   isLoading
-            //     ? "https://via.placeholder.com/668x360"
-            //     : dataFromServer.coverPhoto?.url
-            // }`}
+            // src={dataFromServer.coverPhoto?.url}
+            src={`${
+              isLoading
+                ? "https://via.placeholder.com/668x360"
+                : dataFromServer.coverPhoto?.url || "https://via.placeholder.com/668x360"
+            }`}
             alt="Placeholder"
             width={668}
             height={360}
