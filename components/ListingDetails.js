@@ -310,9 +310,9 @@ const ListingDetails = ({ data, singleData }) => {
               </div>
               <div className="self-stretch text-zinc-500 text-base font-normal leading-normal">
                 {isLoading ? (
-                  <CardSkeletonSingle />
+                  <CardSkeletonSingle />  
                 ) : (
-                  dataFromServer.parkingCost || "0"
+                  "$ "+dataFromServer.parkingCost || "0"
                 )}
               </div>
             </div>
@@ -417,17 +417,17 @@ const ListingDetails = ({ data, singleData }) => {
               <div className="text-zinc-700 text-base font-medium leading-normal">
                 Extended Deposit Structure
               </div>
-              <div className="text-zinc-500 text-base font-normal leading-normal">
-                $10,000 Bank Draft (with worksheet submission)
-                <br />
-                Balance of 5% in 30 days
-                <br />
-                5% on April 14, 2023
-                <br />
-                5% on April 15, 2024
-                <br />
-                5% on occupancy
-              </div>
+              {dataFromServer.paymentStructures.slice(0,1).map((item,idx) => (
+                <div key={idx} className="text-zinc-500 text-base font-normal leading-normal">
+                  {item.milestones.map((list, idx) => (
+                    <div key={idx}>
+                      {list.text}
+                      <br />
+                    </div>
+                  ))}
+                </div>
+              ))}
+              
             </div>
             {/* Second Column */}
             <div className="flex-col justify-start items-start gap-2">
@@ -439,15 +439,19 @@ const ListingDetails = ({ data, singleData }) => {
                   Parking:{" "}
                 </span>
                 <span className="text-zinc-500 text-base font-normal leading-normal">
-                  $68,000 60,000*Currently available for suites 600 sf and
-                  larger. Other suites will be waitlisted
+                  {/* $68,000 60,000*Currently available for suites 600 sf and
+                  larger. Other suites will be waitlisted */}
+                  ${dataFromServer.parkingCost}
+                    <br/>
+                   {dataFromServer.parkingRestriction}
                   <br />
                 </span>
+                <br />
                 <span className="text-zinc-700 text-base font-normal leading-normal">
                   Locker:{" "}
                 </span>
                 <span className="text-zinc-500 text-base font-normal leading-normal">
-                  $6,000
+                  ${dataFromServer.storageCost}
                 </span>
               </div>
             </div>
@@ -510,120 +514,46 @@ const ListingDetails = ({ data, singleData }) => {
               </div>
             </div>
           </div>
-          {/* Item 1 */}
-          <div className="self-stretch py-6 pl-4 md:py-8 border border-gray-200 justify-start items-center gap-6 sm:flex-row inline-flex">
-            <div className="w-16 h-16 md:w-24 md:h-24 bg-black bg-opacity-5 rounded-lg"></div>
-            <div className="flex-grow flex-shrink-0 p-0 flex-col justify-start items-start gap-2 ml-0 sm:ml-4">
-              <div className="self-stretch h-8 p-0 flex-col justify-start items-start gap-2 flex">
-                <div className="self-stretch text-zinc-700 text-lg md:text-xl font-medium leading-normal">
-                  Add Unit Name Here
-                </div>
-                <div className="self-stretch p-0 justify-start items-center gap-2 inline-flex mb-4">
-                  <div className="p-0 justify-start items-center gap-2 flex">
-                    <div className="w-3 h-3 left-1.33 top-1.33 absolute"></div>
-                    <div className="text-zinc-500 text-base md:text-lg font-normal leading-tight">
-                      2 bath
-                    </div>
+          {dataFromServer.floorPlans?.slice(0, 3).map((item, idx) => (
+            <>
+              <div className="self-stretch py-6 pl-4 md:py-8 border border-gray-200 justify-start items-center gap-6 sm:flex-row inline-flex">
+              <div className="w-16 h-16 md:w-24 md:h-24 bg-black bg-opacity-5 rounded-lg"></div>
+              <div className="flex-grow flex-shrink-0 p-0 flex-col justify-start items-start gap-2 ml-0 sm:ml-4">
+                <div className="self-stretch h-8 p-0 flex-col justify-start items-start gap-2 flex">
+                  <div className="self-stretch text-zinc-700 text-lg md:text-xl font-medium leading-normal">
+                    Unit Name: {item.name}
                   </div>
-                  <div className="p-0 justify-start items-center gap-2 flex">
-                    <div className="w-4 h-4 relative"></div>
-                    <div className="text-zinc-500 text-base md:text-lg font-normal leading-tight">
-                      2 beds
+                  <div className="self-stretch p-0 justify-start items-center gap-2 inline-flex mb-4">
+                    <div className="p-0 justify-start items-center gap-2 flex">
+                      <div className="w-3 h-3 left-1.33 top-1.33 absolute"></div>
+                      <div className="text-zinc-500 text-base md:text-lg font-normal leading-tight">
+                        {item.numberOfBathrooms} bath
+                      </div>
                     </div>
-                  </div>
-                  <div className="p-0 justify-start items-center gap-2 flex">
-                    <div className="w-4 h-4 relative"></div>
-                    <div className="text-zinc-500 text-base md:text-lg font-normal leading-tight">
-                      2,200 sq.ft.
+                    <div className="p-0 justify-start items-center gap-2 flex">
+                      <div className="w-4 h-4 relative"></div>
+                      <div className="text-zinc-500 text-base md:text-lg font-normal leading-tight">
+                        {item.numberOfBedrooms} beds
+                      </div>
                     </div>
-                  </div>
-                </div>
-              </div>
-              <div className="w-40 mt-8 md:w-72 text-zinc-700 text-lg md:text-xl font-medium leading-normal">
-                $350,000
-              </div>
-            </div>
-            <div className="w-4 h-4 md:w-6 md:h-6 relative">
-              <div className="w-4 h-4 left-0 top-0 absolute"></div>
-            </div>
-          </div>
-
-          {/* Item 2 */}
-          <div className="self-stretch py-6 pl-4 md:py-8 border border-gray-200 justify-start items-center gap-6 sm:flex-row inline-flex">
-            <div className="w-16 h-16 md:w-24 md:h-24 bg-black bg-opacity-5 rounded-lg"></div>
-            <div className="flex-grow flex-shrink-0 p-0 flex-col justify-start items-start gap-2 ml-0 sm:ml-4">
-              <div className="self-stretch h-8 p-0 flex-col justify-start items-start gap-2 flex">
-                <div className="self-stretch text-zinc-700 text-lg md:text-xl font-medium leading-normal">
-                  Add Unit Name Here
-                </div>
-                <div className="self-stretch p-0 justify-start items-center gap-2 inline-flex">
-                  <div className="p-0 justify-start items-center gap-2 flex">
-                    <div className="w-3 h-3 left-1.33 top-1.33 absolute"></div>
-                    <div className="text-zinc-500 text-base md:text-lg font-normal leading-tight">
-                      2 bath
-                    </div>
-                  </div>
-                  <div className="p-0 justify-start items-center gap-2 flex">
-                    <div className="w-4 h-4 relative"></div>
-                    <div className="text-zinc-500 text-base md:text-lg font-normal leading-tight">
-                      2 beds
-                    </div>
-                  </div>
-                  <div className="p-0 justify-start items-center gap-2 flex">
-                    <div className="w-4 h-4 relative"></div>
-                    <div className="text-zinc-500 text-base md:text-lg font-normal leading-tight">
-                      2,200 sq.ft.
+                    <div className="p-0 justify-start items-center gap-2 flex">
+                      <div className="w-4 h-4 relative"></div>
+                      <div className="text-zinc-500 text-base md:text-lg font-normal leading-tight">
+                        {item.squareFeet} sq.ft.
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-              <div className="w-40 mt-8 md:w-72 text-zinc-700 text-lg md:text-xl font-medium leading-normal">
-                $350,000
-              </div>
-            </div>
-            <div className="w-4 h-4 md:w-6 md:h-6 relative">
-              <div className="w-4 h-4 left-0 top-0 absolute"></div>
-            </div>
-          </div>
-
-          {/* Item 3 */}
-          <div className="self-stretch py-6 pl-4 md:py-8 border border-gray-200 justify-start items-center gap-6 sm:flex-row inline-flex">
-            <div className="w-16 h-16 md:w-24 md:h-24 bg-black bg-opacity-5 rounded-lg"></div>
-            <div className="flex-grow flex-shrink-0 p-0 flex-col justify-start items-start gap-2 ml-0 sm:ml-4">
-              <div className="self-stretch h-8 p-0 flex-col justify-start items-start gap-2 flex">
-                <div className="self-stretch text-zinc-700 text-lg md:text-xl font-medium leading-normal">
-                  Add Unit Name Here
-                </div>
-                <div className="self-stretch p-0 justify-start items-center gap-2 inline-flex">
-                  <div className="p-0 justify-start items-center gap-2 flex">
-                    <div className="w-3 h-3 left-1.33 top-1.33 absolute"></div>
-                    <div className="text-zinc-500 text-base md:text-lg font-normal leading-tight">
-                      2 bath
-                    </div>
-                  </div>
-                  <div className="p-0 justify-start items-center gap-2 flex">
-                    <div className="w-4 h-4 relative"></div>
-                    <div className="text-zinc-500 text-base md:text-lg font-normal leading-tight">
-                      2 beds
-                    </div>
-                  </div>
-                  <div className="p-0 justify-start items-center gap-2 flex">
-                    <div className="w-4 h-4 relative"></div>
-                    <div className="text-zinc-500 text-base md:text-lg font-normal leading-tight">
-                      2,200 sq.ft.
-                    </div>
-                  </div>
+                <div className="w-40 mt-8 md:w-72 text-zinc-700 text-lg md:text-xl font-medium leading-normal">
+                  ${item.startPrice}
                 </div>
               </div>
-              <div className="w-40 mt-8 md:w-72 text-zinc-700 text-lg md:text-xl font-medium leading-normal">
-                $350,000
+              <div className="w-4 h-4 md:w-6 md:h-6 relative">
+                <div className="w-4 h-4 left-0 top-0 absolute"></div>
               </div>
             </div>
-            <div className="w-4 h-4 md:w-6 md:h-6 relative">
-              <div className="w-4 h-4 left-0 top-0 absolute"></div>
-            </div>
-          </div>
-
+            </>
+          ))}
           {/* Button Register to View, will call modal */}
           <button
             onClick={setIsModalOpen}
@@ -696,7 +626,7 @@ const ListingDetails = ({ data, singleData }) => {
           <div className="w-48 sm:w-64 h-40 sm:h-48 p-2 sm:p-4 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 absolute flex-col justify-center items-center gap-2">
             <div className="px-4 py-2 bg-white rounded-lg shadow flex-col justify-center items-center gap-2">
               <div className="text-center text-gray-800 text-lg sm:text-xl font-normal leading-normal">
-                1245 E Ave Oakland
+                {dataFromServer.geographicAddress}
               </div>
             </div>
             {/* <div className="w-16 sm:w-24 h-16 sm:h-24 relative">
