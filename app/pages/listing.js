@@ -6,6 +6,7 @@ import FilterComponent from "../../components/FilterComponent";
 import Listing from "../../components/Listing";
 import Map from "../../public/assets/images/map.png";
 import MarkerInfoWindow from "@/components/MapComponent/MarkerInfoWindow";
+import SingleMap from "@/components/MapComponent/SingleMapWithMarker";
 
 function ListingPage({ id }) {
   /**
@@ -16,9 +17,10 @@ function ListingPage({ id }) {
 
   console.log(id, "data from listing page");
   let dataIdNew = id;
-  // const baseUrl = "http://localhost:3000";
-  const baseUrl = "https://buildify-site-generator.vercel.app"
+  const baseUrl = "http://localhost:3000";
+  // const baseUrl = "https://buildify-site-generator.vercel.app"
   const [isLoading, setIsLoading] = useState(false);
+  const [centerLatLngMap, setCenterLatLngMap] = useState([]);
   const [dataFromServer, setDataFromServer] = useState({
     region: "",
     name: "",
@@ -58,6 +60,12 @@ function ListingPage({ id }) {
     fetchData();
   }, [dataIdNew]);
 
+  useEffect(() => {
+    setCenterLatLngMap([dataFromServer._geoloc?.lat, dataFromServer._geoloc?.lng]);
+  }, [dataFromServer._geoloc?.lat, dataFromServer._geoloc?.lng])
+
+  const dataToArray = [dataFromServer]
+
   return (
     <div className="bg-white flex flex-col">
       <div className="sticky top-0 z-10">
@@ -71,9 +79,13 @@ function ListingPage({ id }) {
         <div className="relative w-full lg:w-1/2">
           <div className="sticky top-16 overflow-hidden h-[100vh]">
             {/* <Image className="w-full object-cover" src={Map} alt="Map" /> */}
-            <MarkerInfoWindow
+            {/* <MarkerInfoWindow
               showToMap={dataFromServer || []}
               singleData={dataFromServer}
+            /> */}
+            <SingleMap 
+              place={dataToArray || []}
+              centerLatLngMap={centerLatLngMap}
             />
           </div>
         </div>
