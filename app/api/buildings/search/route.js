@@ -9,6 +9,9 @@ export async function GET(req, res) {
   const insideBoundingBox = (query.insideBoundingBox && query.insideBoundingBox !== "") 
     ? `insideBoundingBox=${query.insideBoundingBox}` 
     : "";
+
+  const page = parseInt(query.page || 1); // Add this
+  const perPage = parseInt(query.perPage || 20); // And this
   
   const retrieveAttributes = [
     'objectID',
