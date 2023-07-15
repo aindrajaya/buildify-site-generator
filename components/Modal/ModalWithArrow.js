@@ -2,7 +2,6 @@ import React, {useEffect, useRef} from 'react'
 import Image from "next/image";
 
 const ModalWithArrow = ({ isOpen, onClose, data }) => {
-  console.log(data, "data modal with arrow")
   const modalRef = useRef();
 
   useEffect(() => {
