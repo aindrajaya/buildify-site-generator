@@ -91,6 +91,20 @@ const ListingDetails = ({ data, singleData }) => {
   const dataToArray = [dataFromServer]
   const [featuredItems, setFeaturedItems] = useState();
   const [dropdownTypeOpen, setDropdownTypeOpen] = useState(false);
+  const [tab, setTab] = useState("forSale");
+
+  const getFloorPlans = () => {
+    switch (tab) {
+      case "forSale":
+        return dataFromServer.floorPlans?.filter(item => item.numberOfBedrooms >= 0 && item.startPrice > 0)
+      case "sold":
+        return dataFromServer.floorPlans?.filter(item => item.numberOfBedrooms >= 0 && item.startPrice === 0)
+      default:
+        return [];
+    }
+  }
+
+  const floorPlans = getFloorPlans();
 
   const getFeaturedData = async () => {
     try {
@@ -502,11 +516,21 @@ const ListingDetails = ({ data, singleData }) => {
 
           <div className="self-stretch pb-2 flex flex-wrap justify-between">
             <div className="justify-start items-start flex">
-              <div className="px-6 py-3 border-b border-blue-600 justify-start items-start gap-2.5 flex">
-                <div className="text-zinc-700 text-sm font-bold leading-tight">For Sale ({dataFromServer.floorPlans?.filter(item => item.numberOfBedrooms >= 0).length})</div>
+              <div 
+                className={`px-6 py-3 justify-start items-start gap-2.5 flex ${tab === 'forSale' ? 'border-b border-blue-600 text-zinc-700' : 'text-zinc-500'}`}
+                onClick={() => setTab("forSale")}
+              >
+                <div className="text-zinc-700 text-sm font-bold leading-tight">
+                  For Sale ({dataFromServer.floorPlans?.filter(item => item.numberOfBedrooms >= 0).length})
+                </div>
               </div>
-              <div className="px-6 py-3 border-b justify-start items-start gap-2.5 flex">
-                <div className="text-zinc-500 text-sm font-medium leading-tight">Already Sold</div>
+              <div 
+                className={`px-6 py-3 justify-start items-start gap-2.5 flex ${tab === 'sold' ? 'border-b border-blue-600 text-zinc-700' : 'text-zinc-500'}`}
+                onClick={() => setTab("sold")}
+              >
+                <div className="text-zinc-500 text-sm font-medium leading-tight">
+                  Already Sold ({dataFromServer.floorPlans?.filter(item => item.numberOfBedrooms >= 0 && item.startPrice === 0).length})
+                </div>
               </div>
             </div>
             <div ref={node} className="justify-end items-end gap-4 flex">
@@ -583,7 +607,7 @@ const ListingDetails = ({ data, singleData }) => {
           </div>
 
           <div className={`h-[450px] ${dataFromServer.floorPlans?.slice(0,3) ? 'overflow-y-auto' : ''}`}>
-            {(isSeeMore ? dataFromServer.floorPlans || [] : dataFromServer.floorPlans?.slice(0,3) || [])
+            {(isSeeMore ? floorPlans || [] : floorPlans?.slice(0,3) || [])
               .filter(item => (filter.beds !== null ? item.numberOfBedrooms === filter.beds : true) && (filter.baths !== null ? item.numberOfBathrooms === filter.baths : true))
               .map((item, idx) => (
               <Fragment key={idx}>
