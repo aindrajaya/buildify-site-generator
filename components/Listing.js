@@ -22,7 +22,7 @@ const Listing = ({ id, singleData }) => {
     <div>
       <ListingDetails data={id} singleData={singleData}/>
 
-      <nav aria-label="Page navigation example">
+      {/* <nav aria-label="Page navigation example">
         <ul className="flex justify-center items-center my-5">
           <li>
             <a
@@ -109,7 +109,7 @@ const Listing = ({ id, singleData }) => {
             </a>
           </li>
         </ul>
-      </nav>
+      </nav> */}
 
       <div className="w-full max-w-full bg-blue-600">
         <div className="border border-zinc-400 flex flex-col md:flex-row justify-between items-start gap-6 p-4 md:p-8">
