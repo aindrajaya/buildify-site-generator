@@ -13,10 +13,11 @@ import Canada from "../public/assets/images/canada.png";
 import TickSquare from "../public/assets/images/tick-square.png";
 import Sms from "../public/assets/images/sms.png";
 import Loc from "../public/assets/images/location.png";
-import Call from "../public/assets/images/call.png";
+import ArrowRightWhite from "../public/assets/icons/arrow-right-white.svg";
+import ArrowLeftWhite from "../public/assets/icons/arrow-left-white.svg";
+import ArrowLeft from "../public/assets/icons/arrowleft.svg";
 import Arrow1 from "../public/assets/images/arrow-down-form.png";
 import Arrow2 from "../public/assets/images/arrow-down.png";
-import ArrowLeft from "../public/assets/icons/arrowleft.svg";
 import Pen from "../public/assets/icons/pen.svg";
 import Featured1 from "../public/assets/images/featured1.png";
 import Featured2 from "../public/assets/images/featured2.png";
@@ -206,34 +207,7 @@ const ListingDetails = ({ data, singleData }) => {
             </div>
           </div>
         </div>
-        {/* <DetailImageSlider images={dataFromServer}/> */}
-        <div className="self-stretch px-8 md:px-4 lg:px-8 bg-white rounded-lg justify-start items-center gap-4 md:gap-2 lg:gap-8 flex">
-          <Image
-            className="w-full h-[360px] object-cover rounded-lg"
-            // src={dataFromServer.coverPhoto?.url}
-            src={`${
-              isLoading
-                ? "https://via.placeholder.com/668x360"
-                : dataFromServer.coverPhoto?.url || "https://via.placeholder.com/668x360"
-            }`}
-            alt="Placeholder"
-            width={668}
-            height={360}
-          />
-          {/* <div className="w-8 h-8 md:w-10 md:h-10 p-2 bg-black bg-opacity-40 rounded-lg justify-center items-center gap-2 flex">
-            <div className="w-4 h-4 md:w-6 md:h-6 relative">
-              <div className="w-4 h-4 left-0 top-0 absolute bg-white rounded-lg" />
-            </div>
-          </div>
-          <div className="p-2 bg-black bg-opacity-40 rounded-lg justify-center items-center gap-2 flex">
-            <div className="text-white text-base md:text-sm font-medium leading-tight">02/16</div>
-          </div>
-          <div className="w-8 h-8 md:w-10 md:h-10 p-2 bg-black bg-opacity-40 rounded-lg justify-center items-center gap-2 flex">
-            <div className="w-4 h-4 md:w-6 md:h-6 relative">
-              <div className="w-4 h-4 left-0 top-0 absolute bg-white rounded-lg" />
-            </div>
-          </div> */}
-        </div>
+        <DetailImageSlider dataImage={dataFromServer}/>
       </div>
 
       {/* Name and Price */}
@@ -447,6 +421,7 @@ const ListingDetails = ({ data, singleData }) => {
           <div className="text-gray-800 text-2xl font-medium leading-normal">
             Amenities
           </div>
+          <br/>
           <div className="grid grid-cols-2 gap-4">
             {dataFromServer.amenities?.map((item, idx) => (
               <div key={idx} className="flex justify-start items-center gap-4">
@@ -836,74 +811,6 @@ const ListingDetails = ({ data, singleData }) => {
         <div className="self-stretch text-gray-800 text-2xl font-medium leading-normal">
           Featured Listings
         </div>
-        {/* <div className="flex flex-col sm:flex-row justify-center items-center md:items-start gap-4 sm:gap-8 mt-8 md:mt-0">
-          <div className="flex flex-col justify-start items-start gap-4">
-            <div className="w-full sm:w-64 h-32 sm:h-72 relative">
-              <img
-                className="w-full h-full rounded-lg"
-                src="https://via.placeholder.com/322x272"
-                alt="House"
-              />
-              <div className="absolute inset-0 flex justify-center items-center bg-black bg-opacity-40 rounded">
-                <div className="text-white text-sm sm:text-base font-medium leading-none">
-                  Tag Here
-                </div>
-              </div>
-            </div>
-            <div className="flex flex-col justify-start items-start gap-2">
-              <div className="text-gray-800 text-base sm:text-lg font-medium leading-normal">
-                House Name Will Add Here
-              </div>
-              <div className="text-zinc-500 text-sm sm:text-base font-normal leading-tight">
-                1245 E Ave Oakland
-              </div>
-              <div className="flex">
-                <span className="text-zinc-500 text-sm sm:text-base font-normal leading-tight">
-                  Start From:
-                </span>
-                <span className="text-gray-800 text-sm sm:text-base font-medium leading-tight ml-1">
-                  $1,500,000
-                </span>
-              </div>
-            </div>
-          </div>
-          <div className="flex flex-col justify-start items-start gap-4">
-            <div className="w-full sm:w-64 h-32 sm:h-72 relative">
-              <img
-                className="w-full h-full rounded-lg"
-                src="https://via.placeholder.com/322x272"
-                alt="House"
-              />
-              <div className="absolute inset-0 flex justify-center items-center bg-black bg-opacity-40 rounded">
-                <div className="text-white text-sm sm:text-base font-medium leading-none">
-                  Tag Here
-                </div>
-              </div>
-              <div className="absolute top-4 right-4 flex justify-center items-center bg-black bg-opacity-30 rounded-full">
-                <div className="w-2 h-2 sm:w-3 sm:h-3 bg-white rounded-full"></div>
-              </div>
-              <div className="absolute bottom-4 right-4 flex justify-center items-center bg-black bg-opacity-30 rounded-full">
-                <div className="w-2 h-2 sm:w-3 sm:h-3 bg-white rounded-full"></div>
-              </div>
-            </div>
-            <div className="flex flex-col justify-start items-start gap-2">
-              <div className="text-gray-800 text-base sm:text-lg font-medium leading-normal">
-                House Name Will Add Here
-              </div>
-              <div className="text-zinc-500 text-sm sm:text-base font-normal leading-tight">
-                1245 E Ave Oakland
-              </div>
-              <div className="flex">
-                <span className="text-zinc-500 text-sm sm:text-base font-normal leading-tight">
-                  Start From:
-                </span>
-                <span className="text-gray-800 text-sm sm:text-base font-medium leading-tight ml-1">
-                  $1,500,000
-                </span>
-              </div>
-            </div>
-          </div>
-        </div> */}
         <CardSlider
           handleItems={2}
           category={"featured"}
