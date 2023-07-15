@@ -33,16 +33,16 @@ const ModalWithArrow = ({ isOpen, onClose, data }) => {
                 </div>
             </div>
         </div>
-        <div className="w-[950px] h-[700px] p-10 bg-white rounded-xl flex-col justify-start items-start gap-6 inline-flex">
-            <div className="self-stretch pb-4 border-b border-gray-100 justify-start items-center gap-6 inline-flex">
-                <div className="grow shrink basis-0 text-gray-800 text-lg font-medium leading-7">Unit Name: {data.name}</div>
+        <div className="w-full h-full p-4 md:p-10 bg-white rounded-xl flex-col justify-start items-start gap-6 flex">
+            <div className="self-stretch pb-4 border-b border-gray-100 justify-start items-center gap-6 flex w-full">
+                <div className="text-gray-800 text-lg font-medium leading-7">Unit Name: {data.name}</div>
                 <div className="w-6 h-6 relative">
                     <div className="w-6 h-6 left-0 top-0 absolute">
                     </div>
                 </div>
             </div>
-            <div className="self-stretch grow shrink basis-0 flex-col justify-start items-start gap-6 flex">
-                <div className="self-stretch grow shrink basis-0 justify-start items-start gap-4 inline-flex">
+            <div className="self-stretch flex-col justify-start items-start gap-6 flex w-full h-full">
+                <div className="self-stretch justify-start items-start gap-4 flex w-full h-full">
                     <div 
                       style={{ 
                         backgroundImage: `url(${data.image.url || 'https://via.placeholder.com/100x100'})`, 
@@ -50,7 +50,7 @@ const ModalWithArrow = ({ isOpen, onClose, data }) => {
                         backgroundPosition: 'center',
                         backgroundRepeat: 'no-repeat' 
                       }}
-                      className="grow shrink basis-0 self-stretch bg-black bg-opacity-5 rounded-lg border border-gray-100"
+                      className="grow shrink basis-0 self-stretch bg-black bg-opacity-5 rounded-lg border border-gray-100 w-full"
                     />
                     {/* <Image 
                       src={data.image.url || "https://via.placeholder.com/100x100"}
@@ -68,7 +68,7 @@ const ModalWithArrow = ({ isOpen, onClose, data }) => {
                 </div>
             </div>
         </div>
-        <div className="w-12 h-12 p-2 bg-black bg-opacity-40 rounded-lg justify-center items-center gap-2 flex">
+        <div className="w-12 h-12 p-2 bg-black bg-opacity-40 rounded-lg justify-center items-center gap-2 flex m-auto">
             <div className="w-6 h-6 relative">
                 <div className="w-6 h-6 left-0 top-0 absolute">
                 </div>
