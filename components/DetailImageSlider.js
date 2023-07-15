@@ -1,62 +1,52 @@
-import { useState } from "react";
-import Image from "next/image";
+import { useState } from 'react';
+import ArrowRightWhite from "../public/assets/icons/arrow-right-white.svg";
+import ArrowLeftWhite from "../public/assets/icons/arrow-left-white.svg";
+import Image from 'next/image'
 
-const DetailImageSlider = ({ images }) => {
-  console.log(images.photos, "data slides image")
-  const slides = images.photos || [];
-  const [currentIndex, setCurrentIndex] = useState(0);
-  
-  const goToPrevious = () => {
-    const isFirstSlide = currentIndex === 0;
-    const newIndex = isFirstSlide ? slides.length - 1 : currentIndex - 1;
-    setCurrentIndex(newIndex);
+const DetailImageSlider = ({ dataImage }) => {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  const nextImage = () => {
+    setCurrentImageIndex((currentImageIndex + 1) % dataImage.photos.length);
   };
-  
-  const goToNext = () => {
-    const isLastSlide = currentIndex === slides.length - 1;
-    const newIndex = isLastSlide ? 0 : currentIndex + 1;
-    setCurrentIndex(newIndex);
-  };
-  
-  const goToSlide = (slideIndex) => {
-    setCurrentIndex(slideIndex);
+
+  const prevImage = () => {
+    setCurrentImageIndex(
+      (currentImageIndex - 1 + dataImage.photos.length) % dataImage.photos.length
+    );
   };
 
   return (
-    <div className="relative h-full">
-      <div className="absolute top-1/2 left-8 transform -translate-y-1/2 text-5xl text-white z-10 cursor-pointer" onClick={goToPrevious}>
-        ❰
-      </div>
-      <div className="absolute top-1/2 right-8 transform -translate-y-1/2 text-5xl text-white z-10 cursor-pointer" onClick={goToNext}>
-        ❱
-      </div>
-      <div className="w-full h-full rounded-lg overflow-hidden">
-        {slides.length > 0 ? (
-          <Image 
-            src={slides[currentIndex].url} 
-            alt="" 
-            // layout="fill"
-            objectFit="cover"
-            height={360}
-            width={668}
-          />
-        ) : (
-          <Image 
-            src="https://via.placeholder.com/668x360" 
-            alt="Placeholder" 
-            // layout="fill"
-            objectFit="cover"
-            height={360}
-            width={668}
-          />
-        )}
-      </div>
-      <div className="flex justify-center space-x-1">
-        {slides.map((slide, slideIndex) => (
-          <div className="m-1 cursor-pointer text-xl" key={slideIndex} onClick={() => goToSlide(slideIndex)}>
-            ●
+    <div className="relative self-stretch px-8 md:px-4 lg:px-8 bg-white rounded-lg flex items-center justify-center">
+      <Image
+        className="w-full h-[360px] object-cover rounded-lg"
+        src={dataImage.photos ? dataImage.photos[currentImageIndex]?.url : "https://via.placeholder.com/668x360"}
+        alt="Placeholder"
+        width={668}
+        height={360}
+      />
+      <div className="absolute top-[45%] left-[3%] lg:left-[8%] cursor-pointer" onClick={prevImage}>
+        <div className="w-10 h-10 p-2 bg-black bg-opacity-40 rounded-lg justify-center items-center gap-2 flex">
+          <div className="w-6 h-6 relative">
+            <div className="w-6 h-6 left-0 top-0 absolute">
+              <Image width={20} height={20} src={ArrowLeftWhite} alt="arrow left"/>
+            </div>  
           </div>
-        ))}
+        </div>
+      </div>
+      <div className="absolute top-[45%] right-[3%] lg:right-[8%] cursor-pointer" onClick={nextImage}>
+        <div className="w-10 h-10 p-2 bg-black bg-opacity-40 rounded-lg justify-center items-center gap-2 flex">
+          <div className="w-6 h-6 relative">
+            <div className="w-6 h-6 left-0 top-0 absolute">
+              <Image width={20} height={20} src={ArrowRightWhite} alt="arrow right"/>
+            </div> 
+          </div>
+        </div>
+      </div>
+      <div className="absolute top-[85%] right-[8%]">
+        <div className="p-2 bg-black bg-opacity-40 rounded-lg justify-center items-center gap-2 flex">
+          <div className="text-white text-sm font-medium leading-tight">{currentImageIndex + 1}/{dataImage.photos ? dataImage.photos.length : "0"}</div>
+        </div>
       </div>
     </div>
   );
