@@ -15,6 +15,7 @@ import Dots from "../public/assets/icons/dots.png";
 //utils
 import { formatToUSD } from "../utils/converter";
 import Spinner from "./utils/Spinner";
+import Pagination from "./Pagination"
 import CardSkeletonLine from "./utils/CardSkeletonLine";
 
 const SearchList = ({ buildings, isLoading }) => {
@@ -219,7 +220,7 @@ const SearchList = ({ buildings, isLoading }) => {
       }
 
       <div className="flex flex-col justify-between">
-        <div className="flex-grow">
+        {/* <div className="flex-grow">
           <nav aria-label="Page navigation example">
             <ul className="flex justify-center items-center my-5">
               <li>
@@ -308,7 +309,8 @@ const SearchList = ({ buildings, isLoading }) => {
               </li>
             </ul>
           </nav>
-        </div>
+        </div> */}
+        <Pagination totalPages={page}/>
         <div className="w-full max-w-full bg-blue-600">
           <div className="border border-zinc-400 flex flex-col md:flex-row justify-between items-start gap-6 p-4 md:p-8">
             <div className="w-full md:w-[442px] flex flex-col justify-start items-start gap-2">
