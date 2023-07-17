@@ -3,7 +3,7 @@ import ArrowRightWhite from "../public/assets/icons/arrow-right-white.svg";
 import ArrowLeftWhite from "../public/assets/icons/arrow-left-white.svg";
 import Image from 'next/image'
 
-const DetailImageSlider = ({ dataImage }) => {
+const DetailImageSlider = ({ dataImage, isMobile }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   const nextImage = () => {
@@ -17,7 +17,7 @@ const DetailImageSlider = ({ dataImage }) => {
   };
 
   return (
-    <div className="relative self-stretch px-8 md:px-4 lg:px-8 bg-white rounded-lg flex items-center justify-center">
+    <div className="relative self-stretch px-0 md:px-4 lg:px-8 bg-white rounded-lg flex items-center justify-center">
       <Image
         className="w-full h-[360px] object-cover rounded-lg"
         src={dataImage.photos ? dataImage.photos[currentImageIndex]?.url : "https://via.placeholder.com/668x360"}
