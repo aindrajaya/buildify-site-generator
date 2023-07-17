@@ -25,13 +25,13 @@ import Featured3 from "../public/assets/images/featured3.png";
 import Featured4 from "../public/assets/images/featured4.png";
 import Designer from "../public/assets/icons/designer.svg";
 import Developer from "../public/assets/icons/developer.svg";
-import TickCircle from "../public/assets/icons/tick-circle.svg";
 
 import CardSlider from "./CardSlider";
 import SingleMap from "./MapComponent/SingleMapWithMarker";
 import DetailImageSlider from "./DetailImageSlider";
 import { formatToUSD } from "../utils/converter";
 import ModalWithArrow from "./Modal/ModalWithArrow"
+import AmenitiesComponent from "./ListingDetailsComponent/Amenities"
 
 const cardDataFeatured = [
   { id: 1, imageSrc: Featured1 },
@@ -56,8 +56,8 @@ const ListingDetails = ({ data, singleData }) => {
   const [centerLatLngMap, setCenterLatLngMap] = useState([]);
   const [mapApiLoaded, setMapApiLoaded] = useState(true);
   let dataIdNew = data;
-  // const baseUrl = "http://localhost:3000";
-  const baseUrl = "https://buildify-site-generator.vercel.app"
+  const baseUrl = "http://localhost:3000";
+  // const baseUrl = "https://buildify-site-generator.vercel.app"
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [filter, setFilter] = useState({ beds: null, baths: null });
   const [isModalFloorImageOpen, setIsModalFloorImageOpen] = useState(false);
@@ -208,20 +208,22 @@ const ListingDetails = ({ data, singleData }) => {
               </div>
             </Link>
           </div>
-          <div className="p-0 justify-start items-center gap-2 md:gap-1 lg:gap-[4px] flex">
-            <div className="text-zinc-500 text-base md:text-sm font-normal leading-tight">
-              {isLoading ? <CardSkeletonSingle /> : dataFromServer.region}
+          {!isMobile && (
+            <div className="p-0 justify-start items-center gap-2 md:gap-1 lg:gap-[4px] flex">
+              <div className="text-zinc-500 text-base md:text-sm font-normal leading-tight">
+                {isLoading ? <CardSkeletonSingle /> : dataFromServer.region}
+              </div>
+              <div className="w-4 h-4 md:w-[20px] md:h-[20px] relative">
+                <Image src={Pen} alt="arrow left" />
+                {/* <div className="w-4 h-4 left-0 top-0 absolute bg-zinc-300" /> */}
+              </div>
+              <div className="text-zinc-700 text-base md:text-sm font-medium leading-tight">
+                {isLoading ? <CardSkeletonSingle /> : dataFromServer.name}
+              </div>
             </div>
-            <div className="w-4 h-4 md:w-[20px] md:h-[20px] relative">
-              <Image src={Pen} alt="arrow left" />
-              {/* <div className="w-4 h-4 left-0 top-0 absolute bg-zinc-300" /> */}
-            </div>
-            <div className="text-zinc-700 text-base md:text-sm font-medium leading-tight">
-              {isLoading ? <CardSkeletonSingle /> : dataFromServer.name}
-            </div>
-          </div>
+          )}
         </div>
-        <DetailImageSlider dataImage={dataFromServer}/>
+        <DetailImageSlider dataImage={dataFromServer} isMobile={isMobile}/>
       </div>
 
       {/* Name and Price */}
@@ -241,11 +243,10 @@ const ListingDetails = ({ data, singleData }) => {
           </div>
           <div className="h-6 flex-col justify-start items-start gap-2 mb-4">
             <div>
-              <div className="text-zinc-500 text-base font-normal leading-tight">
-                Start From:
-              </div>
-              <span className="text-gray-800 text-base font-medium leading-tight">
-                
+              <span className="text-zinc-500 text-base font-normal leading-tight">
+                Start From: {" "}
+              </span>
+              <span className="text-blue-600 text-base font-medium leading-tight">
                 {isLoading ? (
                   <LoadingSpinner />
                 ) : (
@@ -257,7 +258,7 @@ const ListingDetails = ({ data, singleData }) => {
         </div>
         <div className="md:col-span-2 col-span-3">
           <div className="w-full px-6 py-4 bg-blue-600 rounded-lg justify-center items-center gap-12 flex">
-            <div className="text-white text-base font-medium leading-normal">
+            <div className="text-white text-base md:text-sm xl:text-base font-medium leading-normal">
               Request to Apply
             </div>
           </div>
@@ -430,24 +431,7 @@ const ListingDetails = ({ data, singleData }) => {
       </div>
 
       {/* Amenities */}
-      <div className="self-stretch p-8 border-t border-gray-200 flex overflow-x-auto gap-4">
-        <div className="flex-col justify-start items-start gap-4">
-          <div className="text-gray-800 text-2xl font-medium leading-normal">
-            Amenities
-          </div>
-          <br/>
-          <div className="grid grid-cols-2 gap-4">
-            {dataFromServer.amenities?.map((item, idx) => (
-              <div key={idx} className="flex justify-start items-center gap-4">
-                <Image src={TickCircle} alt="Tick circle" />
-                <div className="text-zinc-500 text-base font-normal leading-normal">
-                  {item}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      <AmenitiesComponent dataFromServer={dataFromServer} isMobileView={isMobile}/>
 
       {/* Additional Info 1 */}
       <div className="self-stretch p-8 border-t border-gray-200 grid grid-cols-1 gap-4">
@@ -458,7 +442,7 @@ const ListingDetails = ({ data, singleData }) => {
           <div className="grid grid-cols-2 gap-6 w-full">
             {/* First column */}
             <div className="flex-col justify-start items-start gap-2">
-              <div className="text-zinc-700 text-base font-medium leading-normal">
+              <div className="text-zinc-700 mb-2 text-base font-medium leading-normal">
                 Extended Deposit Structure
               </div>
               {dataFromServer.paymentStructures?.slice(0,1).map((item,idx) => (
@@ -475,7 +459,7 @@ const ListingDetails = ({ data, singleData }) => {
             </div>
             {/* Second Column */}
             <div className="flex-col justify-start items-start gap-2">
-              <div className="text-zinc-700 text-base font-medium leading-normal">
+              <div className="text-zinc-700 mb-2 text-base font-medium leading-normal">
                 Free Assignment (Legal fee +HST applies)
               </div>
               <div>
@@ -514,93 +498,96 @@ const ListingDetails = ({ data, singleData }) => {
           {/* The blur layer */}
           {/* <div className="absolute inset-0 bg-white bg-opacity-30 backdrop-filter backdrop-blur-md"></div> */}
 
-          <div className="self-stretch pb-2 flex flex-wrap justify-between">
-            <div className="justify-start items-start flex">
-              <div 
-                className={`px-6 py-3 justify-start items-start gap-2.5 flex ${tab === 'forSale' ? 'border-b border-blue-600 text-zinc-700' : 'text-zinc-500'}`}
-                onClick={() => setTab("forSale")}
-              >
-                <div className="text-zinc-700 text-sm font-bold leading-tight">
-                  For Sale ({dataFromServer.floorPlans?.filter(item => item.numberOfBedrooms >= 0).length})
+          <div className="flex flex-col md:flex-row justify-between w-full">
+            <div className="w-full nmd:w-auto mb-4 md:mb-0">
+              <div className="flex flex-row justify-evenly md:justify-start items-start">
+                <div 
+                  className={`px-6 py-3 justify-start items-start gap-2.5 flex ${tab === 'forSale' ? 'border-b border-blue-600 text-zinc-700' : 'text-zinc-500'}`}
+                  onClick={() => setTab("forSale")}
+                >
+                  <div className="text-zinc-700 text-sm font-bold leading-tight">
+                    For Sale ({dataFromServer.floorPlans?.filter(item => item.numberOfBedrooms >= 0).length})
+                  </div>
                 </div>
-              </div>
-              <div 
-                className={`px-6 py-3 justify-start items-start gap-2.5 flex ${tab === 'sold' ? 'border-b border-blue-600 text-zinc-700' : 'text-zinc-500'}`}
-                onClick={() => setTab("sold")}
-              >
-                <div className="text-zinc-500 text-sm font-medium leading-tight">
-                  Already Sold ({dataFromServer.floorPlans?.filter(item => item.numberOfBedrooms >= 0 && item.startPrice === 0).length})
+                <div 
+                  className={`px-6 py-3 justify-start items-start gap-2.5 flex ${tab === 'sold' ? 'border-b border-blue-600 text-zinc-700' : 'text-zinc-500'}`}
+                  onClick={() => setTab("sold")}
+                >
+                  <div className="text-zinc-500 text-sm font-medium leading-tight">
+                    Already Sold ({dataFromServer.floorPlans?.filter(item => item.numberOfBedrooms >= 0 && item.startPrice === 0).length})
+                  </div>
                 </div>
               </div>
             </div>
-            <div ref={node} className="justify-end items-end gap-4 flex">
-              <div className="justify-end items-center gap-2">
-                <button
-                  id="dropdownNavbarLink"
-                  data-dropdown-toggle="dropdownNavbar"
-                  // className="md:px-3 md:py-2 rounded-lg border-solid border-2 border-gray-200 flex items-center justify-between w-full text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent"
-                  className={`md:px-3 md:py-2 px-4 py-4 mb-1 md:rounded-lg rounded-xl border-solid border-2 md:border-gray-200 border-gray-300 flex items-center justify-between w-full  text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent ${
-                    isMobile ? "md:hidden" : ""
-                  }`}
-                  onClick={toggleDropdownType}
-                  aria-expanded={toggleDropdownType ? "true" : "false"}
-                >
-                  Sort{" "+`All (${dataFromServer.floorPlans?.filter(item => item.numberOfBedrooms >= 0).length})`}
-                  <svg
-                    className={`w-5 h-5 ml-1 transition-transform duration-300 transform ${
-                      dropdownTypeOpen ? "rotate-180" : ""
-                    }`}
-                    aria-hidden="true"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                    xmlns="http://www.w3.org/2000/svg"
+            
+            <div className="w-full md:w-1/2">
+              <div ref={node} className="flex justify-end items-end gap-4">
+                <div className="justify-end items-center gap-2 w-full md:w-auto">
+                  <button
+                    id="dropdownNavbarLink"
+                    data-dropdown-toggle="dropdownNavbar"
+                    className={`md:px-3 md:py-2 mt-3 md:mt-0 px-4 py-4 mb-1 md:rounded-lg rounded-xl border-solid border-2 md:border-gray-200 border-gray-300 flex items-center justify-between w-full text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent`}
+                    onClick={toggleDropdownType}
+                    aria-expanded={toggleDropdownType ? "true" : "false"}
                   >
-                    <path
-                      fillRule="evenodd"
-                      d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                      clipRule="evenodd"
-                    ></path>
-                  </svg>
-                </button>
-                <div className="relative">
-                  {dropdownTypeOpen && (
-                    <div
-                      id="dropdownNavbar"
-                      className={`z-10 absolute mt-1 w-72 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 ${
-                        isMobile ? "hidden" : ""
+                    Sort{" "+`All (${dataFromServer.floorPlans?.filter(item => item.numberOfBedrooms >= 0).length})`}
+                    <svg
+                      className={`w-5 h-5 ml-1 transition-transform duration-300 transform ${
+                        dropdownTypeOpen ? "rotate-180" : ""
                       }`}
+                      aria-hidden="true"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                      xmlns="http://www.w3.org/2000/svg"
                     >
-                      <ul
-                        className="p-2 text-sm text-gray-700 dark:text-gray-400"
-                        aria-labelledby="dropdownNavbarLink"
+                      <path
+                        fillRule="evenodd"
+                        d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                        clipRule="evenodd"
+                      ></path>
+                    </svg>
+                  </button>
+                  <div className="relative">
+                    {dropdownTypeOpen && (
+                      <div
+                        id="dropdownNavbar"
+                        className="z-10 absolute mt-1 w-full font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600"
+                        // className={`z-10 absolute mt-1 w-fullfont-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 ${
+                        //   isMobile ? "hidden" : ""
+                        // }`}
                       >
-                        <li 
-                          onClick={() => setFilter({ ...filter, beds: filter.beds === null ? null : null, baths: null })}
-                          className={`self-stretch h-10 px-1 py-4 rounded-lg justify-start items-center gap-2 flex mb-2 sm:mb-0 ${filter.beds === null ? 'bg-neutral-100' : ''}`}
+                        <ul
+                          className="p-2 text-sm text-gray-700 dark:text-gray-400"
+                          aria-labelledby="dropdownNavbarLink"
                         >
-                          <div className="text-zinc-500 text-lg md:text-xl font-normal leading-tight p-2">
-                            All ({dataFromServer.floorPlans?.filter(item => item.numberOfBedrooms >= 0).length})
-                          </div>
-                        </li>
-                        <li
-                          onClick={() => setFilter({ ...filter, beds: filter.beds === 1 ? null : 1, baths: null })}
-                          className={`self-stretch h-10 px-1 py-4 rounded-lg justify-start items-center gap-2 flex mb-2 sm:mb-0 ${filter.beds === 1 ? 'bg-neutral-100' : ''}`}
-                        >
-                          <div className="text-zinc-500 text-lg md:text-xl font-normal leading-tight">
-                            1 Bed ({dataFromServer.floorPlans?.filter(item => item.numberOfBedrooms === 1).length})
-                          </div>
-                        </li>
-                        <li 
-                          onClick={() => setFilter({ ...filter, beds: filter.beds === 2 ? null : 2, baths: null })}
-                          className={`self-stretch h-10 px-1 py-4 rounded-lg justify-start items-center gap-2 flex ${filter.beds === 2 ? 'bg-neutral-100' : ''}`}
-                        >
-                          <div className="text-zinc-500 text-lg md:text-xl font-normal leading-tight">
-                            2 Bed ({dataFromServer.floorPlans?.filter(item => item.numberOfBedrooms === 2).length})
-                          </div>
-                        </li>
-                      </ul>
-                    </div>
-                  )}
+                          <li 
+                            onClick={() => setFilter({ ...filter, beds: filter.beds === null ? null : null, baths: null })}
+                            className={`self-stretch h-10 px-1 py-4 rounded-lg justify-start items-center gap-2 flex mb-2 sm:mb-0 ${filter.beds === null ? 'bg-neutral-100' : ''}`}
+                          >
+                            <div className="text-zinc-500 text-lg md:text-xl font-normal leading-tight p-2">
+                              All ({dataFromServer.floorPlans?.filter(item => item.numberOfBedrooms >= 0).length})
+                            </div>
+                          </li>
+                          <li
+                            onClick={() => setFilter({ ...filter, beds: filter.beds === 1 ? null : 1, baths: null })}
+                            className={`self-stretch h-10 px-1 py-4 rounded-lg justify-start items-center gap-2 flex mb-2 sm:mb-0 ${filter.beds === 1 ? 'bg-neutral-100' : ''}`}
+                          >
+                            <div className="text-zinc-500 text-lg md:text-xl font-normal leading-tight">
+                              1 Bed ({dataFromServer.floorPlans?.filter(item => item.numberOfBedrooms === 1).length})
+                            </div>
+                          </li>
+                          <li 
+                            onClick={() => setFilter({ ...filter, beds: filter.beds === 2 ? null : 2, baths: null })}
+                            className={`self-stretch h-10 px-1 py-4 rounded-lg justify-start items-center gap-2 flex ${filter.beds === 2 ? 'bg-neutral-100' : ''}`}
+                          >
+                            <div className="text-zinc-500 text-lg md:text-xl font-normal leading-tight">
+                              2 Bed ({dataFromServer.floorPlans?.filter(item => item.numberOfBedrooms === 2).length})
+                            </div>
+                          </li>
+                        </ul>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
@@ -731,9 +718,9 @@ const ListingDetails = ({ data, singleData }) => {
             />
           </div>
 
-          <div className="w-48 sm:w-64 h-40 sm:h-48 p-2 sm:p-4 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 absolute flex-col justify-center items-center gap-2">
+          <div className="w-64 md:w-72 h-40 sm:h-48 p-2 sm:p-4 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 absolute flex-col justify-center items-center gap-2">
             <div className="px-4 py-2 bg-white rounded-lg shadow flex-col justify-center items-center gap-2">
-              <div className="text-center text-gray-800 text-lg sm:text-xl font-normal leading-normal">
+              <div className="text-center text-gray-800 text-sm sm:text-xl font-normal leading-normal">
                 {dataFromServer.geographicAddress}
               </div>
             </div>
