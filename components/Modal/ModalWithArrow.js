@@ -25,8 +25,8 @@ const ModalWithArrow = ({ isOpen, onClose, data }) => {
   }
 
   return (
-    <div ref={modalRef} className="bg-gray-900 bg-opacity-75 fixed inset-0 flex items-center justify-center z-50">
-      <div onClick={onClose} className="w-[1110px] h-[700px] justify-start items-center gap-8 inline-flex">
+    <div ref={modalRef} className="bg-gray-900 bg-opacity-30 fixed inset-0 flex items-center justify-center z-50">
+      <div onClick={onClose} className="w-full md:w-1/2 h-1/2 md:h-3/4 justify-start items-center gap-2 md:gap-8 inline-flex">
         <div className="w-12 h-12 p-2 bg-black bg-opacity-40 rounded-lg justify-center items-center gap-2 flex">
             <div className="w-6 h-6 relative">
                 <div className="w-6 h-6 left-0 top-0 absolute">
