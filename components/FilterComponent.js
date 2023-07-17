@@ -201,12 +201,12 @@ const FilterComponent = ({newFilterQueryCallback}) => {
             // className="hidden w-full md:block md:w-auto"
             className={`${
               menuOpen ? "flex" : "hidden"
-            } w-full md:w-auto md:flex md:flex-row md:items-center md:justify-center`}
+            } w-full md:w-auto md:flex mt-0 md:flex-row md:items-center md:justify-center`}
             id="navbar-dropdown"
           >
             {/* <ul className="flex flex-col font-medium p-4 md:p-0 mt-4 mr-8 border border-gray-100 rounded-lg bg-gray-50 md:flex-row md:space-x-4 md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700"> */}
             <ul
-              className={`flex flex-col font-medium p-4 md:p-0 md:mr-8 ml-4 border border-gray-100 rounded-lg bg-gray-50 md:flex-row md:space-x-4 md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700 ${
+              className={`flex flex-col font-medium p-4 md:p-0 md:mr-8 ml-4 rounded-lg bg-white md:flex-row md:space-x-4 md:mt-0 md:border-0 md:bg-white dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700 ${
                 isMobile ? "w-full" : ""
               }`}
             >
@@ -214,7 +214,7 @@ const FilterComponent = ({newFilterQueryCallback}) => {
                 <button
                   id="dropdownNavbarLink"
                   data-dropdown-toggle="dropdownNavbar"
-                  className={`md:px-3 md:py-2 px-4 py-4 mb-1 md:rounded-lg rounded-xl border-solid border-2 md:border-gray-200 border-gray-300 flex items-center justify-between w-full  text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent ${
+                  className={`md:px-3 md:py-2 px-4 py-4 mb-4 md:mb-0 md:rounded-lg rounded-xl border-solid border-2 md:border-gray-200 border-gray-300 flex items-center justify-between w-full  text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent ${
                     isMobile ? "md:hidden" : ""
                   }`}
                   // className="md:px-3 md:py-2 rounded-lg border-solid border-2 border-gray-200 flex items-center justify-between w-full text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent"
@@ -242,10 +242,10 @@ const FilterComponent = ({newFilterQueryCallback}) => {
                 {dropdownTypeOpen && (
                   <div
                     id="dropdownNavbar"
-                    // className="z-10 absolute mt-2 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600"
-                    className={`z-10 absolute mt-1 w-72 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 ${
-                      isMobile ? "hidden" : ""
-                    }`}
+                    className="z-10 absolute mt-2 w-full font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600"
+                    // className={`z-10 absolute mt-1 w-72 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 ${
+                    //   isMobile ? "hidden" : ""
+                    // }`}
                   >
                     <ul
                       className="py-2 text-sm text-gray-700 dark:text-gray-400"
@@ -292,7 +292,7 @@ const FilterComponent = ({newFilterQueryCallback}) => {
                 <button
                   id="dropdownNavbarLink"
                   data-dropdown-toggle="dropdownNavbar"
-                  className={`md:px-3 md:py-2 px-4 py-4 mb-1 md:rounded-lg rounded-xl border-solid border-2 md:border-gray-200 border-gray-300 flex items-center justify-between w-full  text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent ${
+                  className={`md:px-3 md:py-2 px-4 py-4 mb-4 md:mb-0 md:rounded-lg rounded-xl border-solid border-2 md:border-gray-200 border-gray-300 flex items-center justify-between w-full  text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent ${
                     isMobile ? "md:hidden" : ""
                   }`}
                   // className="md:px-3 md:py-2 rounded-lg border-solid border-2 border-gray-200 flex items-center justify-between w-full text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent"
@@ -320,10 +320,10 @@ const FilterComponent = ({newFilterQueryCallback}) => {
                 {dropdownStatusOpen && (
                   <div
                     id="dropdownNavbar"
-                    // className="z-10 absolute mt-2 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600"
-                    className={`z-10 absolute mt-1 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 ${
-                      isMobile ? "hidden" : ""
-                    }`}
+                    className="z-10 absolute mt-2 w-full font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600"
+                    // className={`z-10 absolute mt-1 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 ${
+                    //   isMobile ? "hidden" : ""
+                    // }`}
                   >
                     <ul
                       className="py-2 text-sm text-gray-700 dark:text-gray-400"
@@ -419,7 +419,7 @@ const FilterComponent = ({newFilterQueryCallback}) => {
                   id="dropdownNavbarLink"
                   data-dropdown-toggle="dropdownNavbar"
                   // className="md:px-3 md:py-2 rounded-lg border-solid border-2 border-gray-200 flex items-center justify-between w-full text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent"
-                  className={`md:px-3 md:py-2 px-4 py-4 mb-1 md:rounded-lg rounded-xl border-solid border-2 md:border-gray-200 border-gray-300 flex items-center justify-between w-full  text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent ${
+                  className={`md:px-3 md:py-2 px-4 py-4 mb-4 md:mb-0 md:rounded-lg rounded-xl border-solid border-2 md:border-gray-200 border-gray-300 flex items-center justify-between w-full  text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent ${
                     isMobile ? "md:hidden" : ""
                   }`}
                   onClick={toggleDropdownPrice}
@@ -446,10 +446,10 @@ const FilterComponent = ({newFilterQueryCallback}) => {
                 {dropdownPriceOpen && (
                   <div
                     id="dropdownNavbar"
-                    // className="z-10 absolute mt-2 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600"
-                    className={`z-10 absolute mt-1 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 ${
-                      isMobile ? "hidden" : ""
-                    }`}
+                    className="z-10 absolute mt-2 w-full font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600"
+                    // className={`z-10 absolute mt-1 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 ${
+                    //   isMobile ? "hidden" : ""
+                    // }`}
                   >
                     <PriceInputComponent newFilterQueryCallback={newFilterQueryCallback}/>
                   </div>
@@ -459,7 +459,7 @@ const FilterComponent = ({newFilterQueryCallback}) => {
                 <button
                   id="dropdownNavbarLink"
                   data-dropdown-toggle="dropdownNavbar"
-                  className={`md:px-3 md:py-2 px-4 py-4 mb-1 md:rounded-lg rounded-xl border-solid border-2 md:border-gray-200 border-gray-300 flex items-center justify-between w-full  text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent ${
+                  className={`md:px-3 md:py-2 px-4 py-4 mb-4 md:mb-0 md:rounded-lg rounded-xl border-solid border-2 md:border-gray-200 border-gray-300 flex items-center justify-between w-full  text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent ${
                     isMobile ? "md:hidden" : ""
                   }`}
                   // className="md:px-3 md:py-2 rounded-lg border-solid border-2 border-gray-200 flex items-center justify-between w-full text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent"
@@ -487,10 +487,10 @@ const FilterComponent = ({newFilterQueryCallback}) => {
                 {dropdownBandBOPen && (
                   <div
                     id="dropdownNavbar"
-                    // className="z-10 absolute mt-2 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600"
-                    className={`z-10 absolute mt-1 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 ${
-                      isMobile ? "hidden" : ""
-                    }`}
+                    className="z-10 absolute mt-2 w-full font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600"
+                    // className={`z-10 absolute mt-1 w-44 font-normal bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 ${
+                    //   isMobile ? "hidden" : ""
+                    // }`}
                   >
                     <BedAndBaths newFilterQueryCallback={newFilterQueryCallback}/>
                   </div>
@@ -501,7 +501,7 @@ const FilterComponent = ({newFilterQueryCallback}) => {
                   id="dropdownNavbarLink"
                   data-dropdown-toggle="dropdownNavbar"
                   // className="md:px-3 md:py-2 rounded-lg border-solid border-2 border-gray-200 flex items-center justify-between w-full text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent"
-                  className={`md:px-3 md:py-2 px-4 py-4 mb-1 md:rounded-lg rounded-xl border-solid border-2 md:border-gray-200 border-gray-300 flex items-center justify-between w-full  text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent ${
+                  className={`md:px-3 md:py-2 px-4 py-4 mb-4 md:mb-0 md:rounded-lg rounded-xl border-solid border-2 md:border-gray-200 border-gray-300 flex items-center justify-between w-full  text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent ${
                     isMobile ? "md:hidden" : ""
                   }`}
                   onClick={toggleDropdownMove}
@@ -528,10 +528,10 @@ const FilterComponent = ({newFilterQueryCallback}) => {
                 {dropdownMoveOpen && (
                   <div
                     id="dropdownNavbar"
-                    // className="z-10 absolute mt-2 w-[452px] h-[216px] p-2 bg-white rounded-lg shadow border border-neutral-100 justify-start items-start gap-2 inline-flex"
-                    className={`z-10 absolute mt-1 w-[152px] h-[216px] p-2 bg-white rounded-lg shadow border border-neutral-100 justify-start items-start gap-2 inline-flex ${
-                      isMobile ? "hidden" : ""
-                    }`}
+                    className="z-10 absolute mt-2 w-full h-[216px] p-2 bg-white rounded-lg shadow border border-neutral-100 justify-start items-start gap-2 inline-flex"
+                    // className={`z-10 absolute mt-1 w-[152px] h-[216px] p-2 bg-white rounded-lg shadow border border-neutral-100 justify-start items-start gap-2 inline-flex ${
+                    //   isMobile ? "hidden" : ""
+                    // }`}
                   >
                     <div className="w-[140px] p-[0px] bg-white flex-col justify-start items-start inline-flex">
                       <div 
