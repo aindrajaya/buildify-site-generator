@@ -5,7 +5,7 @@ function Lead() {
     <div className="w-[100%] flex justify-center items-center">
       <div className=" w-[1440px] px-[25px] md:px-[50px] py-[120px] flex-col justify-center items-start md:items-center flex">
         <div className=" self-stretch p-4 md:p-10 bg-blue-600 bg-opacity-10 rounded-lg gap-8 justify-start items-center inline-flex">
-          <div className=" grow shrink basis-0 h-36 gap-8 justify-center md:justify-between items-center flex flex-col md:flex-row">
+          <div className=" grow shrink basis-0 h-96 md:h-36 gap-8 justify-center md:justify-between items-center flex flex-col md:flex-row">
             <div className=" w-[100%] md:w-[50%] mr-0 md:mr-28 flex-col justify-start items-start gap-4 inline-flex">
               <div className=" self-stretch text-slate-950 text-[32px] font-medium leading-10">
                 Register for information on new projects
