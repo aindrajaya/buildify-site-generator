@@ -97,11 +97,11 @@ const SearchList = ({ buildings, isLoading }) => {
                   <button
                     id="dropdownNavbarLink"
                     data-dropdown-toggle="dropdownNavbar"
-                    className="md:px-6 md:py-3 rounded-lg border-solid border-2 border-gray-200 flex items-center justify-between w-full text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent"
+                    className="md:px-6 px-3 md:py-3 py-2 rounded-lg border-solid border-2 border-gray-200 flex items-center justify-between w-full text-gray-900 rounded hover:bg-gray-100 md:hover:bg-transparent  md:hover:text-blue-700 md:p-0 md:w-auto dark:text-white md:dark:hover:text-blue-500 dark:focus:text-white dark:border-gray-700 dark:hover:bg-gray-700 md:dark:hover:bg-transparent"
                     onClick={toggleDropdownNewListing}
                     aria-expanded={toggleDropdownNewListing ? "true" : "false"}
                   >
-                    New Listing{" "}
+                    Sort Listing{" "}
                     <svg
                       className={`w-5 h-5 ml-1 transition-transform duration-300 transform ${
                         dropdownNewListingOpen ? "rotate-180" : ""
