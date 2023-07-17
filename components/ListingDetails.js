@@ -600,7 +600,7 @@ const ListingDetails = ({ data, singleData }) => {
               <Fragment key={idx}>
                 <div className="self-stretch py-6 pl-4 md:py-8 border-b w-full border-gray-200 justify-start items-center gap-6 sm:flex-row inline-flex">
                 {/* Image Floorplans */}
-                <div className="w-16 h-12 md:w-24 md:h-24 bg-black bg-opacity-5 rounded-lg">
+                <div className="w-16 h-16 md:w-24 md:h-24 bg-black bg-opacity-5 rounded-lg">
                   <Image 
                     src={item.image.url || "https://via.placeholder.com/100x100"}
                     width={256}
@@ -632,12 +632,15 @@ const ListingDetails = ({ data, singleData }) => {
                           {item.numberOfBedrooms} beds
                         </div>
                       </div>
+                      {!isMobile && (
                       <div className="p-0 justify-start items-center gap-2 flex">
                         <div className="w-4 h-4 relative"></div>
                         <div className="text-zinc-500 text-base md:text-lg font-normal leading-tight">
                           {item.squareFeet} sq.ft.
                         </div>
                       </div>
+                      )}
+                      
                     </div>
                   </div>
                   <div className="w-40 mt-8 md:w-72 text-zinc-700 text-lg md:text-xl font-medium leading-normal">
