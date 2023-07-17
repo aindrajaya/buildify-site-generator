@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, use } from "react";
 import Image from "next/image";
 import Navbar from "../../components/Navbar";
 import FilterComponent from "../../components/FilterComponent";
@@ -20,6 +20,7 @@ function ListingPage({ id }) {
   // const baseUrl = "http://localhost:3000";
   const baseUrl = "https://buildify-site-generator.vercel.app"
   const [isLoading, setIsLoading] = useState(false);
+  const [isMobile, setIsMobile] = useState(false)
   const [centerLatLngMap, setCenterLatLngMap] = useState([]);
   const [dataFromServer, setDataFromServer] = useState({
     region: "",
@@ -42,6 +43,19 @@ function ListingPage({ id }) {
   });
 
   // console.log(dataFromServer, "get data from server to send in map")
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 640) {
+        setIsMobile(true);
+      } else {
+        setIsMobile(false);
+      }
+    };
+    window.addEventListener("resize", handleResize);
+    handleResize();
+    return () => window.removeEventListener("resize", handleResize);
+  });
 
   useEffect(() => {
     setIsLoading(true);
@@ -76,19 +90,22 @@ function ListingPage({ id }) {
       </div>
 
       <div className="flex flex-wrap">
-        <div className="relative w-full lg:w-1/2">
-          <div className="sticky top-16 overflow-hidden h-[100vh]">
-            {/* <Image className="w-full object-cover" src={Map} alt="Map" /> */}
-            {/* <MarkerInfoWindow
-              showToMap={dataFromServer || []}
-              singleData={dataFromServer}
-            /> */}
-            <SingleMap 
-              place={dataToArray || []}
-              centerLatLngMap={centerLatLngMap}
-            />
+        {!isMobile && (
+          <div className="relative w-full lg:w-1/2">
+            <div className="sticky top-16 overflow-hidden h-[100vh]">
+              {/* <Image className="w-full object-cover" src={Map} alt="Map" /> */}
+              {/* <MarkerInfoWindow
+                showToMap={dataFromServer || []}
+                singleData={dataFromServer}
+              /> */}
+              <SingleMap 
+                place={dataToArray || []}
+                centerLatLngMap={centerLatLngMap}
+              />
+            </div>
           </div>
-        </div>
+        )}
+        
         <div className="overflow-y-auto w-full lg:w-1/2">
           <Listing id={id} singleData={dataFromServer} />
         </div>
