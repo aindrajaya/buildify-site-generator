@@ -7,6 +7,7 @@ import Listing from "../../components/Listing";
 import Map from "../../public/assets/images/map.png";
 import MarkerInfoWindow from "@/components/MapComponent/MarkerInfoWindow";
 import SingleMap from "@/components/MapComponent/SingleMapWithMarker";
+import { BASE_URL } from "@/utils/constants";
 
 function ListingPage({ id }) {
   /**
@@ -15,10 +16,8 @@ function ListingPage({ id }) {
    * 2. the data lat, lng not in the right position
    */
 
-  console.log(id, "data from listing page");
+  // console.log(id, "data from listing page");
   let dataIdNew = id;
-  // const baseUrl = "http://localhost:3000";
-  const baseUrl = "https://buildify-site-generator.vercel.app"
   const [isLoading, setIsLoading] = useState(false);
   const [isMobile, setIsMobile] = useState(false)
   const [centerLatLngMap, setCenterLatLngMap] = useState([]);
@@ -62,7 +61,7 @@ function ListingPage({ id }) {
     async function fetchData() {
       try {
         const response = await fetch(
-          `${baseUrl}/api/buildings/detailbuilding?id=${dataIdNew}`
+          `${BASE_URL}/api/buildings/detailbuilding?id=${dataIdNew}`
         );
         const data = await response.json();
         setDataFromServer(data);
@@ -78,7 +77,7 @@ function ListingPage({ id }) {
     setCenterLatLngMap([dataFromServer._geoloc?.lat, dataFromServer._geoloc?.lng]);
   }, [dataFromServer._geoloc?.lat, dataFromServer._geoloc?.lng])
 
-  const dataToArray = [dataFromServer]
+  // const dataToArray = [dataFromServer]
 
   return (
     <div className="bg-white flex flex-col">
@@ -99,7 +98,7 @@ function ListingPage({ id }) {
                 singleData={dataFromServer}
               /> */}
               <SingleMap 
-                place={dataToArray || []}
+                place={dataFromServer || []}
                 centerLatLngMap={centerLatLngMap}
               />
             </div>
