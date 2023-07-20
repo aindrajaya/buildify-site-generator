@@ -10,7 +10,7 @@ export async function GET(req, res) {
     ? `insideBoundingBox=${query.insideBoundingBox}` 
     : "";
 
-  const page = parseInt(query.page || 1); // Add this
+  const page = parseInt(query.page || 0); // Add this
   const perPage = parseInt(query.perPage || 20); // And this
   
   const retrieveAttributes = [
@@ -68,9 +68,9 @@ export async function GET(req, res) {
     let urlStr = "";
     // console.log(querySearch, "data from server");
     if(insideBoundingBox == ""){
-      urlStr =`${url}?${querySearch}&retrieveAttributes=${retrieveAttributes}&filterQuery=${filterQuery}&perPage=20`
+      urlStr =`${url}?${querySearch}&page=${page}&retrieveAttributes=${retrieveAttributes}&filterQuery=${filterQuery}&perPage=20`
     } else {
-      urlStr = `${url}?${querySearch}&${insideBoundingBox}&retrieveAttributes=${retrieveAttributes}&filterQuery=${filterQuery}`
+      urlStr = `${url}?${querySearch}&page=${page}&${insideBoundingBox}&retrieveAttributes=${retrieveAttributes}&filterQuery=${filterQuery}`
     }
     console.log(urlStr)
     const response = await fetch(urlStr, options);
