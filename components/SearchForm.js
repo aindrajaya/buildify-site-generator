@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Spinner from "../components/utils/Spinner";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -11,7 +11,22 @@ const SearchForm = () => {
   const [valueInput, setValueInput] = useState("");
   const [isHandling, setIsHandling] = useState(false);
   const router = useRouter();
+  const wrapperRef = useRef(null);
   console.log(valueInput, "input value");
+
+  useEffect(() => {
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [])
+
+  const handleClickOutside = (event) => {
+    const { current: wrap } = wrapperRef;
+    if (wrap && !wrap.contains(event.target)) {
+      setSuggestions([]);
+    }
+  }
 
   const handleSearchChange = async (e) => {
     const { value } = e.target;
@@ -54,7 +69,7 @@ const SearchForm = () => {
   };
 
   return (
-    <div className="w-[250px] md:w-[579px] h-[60px] pl-0 md:pl-5 pr-2.5 py-5 bg-white rounded-lg justify-start items-center gap-3 inline-flex">
+    <div ref={wrapperRef} className="w-[250px] md:w-[579px] h-[60px] pl-0 md:pl-5 pr-2.5 py-5 bg-white rounded-lg justify-start items-center gap-3 inline-flex">
       <div className="w-1 md:w-5 h-5 relative">
         <div className="w-1 md:w-5 h-5 left-0 top-0 absolute"></div>
         <Image

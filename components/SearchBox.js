@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { BASE_URL } from "@/utils/constants";
@@ -31,6 +31,19 @@ const SearchBox = ({ isMobile, newFilterQueryCallback }) => {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [suggestions, setSuggestions] = useState([]);
+  const wrapperRef = useRef(null);
+
+  useEffect(() => {
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [])
+
+  const handleClickOutside = (event) => {
+    const { current: wrap } = wrapperRef;
+    if (wrap && !wrap.contains(event.target)) {
+      setSuggestions([]);
+    }
+  }
 
   const handleInputChange = async (e) => {
     const {value} = e.target;
@@ -68,7 +81,7 @@ const SearchBox = ({ isMobile, newFilterQueryCallback }) => {
   };
 
   return (
-    <div className="w-[80%] md:w-[25%] xl:w-[35%]">
+    <div className="w-[80%] md:w-[25%] xl:w-[35%]" ref={wrapperRef}>
       <form>
         <label
           htmlFor="default-search"
