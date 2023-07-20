@@ -349,7 +349,7 @@ const ListingDetails = ({ data, singleData }) => {
 
           <div className="w-64 md:w-72 h-40 sm:h-48 p-2 sm:p-4 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 absolute flex-col justify-center items-center gap-2">
             <div className="px-4 py-2 bg-white rounded-lg shadow flex-col justify-center items-center gap-2">
-              <div className="text-center text-gray-800 text-sm sm:text-xl font-normal leading-normal">
+              <div className="text-center text-gray-800 text-sm sm:text-lg font-normal leading-normal">
                 {dataFromServer.geographicAddress}
               </div>
             </div>
