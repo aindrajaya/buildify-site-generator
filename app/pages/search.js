@@ -11,6 +11,7 @@ import MarkerInfoWindow from "../../components/MapComponent/MarkerInfoWindow";
 // import MarkerInfoWindow from "../../components/MapComponent/CobaMarkerWithMap";
 import { mapBuildingsForSearchLists, filterQueryToString } from "@/utils/converter";
 import CENTER from "@/components/MapComponent/la_center";
+import { BASE_URL } from "@/utils/constants";
 
 export default function SearchPage() {
   /**
@@ -68,6 +69,7 @@ export default function SearchPage() {
   const [insideBoundingBox, setInsideBoundingBox] = useState("");
   const [centerLatLngMap, setCenterLatLngMap] = useState("");
   const [mapApiLoaded, setMapApiLoaded] = useState(false);
+  const [page, setPage] = useState(1);
   const [filters, setFilters] = useState({
     minBeds: 0,
     minBaths: 0,
@@ -80,7 +82,7 @@ export default function SearchPage() {
   const [filterQuery, setFilterQuery] = useState("");
   const searchParams = useSearchParams();
   const query = searchParams.get("searchQuery") ?? "";
-  const previousLoadData = useRef({"query":"-", "filter":"-", "insideBoundingBox":"-"});
+  const previousLoadData = useRef({"query":"-", "filter":"-", "insideBoundingBox":"-", "page": "-"});
 
   const newFilterQueryCallback = (params = {}) => {
     console.log("newFilterQueryCallback", params);
@@ -176,16 +178,14 @@ export default function SearchPage() {
       console.log(`getData async: ${ev}`, insideBoundingBox, centerLatLngMap, filterQuery);
       try {
         let full_url;
-        // const baseUrl = "http://localhost:3000";
-        const baseUrl = "https://buildify-site-generator.vercel.app";
         if (query !== "trending-listings" || query !== "featured-listings"){
-          full_url = `${baseUrl}/api/buildings/search?paramsQuery=${query}&insideBoundingBox=${insideBoundingBox}&${filterQuery}`
+          full_url = `${BASE_URL}/api/buildings/search?page=${page - 1}&paramsQuery=${query}&insideBoundingBox=${insideBoundingBox}&${filterQuery}`
         }
-        if (query === "featured-listings") full_url = `${baseUrl}/api/listings/featured`;
-        if (query === "trending-listings") full_url = `${baseUrl}/api/listings/trending`;
+        if (query === "featured-listings") full_url = `${BASE_URL}/api/listings/featured`;
+        if (query === "trending-listings") full_url = `${BASE_URL}/api/listings/trending`;
         // if (filters)
         //   res = await fetch(
-        //     `${baseUrl}/api/buildings/filters?a=${filters.sellingStatus}&b=${filters.minBeds}&c=${filters.minBaths}&d=${filters.startPrice}&e=${filters.endPrice}`
+        //     `${BASE_URL}/api/buildings/filters?a=${filters.sellingStatus}&b=${filters.minBeds}&c=${filters.minBaths}&d=${filters.startPrice}&e=${filters.endPrice}`
         //   );
 
         const res = await fetch(full_url);
@@ -208,14 +208,15 @@ export default function SearchPage() {
     };
 
     //Check if filterQueryh and query have changed
-    if(filterQuery !== previousLoadData.current.filter || query !== previousLoadData.current.query || insideBoundingBox !== previousLoadData.current.insideBoundingBox){
+    if(filterQuery !== previousLoadData.current.filter || query !== previousLoadData.current.query || insideBoundingBox !== previousLoadData.current.insideBoundingBox || page !== previousLoadData.current.page){
       //Update the previous values
       console.log({
         "filter": filterQuery !== previousLoadData.current.filter,
         "query": query !== previousLoadData.current.query,
         "insideBoundingBox": insideBoundingBox !== previousLoadData.current.insideBoundingBox,
+        "page": page !== previousLoadData.current.page,
       })
-      previousLoadData.current = {"query": query, "filter": filterQuery, "insideBoundingBox": insideBoundingBox};
+      previousLoadData.current = {"query": query, "filter": filterQuery, "insideBoundingBox": insideBoundingBox, "page": page};
 
       if(!centerLatLngMap){
         setCenterLatLngMap([CENTER[0], CENTER[1]]);
@@ -224,7 +225,7 @@ export default function SearchPage() {
         getData("map api has loaded")
       }
     }
-  }, [insideBoundingBox, centerLatLngMap, searchParams, filterQuery, mapApiLoaded, query]);
+  }, [insideBoundingBox, centerLatLngMap, searchParams, filterQuery, mapApiLoaded, query, page]);
 
   return (
     <div className="bg-white flex flex-col">
@@ -254,6 +255,7 @@ export default function SearchPage() {
             buildings={buildings}
             error={getError}
             isLoading={isLoading}
+            setPage={setPage}
           />
         </div>
       </div>
