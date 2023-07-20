@@ -5,14 +5,15 @@ import Image from 'next/image'
 
 const DetailImageSlider = ({ dataImage, isMobile }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const allPhoto = dataImage.photos ? [...(dataImage.photos), dataImage?.coverPhoto] : [];
 
   const nextImage = () => {
-    setCurrentImageIndex((currentImageIndex + 1) % dataImage.photos.length);
+    setCurrentImageIndex((currentImageIndex + 1) % allPhoto.length);
   };
 
   const prevImage = () => {
     setCurrentImageIndex(
-      (currentImageIndex - 1 + dataImage.photos.length) % dataImage.photos.length
+      (currentImageIndex - 1 + allPhoto.length) % allPhoto.length
     );
   };
 
@@ -20,7 +21,7 @@ const DetailImageSlider = ({ dataImage, isMobile }) => {
     <div className="relative self-stretch px-0 md:px-4 lg:px-8 bg-white rounded-lg flex items-center justify-center">
       <Image
         className="w-full h-[360px] object-cover rounded-lg"
-        src={dataImage.photos ? dataImage.photos[currentImageIndex]?.url : "https://via.placeholder.com/668x360"}
+        src={dataImage.photos ? allPhoto[currentImageIndex]?.url : "https://via.placeholder.com/668x360"}
         alt="Placeholder"
         width={668}
         height={360}
@@ -45,7 +46,7 @@ const DetailImageSlider = ({ dataImage, isMobile }) => {
       </div>
       <div className="absolute top-[85%] right-[8%]">
         <div className="p-2 bg-black bg-opacity-40 rounded-lg justify-center items-center gap-2 flex">
-          <div className="text-white text-sm font-medium leading-tight">{currentImageIndex + 1}/{dataImage.photos ? dataImage.photos.length : "0"}</div>
+          <div className="text-white text-sm font-medium leading-tight">{currentImageIndex + 1}/{dataImage.photos ? allPhoto.length : "0"}</div>
         </div>
       </div>
     </div>
