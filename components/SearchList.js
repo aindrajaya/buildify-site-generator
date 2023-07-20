@@ -18,9 +18,9 @@ import Spinner from "./utils/Spinner";
 import Pagination from "./Pagination"
 import CardSkeletonLine from "./utils/CardSkeletonLine";
 
-const SearchList = ({ buildings, isLoading }) => {
+const SearchList = ({ buildings, isLoading, setPage }) => {
   // console.log(isLoading, "loading state");
-  const { total, results, page, perPage } = buildings;
+  const { total, results, page, perPage, pages } = buildings;
   // console.log(results);
   /**
    * results
@@ -73,7 +73,7 @@ const SearchList = ({ buildings, isLoading }) => {
     return sorted;
   };
 
-  const sortedResults = sortResults(results, sortType);
+  // const sortedResults = sortResults(results, sortType);
 
   console.log(results, "results to check data")
 
@@ -157,7 +157,7 @@ const SearchList = ({ buildings, isLoading }) => {
                 </div>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-3 3xl:grid-cols-4 gap-4 px-8">
-                {sortedResults.map((result) => (
+                {sortResults(results, sortType).map((result) => (
                   <div key={result.objectID}>
                     {result.objectID &&
                     result.coverPhoto &&
@@ -220,97 +220,9 @@ const SearchList = ({ buildings, isLoading }) => {
       }
 
       <div className="flex flex-col justify-between">
-        {/* <div className="flex-grow">
-          <nav aria-label="Page navigation example">
-            <ul className="flex justify-center items-center my-5">
-              <li>
-                <a
-                  href="#"
-                  className="block px-3 py-2 mx-2 rounded-lg ml-0 leading-tight text-gray-500 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white"
-                >
-                  <span className="sr-only">Previous</span>
-                  <svg
-                    aria-hidden="true"
-                    className="w-5 h-5"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
-                      clipRule="evenodd"
-                    ></path>
-                  </svg>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className="px-3 py-2 mx-2 rounded-lg leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white"
-                >
-                  1
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className="px-3 py-2 mx-2 rounded-lg leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white"
-                >
-                  2
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  aria-current="page"
-                  className="z-10 px-3 py-2 mx-2 rounded-lg leading-tight text-blue-600 border border-blue-300 bg-blue-50 hover:bg-blue-100 hover:text-blue-700 dark:border-gray-700 dark:bg-gray-700 dark:text-white"
-                >
-                  3
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="#"
-                  className="px-3 py-2 mx-2 rounded-lg leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white"
-                >
-                  ...
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className="px-3 py-2 mx-2 rounded-lg leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white"
-                >
-                  6
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  className="block px-3 py-2 mx-2 rounded-lg leading-tight text-gray-500 bg-white border border-gray-300 rounded-lg hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white"
-                >
-                  <span className="sr-only">Next</span>
-                  <svg
-                    aria-hidden="true"
-                    className="w-5 h-5"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                      clipRule="evenodd"
-                    ></path>
-                  </svg>
-                </a>
-              </li>
-            </ul>
-          </nav>
-        </div> */}
-        <Pagination totalPages={page}/>
+        {(!isLoading) ? (
+          <Pagination totalPages={pages} currentPage={page + 1} setPage={setPage}/>
+        ) : ""}
         <div className="w-full max-w-full bg-blue-600">
           <div className="border border-zinc-400 flex flex-col md:flex-row justify-between items-start gap-6 p-4 md:p-8">
             <div className="w-full md:w-[442px] flex flex-col justify-start items-start gap-2">

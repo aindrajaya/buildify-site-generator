@@ -57,7 +57,7 @@ const CardSlider = ({ handleItems, category, items }) => {
   let resData;
   if(items) resData = items.results; 
   // const resData = showData.results;
-  console.log(resData, "data akhir from slider -------");
+  // console.log(resData, "data akhir from slider -------");
 
   useEffect(() => {
     if (category === "trending" && resData) setShowTrendingData(items);
@@ -211,8 +211,6 @@ const CardSlider = ({ handleItems, category, items }) => {
           ))}
         </div>
       
-      
-
       <button
         onClick={handleNext}
         className="w-10 h-10 p-2 bg-white rounded-lg shadow justify-center items-center gap-2 flex"
