@@ -21,7 +21,7 @@ function PricingAndFeesComponent({ dataFromServer, isMobileView, isLoading }) {
                             Pricing Cost
                         </div>
                         <div className="self-stretch text-zinc-500 text-base font-normal leading-normal">
-                            {isLoading ? <CardSkeletonSingle /> : dataFromServer?.type}
+                            {isLoading ? <CardSkeletonSingle /> : formatToUSD(dataFromServer?.startPricePerSqFeet || 0)}
                         </div>
                     </div>
                     <div className="p-0 flex-col justify-start items-start gap-2">

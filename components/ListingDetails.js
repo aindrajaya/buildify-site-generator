@@ -38,6 +38,7 @@ import FloorPlansComponent from "./ListingDetailsComponent/FloorPlan"
 import TimelineComponent from "./ListingDetailsComponent/Timeline"
 import PricingAndFeesComponent from "./ListingDetailsComponent/PricingAndFees"
 import DepositStructureComponent from "./ListingDetailsComponent/DepositStructure"
+import PropertyDetailsComponent from "./ListingDetailsComponent/Description"
 
 const cardDataFeatured = [
   { id: 1, imageSrc: Featured1 },
@@ -207,26 +208,8 @@ const ListingDetails = ({ data, singleData }) => {
       </div>
 
       {/* Description */}
-      <div className="self-stretch p-8 border-t border-gray-200 flex-col justify-start items-start gap-4">
-        <div className="self-stretch text-gray-800 text-2xl font-medium leading-normal">
-          Property Details
-        </div>
-        <div className="self-stretch">
-          <span className="text-zinc-500 text-base font-normal leading-normal">
-            {isLoading ? <CardSkeletonSingle /> : dataFromServer.summary}
-            {/* Welcome to Coastal Recharge - the very first home in the Overmoon collection! With 2518 square feet of immaculate interior space, this home is light, airy, and comfortable all at once. Its 5 bedroom, 2.5 bathroom layout is a perfect gathering place for up to 12 people.
-            <br/><br/>
-            Location, location, location. This home sits in a community of new builds just two blocks away from A1A and four blocks from the sand. From here, you’re within easy striking distance of dozens of restaurants and half a mile from Publix Super Market... */}
-          </span>
-          <span className="text-zinc-500 text-base font-normal leading-normal">
-            {" "}
-          </span>
-          <span className="text-blue-600 text-base font-medium leading-normal">
-            See more
-          </span>
-        </div>
-      </div>
-
+      <PropertyDetailsComponent dataFromServer={dataFromServer} isLoading={isLoading}/>
+      
       {/* Partners */}
       <div className="self-stretch p-8 bg-white border-t border-gray-200 flex-col justify-start items-start gap-4 text-center md:text-left">
         <div className="self-stretch text-gray-800 text-2xl font-medium leading-normal">
