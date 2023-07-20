@@ -83,7 +83,7 @@ const SearchForm = () => {
                 {data?.coverPhoto ? (
                   <div className="w-[50px] relative">
                     <Image
-                      className="w-[50px] h-[50px]"
+                      className="w-[50px] h-[50px] rounded-lg"
                       src={data?.coverPhoto?.url}
                       alt="Location Photo"
                       width={50}
@@ -93,9 +93,10 @@ const SearchForm = () => {
                 ) : (
                   <div className="w-4 relative">
                     <Image
-                        src={LocationDropdown}
-                        alt="Location Icon"
-                        />
+                      className="rounded-lg"
+                      src={LocationDropdown}
+                      alt="Location Icon"
+                      />
                   </div>
                   )
                 }

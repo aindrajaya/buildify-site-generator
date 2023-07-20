@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { BASE_URL } from "@/utils/constants";
 
@@ -108,10 +109,36 @@ const SearchBox = ({ isMobile, newFilterQueryCallback }) => {
               {suggestions.map((data) => (
                 <li
                   key={data.objectID}
-                  className="px-4 py-2 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 text-black"
+                  className="inline-flex px-4 py-2 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 text-black"
                   onClick={() => handleSearch(data.name)}
                 >
-                  {data.name}, {data.geographicAddress}  
+                  {/* {data.name}, {data.geographicAddress}   */}
+                  {data?.coverPhoto ? (
+                    <div className="w-[40px] relative">
+                      <Image
+                        className="w-[40px] h-[40px] rounded-lg mt-1"
+                        src={data?.coverPhoto?.url}
+                        alt="Location Photo"
+                        width={30}
+                        height={30}
+                      />
+                    </div>
+                    ) : (
+                      <div className="w-4 relative">
+                        <Image
+                          className="w-[40px] h-[40px] rounded-lg"
+                          src={LocationDropdown}
+                          alt="Location Icon"
+                          />
+                      </div>
+                      )
+                    }
+                  <div className="ml-4 w-full md:w-[285px] text-sm md:text-base text-gray-800 font-normal leading-normal">
+                    { data?.type.join(" and ") } { data?.sellingStatus == "Selling Now" ? "For Sale" : data?.sellingStatus}
+                    <div className="self-stretch text-zinc-500 text-base font-normal leading-normal">
+                      {data.geographicAddress}
+                    </div>
+                  </div>
                 </li>
               ))}
             </ul>
