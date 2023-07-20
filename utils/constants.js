@@ -7,5 +7,5 @@ export const COLLECTION_PROFILES = [
   'salesCompanies',
 ];
 
-export const BASE_URL = "http://localhost:3000";
-//export const BASE_URL = "https://buildify-site-generator.vercel.app"
+// export const BASE_URL = "http://localhost:3000";
+export const BASE_URL = "https://buildify-site-generator.vercel.app"
