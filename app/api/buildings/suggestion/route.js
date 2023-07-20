@@ -6,12 +6,16 @@ export async function GET(req, res){
   const querySearch = (query.paramsQuery && query.paramsQuery !== "") ? 
     `search=${query.paramsQuery}` : "";
   
-    const retrieveAttributes = [
-    "objectID",
-    "name",
-    "geographicAddress",
-    "region",
-    "state"
+  const retrieveAttributes = [
+  "objectID",
+  "name",
+  "geographicAddress",
+  "region",
+  "state",
+  "state",
+  "coverPhoto",
+  "type",
+  "sellingStatus"
   ].join(",");
 
   const options = {
