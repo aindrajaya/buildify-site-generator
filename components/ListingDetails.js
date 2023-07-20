@@ -217,7 +217,7 @@ const ListingDetails = ({ data, singleData }) => {
         </div>
         <br />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8 md:mt-0">
-          {isLoading ? <CardSkeletonSingle /> : <PartnersComponent id={data ?? ""}/>}
+          {isLoading ? <CardSkeletonSingle /> : <PartnersComponent isMobileView={isMobile} id={data ?? ""}/>}
         </div>
       </div>
 
