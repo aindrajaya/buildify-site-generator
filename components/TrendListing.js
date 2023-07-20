@@ -1,10 +1,9 @@
 import React, { useEffect, useState } from "react";
 import CardSlider from "./CardSlider";
 import { useRouter } from "next/navigation";
+import { BASE_URL } from "@/utils/constants";
 
 function TrendListing() {
-  // const baseUrl = "http://localhost:3000";
-  const baseUrl = "https://buildify-site-generator.vercel.app"
   const router = useRouter();
   const [featuredItems, setFeaturedItems] = useState();
 
@@ -16,7 +15,7 @@ function TrendListing() {
 
   const getFeaturedData = async () => {
     try {
-      const res = await fetch(`${baseUrl}/api/listings/trending`);
+      const res = await fetch(`${BASE_URL}/api/listings/trending`);
       const data = await res.json();
       setFeaturedItems(data);
     } catch (error) {

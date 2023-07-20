@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import { BASE_URL } from "@/utils/constants";
 
 const cities = [
   { id: 1, name: "Toronto, Ontario", value: "toronto" },
@@ -35,9 +36,7 @@ const SearchBox = ({ isMobile, newFilterQueryCallback }) => {
     setSearchQuery(value);
 
     setSuggestions([]); //clear suggsetions when input value is empty
-    // const baseUrl = "http://localhost:3000";
-    const baseUrl = "https://buildify-site-generator.vercel.app";
-    const res = await fetch(`${baseUrl}/api/buildings/suggestion?paramsQuery=${value}`);
+    const res = await fetch(`${BASE_URL}/api/buildings/suggestion?paramsQuery=${value}`);
     const filtered = await res.json();
     console.log(filtered);
     setSuggestions(filtered.results);
@@ -54,8 +53,8 @@ const SearchBox = ({ isMobile, newFilterQueryCallback }) => {
     if(data === ""){
       alert("Please insert a Search value");
     } else {
-      newFilterQueryCallback({query: `searchQuery=${data}`, resetInsideBoundingBox: true})
       searchTermQuery(data);
+      newFilterQueryCallback({query: `searchQuery=${data}`, resetInsideBoundingBox: true})
     }
   }
 
