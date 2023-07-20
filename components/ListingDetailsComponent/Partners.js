@@ -26,11 +26,12 @@ function PartnersComponent({ id }) {
       {
         (partnerData && partnerData.length > 0 && partnerData?.map((item, idx) => (
           <div key={idx} className="p-0 flex-col justify-start items-start gap-2">
-            <div className="pb-1" style={{
-                height: '60px'
+            <div className="relative pb-1" style={{
+                height: '60px',
+                width: "112px"
               }}>
                 {item?.logo ?
-                  <Image src={item?.logo} alt="designer partner" width={112} height={60} />
+                  <Image src={item?.logo} alt="designer partner" layout='fill' objectFit='contain' />
                   : ''
                 }
             </div>
