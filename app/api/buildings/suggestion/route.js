@@ -7,15 +7,17 @@ export async function GET(req, res){
     `search=${query.paramsQuery}` : "";
   
   const retrieveAttributes = [
-  "objectID",
-  "name",
-  "geographicAddress",
-  "region",
-  "state",
-  "state",
-  "coverPhoto",
-  "type",
-  "sellingStatus"
+    "objectID",
+    "name",
+    "geographicAddress",
+    "region",
+    "state",
+    "state",
+    "coverPhoto",
+    "type",
+    "sellingStatus",
+    "cityOrDistrict",
+    "neighbourhood",
   ].join(",");
 
   const options = {
@@ -28,7 +30,7 @@ export async function GET(req, res){
 
   try {
     const url = `https://api.getbuildify.com/${process.env.PRODUCT_ID_BUILDIFY}/search_listings`
-    const urlStr = `${url}?${querySearch}&retrieveAttributes=${retrieveAttributes}&perPage=5`
+    const urlStr = `${url}?${querySearch}&retrieveAttributes=${retrieveAttributes}`
     console.log(urlStr);
     const response = await fetch(urlStr, options);
     const data = await response.json();
