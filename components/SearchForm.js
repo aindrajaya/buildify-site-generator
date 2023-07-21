@@ -5,6 +5,7 @@ import Image from "next/image";
 import Search from "../public/assets/icons/search-normal.png";
 import LocationDropdown from "../public/assets/icons/location2.png";
 import { BASE_URL } from "@/utils/constants";
+import { mapListSuggestions } from "@/utils/converter";
 
 const SearchForm = () => {
   const [suggestions, setSuggestions] = useState([]);
@@ -12,7 +13,6 @@ const SearchForm = () => {
   const [isHandling, setIsHandling] = useState(false);
   const router = useRouter();
   const wrapperRef = useRef(null);
-  console.log(valueInput, "input value");
 
   useEffect(() => {
     document.addEventListener("mousedown", handleClickOutside);
@@ -36,14 +36,20 @@ const SearchForm = () => {
     setSuggestions([]); //clear suggsetions when input value is empty
     const res = await fetch(`${BASE_URL}/api/buildings/suggestion?paramsQuery=${value}`);
     const filtered = await res.json();
-
-    setSuggestions(filtered.results);
+    setSuggestions(mapListSuggestions(filtered.results));
   };
 
   const suggestionBoxStyle =
     suggestions.length < 4
       ? "top-[196px] left-0 right-0 mx-auto md:top-[196px]"
       : "mt-[475px] left-0 right-0 mx-auto md:mt-[415px] sm:mt-[450px] z-1";
+
+  const suggestionBoxClassStyle = "top-0 mt-[140px] left-0 right-0 mx-auto md:mt-[230px] sm:mt-[140px] lg:mt-[190px] z-1";
+
+  const suggestionBoxInlineStyle = {
+    zIndex: 1,
+    '@media (min-width: 700px) and (max-width: 846px)' : { marginTop:'50px' }
+  };
 
   const handleSuggestionsClick = (data) => {
     setValueInput(data.name);
@@ -86,42 +92,61 @@ const SearchForm = () => {
         value={valueInput}
       />
       {suggestions.length > 0 && (
-        <div style={{ zIndex: 1 }}
-          className={`w-full md:w-[563px] bg-white rounded-lg shadow absolute ${suggestionBoxStyle}`}
+        <div style={ suggestionBoxInlineStyle }
+          className={`w-full md:w-[563px] bg-white rounded-lg shadow absolute ${suggestionBoxClassStyle}`}
         >
-          {suggestions.map((data) => (
-            <li
-              className="w-full md:w-[563px] p-3 rounded-lg justify-start items-center gap-3 inline-flex"
-              key={data.objectID}
-              onClick={() => handleSuggestionsClick(data)}
-            >
-                {data?.coverPhoto ? (
-                  <div className="w-[50px] relative">
-                    <Image
-                      className="w-[50px] h-[50px] rounded-lg"
-                      src={data?.coverPhoto?.url}
-                      alt="Location Photo"
-                      width={50}
-                      height={50}
-                    />
-                  </div>
-                ) : (
-                  <div className="w-4 relative">
-                    <Image
-                      className="rounded-lg"
-                      src={LocationDropdown}
-                      alt="Location Icon"
+          {suggestions.map((data, idx) => (
+             (typeof data !== 'string') ? (
+              <li
+                className="w-full md:w-[563px] p-3 rounded-lg justify-start items-center gap-3 inline-flex"
+                key={idx}
+                onClick={() => handleSuggestionsClick(data.name)}
+              >
+                  {data?.coverPhoto ? (
+                    <div className="w-[50px] relative">
+                      <Image
+                        className="w-[50px] h-[50px] rounded-xl"
+                        src={data?.coverPhoto?.url}
+                        alt="Location Photo"
+                        width={50}
+                        height={50}
                       />
+                    </div>
+                  ) : (
+                    <div className="w-4 relative">
+                      <Image
+                          src={LocationDropdown}
+                          alt="Location Icon"
+                          />
+                    </div>
+                    )
+                  }
+                <div className="w-full md:w-[385px] text-sm md:text-base text-gray-800 font-normal leading-normal">
+                  { data?.type?.join(" and ") } { data?.sellingStatus == "Selling Now" ? "For Sale" : data?.sellingStatus}
+                  <div className="self-stretch text-zinc-500 text-base font-normal leading-normal">
+                    {data.geographicAddress}
                   </div>
-                  )
-                }
-              <div className="w-full md:w-[385px] text-sm md:text-base text-gray-800 font-normal leading-normal">
-                { data?.type.join(" and ") } { data?.sellingStatus == "Selling Now" ? "For Sale" : data?.sellingStatus}
-                <div className="self-stretch text-zinc-500 text-base font-normal leading-normal">
-                  {data.geographicAddress}
                 </div>
-              </div>
-            </li>
+              </li>
+            ) : (
+              <li
+                className="w-full md:w-[563px] h-12 p-3 rounded-lg justify-start items-center gap-3 inline-flex"
+                key={idx}
+                onClick={() => handleSuggestionsClick(data)}
+              >
+                <div className="w-4 h-4 relative my-5">
+                  <Image
+                    className="w-4 h-4 left-0 top-0 absolute"
+                    src={LocationDropdown}
+                    alt="Location Icon"
+                  />
+                </div>
+                <div className="my-5 w-full md:w-[385px] text-sm md:text-base text-gray-800 font-normal leading-normal">
+                  {data}
+                </div>
+              </li>
+            )
+
           ))}
         </div>
       )}
