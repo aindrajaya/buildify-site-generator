@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { BASE_URL } from "@/utils/constants";
+import LocationDropdown from "../public/assets/icons/location2.png";
+import { mapListSuggestions } from "@/utils/converter";
 
 const cities = [
   { id: 1, name: "Toronto, Ontario", value: "toronto" },
@@ -52,8 +54,7 @@ const SearchBox = ({ isMobile, newFilterQueryCallback }) => {
     setSuggestions([]); //clear suggsetions when input value is empty
     const res = await fetch(`${BASE_URL}/api/buildings/suggestion?paramsQuery=${value}`);
     const filtered = await res.json();
-    console.log(filtered);
-    setSuggestions(filtered.results);
+    setSuggestions(mapListSuggestions(filtered.results));
   };
 
   const handleKeyDownEnter = (e) => {
@@ -119,40 +120,59 @@ const SearchBox = ({ isMobile, newFilterQueryCallback }) => {
           />
           {suggestions.length > 0 && (
             <ul className="absolute w-full bg-white rounded-lg shadow mt-2">
-              {suggestions.map((data) => (
-                <li
-                  key={data.objectID}
-                  className="inline-flex px-4 py-2 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 text-black"
-                  onClick={() => handleSearch(data.name)}
-                >
-                  {/* {data.name}, {data.geographicAddress}   */}
-                  {data?.coverPhoto ? (
-                    <div className="w-[40px] relative">
+              {suggestions.map((data, idx) => (
+                (typeof data !== 'string') ? (
+                  <li
+                    key={idx}
+                    className="inline-flex w-full px-4 py-2 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 text-black"
+                    onClick={() => handleSearch(data.name)}
+                  >
+                    {/* {data.name}, {data.geographicAddress}   */}
+                    {data?.coverPhoto ? (
+                      <div className="w-[40px] relative">
+                        <Image
+                          className="w-[40px] h-[40px] rounded-lg mt-1"
+                          src={data?.coverPhoto?.url}
+                          alt="Location Photo"
+                          width={30}
+                          height={30}
+                        />
+                      </div>
+                      ) : (
+                        <div className="w-4 relative">
+                          <Image
+                            className="w-[40px] h-[40px] rounded-lg"
+                            src={LocationDropdown}
+                            alt="Location Icon"
+                            />
+                        </div>
+                        )
+                      }
+                    <div className="ml-4 w-full md:w-[285px] text-sm md:text-base text-gray-800 font-normal leading-normal">
+                      { data?.type.join(" and ") } { data?.sellingStatus == "Selling Now" ? "For Sale" : data?.sellingStatus}
+                      <div className="self-stretch text-zinc-500 text-base font-normal leading-normal">
+                        { data.geographicAddress }
+                      </div>
+                    </div>
+                  </li>
+                ) : (
+                  <li
+                    className="inline-flex px-4 py-2 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600 text-black"
+                    key={idx}
+                    onClick={() => handleSearch(data)}
+                  >
+                    <div className="w-4 h-4 relative ">
                       <Image
-                        className="w-[40px] h-[40px] rounded-lg mt-1"
-                        src={data?.coverPhoto?.url}
-                        alt="Location Photo"
-                        width={30}
-                        height={30}
+                        className="w-4 h-4 left-0 top-0 absolute"
+                        src={LocationDropdown}
+                        alt="Location Icon"
                       />
                     </div>
-                    ) : (
-                      <div className="w-4 relative">
-                        <Image
-                          className="w-[40px] h-[40px] rounded-lg"
-                          src={LocationDropdown}
-                          alt="Location Icon"
-                          />
-                      </div>
-                      )
-                    }
-                  <div className="ml-4 w-full md:w-[285px] text-sm md:text-base text-gray-800 font-normal leading-normal">
-                    { data?.type.join(" and ") } { data?.sellingStatus == "Selling Now" ? "For Sale" : data?.sellingStatus}
-                    <div className="self-stretch text-zinc-500 text-base font-normal leading-normal">
-                      {data.geographicAddress}
+                    <div className="  ml-1 w-full md:w-[385px] text-sm md:text-base text-gray-800 font-normal leading-normal">
+                      {data}
                     </div>
-                  </div>
-                </li>
+                  </li>
+                )
               ))}
             </ul>
           )}
