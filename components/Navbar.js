@@ -25,8 +25,8 @@ const Navbar = () => {
   }, []);
 
   return (
-    <header className={`bg-[#236BFE] dark:bg-gray-900 w-full z-10`}>
-      <nav className="border-gray-200 z-10 flex flex-col md:flex-row justify-between items-center mx-4 p-4">
+    <header className={`bg-[#236BFE] dark:bg-gray-900 w-full z-10 sticky top-0 left-0`}>
+      <nav className="border-gray-200 z-10 flex flex-col md:flex-row justify-between items-center sticky mx-4 p-4">
         {/* Logo and Hamburger menu */}
         <div className="flex justify-between items-center w-full md:w-auto">
           <Link href="/" className="flex items-center mr-4">
