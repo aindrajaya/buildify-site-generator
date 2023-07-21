@@ -4,25 +4,25 @@ import React, { useEffect, useState } from "react";
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);  // Menu closed by default
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const navbar = document.querySelector("nav");
-      if (navbar) {
-        if (window.scrollY > 0) {
-          navbar.classList.add("fixed", "top-0", "left-0", "w-full");
-        } else {
-          navbar.classList.remove("fixed", "top-0", "left-0", "w-full");
-        }
-      }
-    };
+  // useEffect(() => {
+  //   const handleScroll = () => {
+  //     const navbar = document.querySelector("nav");
+  //     if (navbar) {
+  //       if (window.scrollY > 0) {
+  //         navbar.classList.add("fixed", "top-0", "left-0", "w-full");
+  //       } else {
+  //         navbar.classList.remove("fixed", "top-0", "left-0", "w-full");
+  //       }
+  //     }
+  //   };
 
-    handleScroll();
-    window.addEventListener("scroll", handleScroll);
+  //   handleScroll();
+  //   window.addEventListener("scroll", handleScroll);
 
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+  //   return () => {
+  //     window.removeEventListener("scroll", handleScroll);
+  //   };
+  // }, []);
 
   return (
     <header className={`bg-[#236BFE] dark:bg-gray-900 w-full z-10 sticky top-0 left-0`}>
@@ -61,7 +61,7 @@ const Navbar = () => {
 
         {/* Menu Links - Show for desktop and for mobile when menu is open */}
         <div
-          className={`mt-4 md:mt-0 md:flex md:space-x-8 md:border-0 md:bg-[#236BFE] dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700 ${
+          className={`z-50 mt-4 md:mt-0 md:flex md:space-x-8 md:border-0 md:bg-[#236BFE] dark:bg-gray-800 md:dark:bg-gray-900 dark:border-gray-700 ${
             isMenuOpen ? "block" : "hidden md:flex"
           }`}
         >
