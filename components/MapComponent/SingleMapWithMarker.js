@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 //Component and Const
 import GoogleMap from "./GoogleMap";
-import {Marker} from "./MarkerInfoWindow";
+import Marker from "./Marker";
 
 export default function SingleMap({ place, centerLatLngMap}) {
   // console.log(centerLatLngMap, "place from single map")
