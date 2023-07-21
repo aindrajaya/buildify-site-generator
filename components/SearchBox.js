@@ -81,7 +81,7 @@ const SearchBox = ({ isMobile, newFilterQueryCallback }) => {
   };
 
   return (
-    <div className="w-[80%] md:w-[25%] xl:w-[35%]" ref={wrapperRef}>
+    <div className="w-[80%] md:w-[15%] xl:w-[35%]" ref={wrapperRef}>
       <form>
         <label
           htmlFor="default-search"
