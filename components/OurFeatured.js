@@ -19,6 +19,7 @@ function OurFeatured() {
   const getFeaturedData = async () => {
     try {
       const res = await fetch(`${BASE_URL}/api/listings/featured`);
+      console.log(res, "Data out")
       const data = await res.json();
       setFeaturedItems(data);
     } catch (error) {
@@ -30,7 +31,7 @@ function OurFeatured() {
     getFeaturedData();
   }, []);
 
-  console.log(featuredItems, "data get for slider");
+  console.log(featuredItems, "data get for slider fitur");
 
   return (
     <div className=" w-[100%] h-[100%] px-[25px] md:px-[50px] py-[60px] bg-white flex-col justify-start items-center gap-[60px] flex">

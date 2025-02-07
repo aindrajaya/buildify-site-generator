@@ -17,11 +17,13 @@ function TrendListing() {
     try {
       const res = await fetch(`${BASE_URL}/api/listings/trending`);
       const data = await res.json();
-      setFeaturedItems(data);
+      setFeaturedItems(data.slice(2,5));
     } catch (error) {
       console.log(error, "error to fetch in feature slide listing");
     }
   };
+
+  console.log(featuredItems, "data get for slider");
 
   useEffect(() => {
     getFeaturedData();
