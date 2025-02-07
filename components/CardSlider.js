@@ -54,26 +54,51 @@ const CardSlider = ({ handleItems, category, items }) => {
   const [showFeaturedData, setShowFeaturedData] = useState();
   const [showTrendingData, setShowTrendingData] = useState();
 
+  
+
   let resData;
-  if(items) resData = items.results; 
+  
+  if(items) resData = items.map((plan, index) => {
+    return {
+        objectID: `FP${index + 1}`, // Generate a unique objectID (replace with your actual logic)
+        coverPhoto: {
+            url: {
+                src: plan.coverPhoto?.url,
+                height: 272, // Replace with actual image height if available
+                width: 268, // Replace with actual image width if available
+                blurDataURL: plan.coverPhoto?.url, // You might need to generate a blurDataURL
+                blurWidth: 8,
+                blurHeight: 8
+            }
+        },
+        name: plan.name,
+        geographicAddress: plan.streetNumber+", "+plan.streetName+", "+plan.state // Replace with actual address if available
+    };
+});; 
   // const resData = showData.results;
-  // console.log(resData, "data akhir from slider -------");
+  console.log(resData, "data akhir from slider -------");
+
+  console.log(showFeaturedData, "data show featured ")
+
+  
 
   useEffect(() => {
-    if (category === "trending" && resData) setShowTrendingData(items);
-    if (category === "featured" && resData) setShowFeaturedData(items);
+    if (category === "trending" && resData) setShowTrendingData(resData);
+    if (category === "featured" && resData) setShowFeaturedData(resData);
   }, [category, items, resData]);
 
   let slicedCardData = [];
   if (category === "trending" && showTrendingData) {
-    resData = showTrendingData.results;
+    resData = showTrendingData;
+    // slicedCardData = resData.slice(0,3)
     slicedCardData = resData.slice(
       activeIndex,
       activeIndex + (isMobile ? 1 : handleItems)
     );
   }
   if (category === "featured" && showFeaturedData) {
-    resData = showFeaturedData.results;
+    resData = showFeaturedData;
+    // slicedCardData = resData.slice(0,3)
     slicedCardData = resData.slice(
       activeIndex,
       activeIndex + (isMobile ? 1 : handleItems)
@@ -132,6 +157,8 @@ const CardSlider = ({ handleItems, category, items }) => {
       window.removeEventListener("resize", handleResize);
     };
   }, []);
+
+  console.log(slicedCardData, "Data card")
 
   return (
     <div className=" self-stretch gap-6 flex flex-row items-center">
