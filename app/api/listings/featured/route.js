@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import {rawData} from "../../../../rawData"
 
 export async function GET(req) {
   const options = {
@@ -10,9 +11,10 @@ export async function GET(req) {
   };
 
   try {
-    const response = await fetch(`https://api.getbuildify.com/${process.env.PRODUCT_ID_BUILDIFY}/featured_listings`, options);
-    const data = await response.json();
-    return NextResponse.json(data);
+    // const response = await fetch(`https://api.getbuildify.com/${process.env.PRODUCT_ID_BUILDIFY}/featured_listings`, options);
+    const response = rawData.results;
+    // const data = await response.json();
+    return NextResponse.json(response);
   } catch (error) {
     console.error('Error fetching data:', error);
     return NextResponse.json({ error: 'Internal Server Error' });
