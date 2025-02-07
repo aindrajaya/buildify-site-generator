@@ -60,7 +60,7 @@ const CardSlider = ({ handleItems, category, items }) => {
   
   if(items) resData = items.map((plan, index) => {
     return {
-        objectID: `FP${index + 1}`, // Generate a unique objectID (replace with your actual logic)
+        objectID: plan.listingId, // Generate a unique objectID (replace with your actual logic)
         coverPhoto: {
             url: {
                 src: plan.coverPhoto?.url,
