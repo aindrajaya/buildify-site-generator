@@ -37,4 +37,3 @@ next-env.d.ts
 # lock files
 yarn.lock
 package-lock.json
-config.bat
